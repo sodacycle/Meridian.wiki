@@ -41,9 +41,17 @@ These are areas being actively considered or worked on. They are not guaranteed 
 - Free storage display and warnings
 - One-click import of new captures from the Seestar directly into the scan
 
-### Altitude-Over-Time Graph
+### Blink / Browse Feature
 
-The `PlannerService` already exposes `toJD`, `lst`, and `altitudeDeg` as invokable methods. A QML Canvas graph showing altitude vs. time for a selected object over the observable window is a natural next step.
+A frame blinker for rapid visual comparison of FITS images, similar to the Blink tool in PixInsight. Users would select a set of subs and step through them quickly to spot tracking failures, satellite trails, poor seeing, or focus drift before committing to a rejection decision.
+
+### Observable Object Arc Visibility Enhancement
+
+Improve the altitude arc display in the Observation Planner to show richer detail per object: a graphical arc over the observable window, annotated rise/set times, twilight boundaries, and meridian crossing. The `PlannerService` already exposes `toJD`, `lst`, and `altitudeDeg` as invokable methods for QML Canvas drawing — this feature builds on that foundation.
+
+### Tweak Calendar Day Size and Information
+
+Resize the calendar day cells to accommodate more data per night: imaging targets observed, total integration time, and equipment used alongside the existing moon phase and weather overlay. Includes a configurable density setting so users can balance information richness against calendar readability.
 
 ### Stacking Integration
 
