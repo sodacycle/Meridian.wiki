@@ -35,7 +35,6 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 - [[FITS Image Viewer]] — image processing controls and rejection workflow
 - [[File Organizer]] — batch file tools and Siril prep
 - [[Roadmap]] — current status and planned features
-- [[Release Notes 1.0 Beta]] — full changelog for the 1.0 beta release
 
 ---
 
