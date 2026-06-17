@@ -2,6 +2,13 @@
 
 The FITS Image Viewer opens directly inside Meridian — no external tool required. Click any row in the metadata table to view that file. All pixel processing runs in C++ via `FitsImageProvider`.
 
+Supported file types:
+
+| Type | Extensions | Notes |
+|---|---|---|
+| FITS | `.fit`, `.fits` | Full stretch, denoise, and rejection workflow |
+| JPEG | `.jpg`, `.jpeg` | Displayed as-is; stretch/denoise/reject controls are hidden |
+
 ---
 
 ## Opening and Navigating Images
@@ -9,11 +16,12 @@ The FITS Image Viewer opens directly inside Meridian — no external tool requir
 | Action | How |
 |---|---|
 | Open an image | Click any file row in the metadata table |
-| Next image | `→` arrow key |
-| Previous image | `←` arrow key |
-| Close viewer | Press `Escape` or click the close button |
+| Next image | `→` arrow key or **Next** button |
+| Previous image | `←` arrow key or **Prev** button |
+| Jump to any viewed image | Click its thumbnail in the strip at the bottom |
+| Close viewer | Click the **Close** button |
 
-The file counter in the title bar shows your current position in the scan (e.g. **15 / 247**).
+The file counter in the toolbar shows your current position in the scan (e.g. **15 / 247**).
 
 ---
 
@@ -53,10 +61,24 @@ The **Reset** button restores all processing parameters to defaults (`a=0.10`, c
 
 | Action | How |
 |---|---|
-| Zoom in/out | Scroll wheel |
-| Fit to window | Double-click or fit button |
-| 1:1 pixel view | 1:1 button |
-| Pan | Click and drag |
+| Zoom in/out | **+** / **−** buttons |
+| Fit to window | **Fit** button |
+| 1:1 pixel view | **1:1** button |
+| Pan | Click and drag inside the image area |
+
+---
+
+## Thumbnail Strip
+
+A scrollable strip appears along the bottom of the image area once you open at least one image. It shows every image you have viewed in the current session, in the order you viewed them.
+
+- **Current image** — highlighted with a blue border
+- **Rejected images** — show a small red dot in the top-right corner
+- **Click** any thumbnail to jump directly to that image
+- **Hover** a thumbnail to see the full filename in a tooltip
+- Thumbnails load asynchronously in the background and are cached for the session
+
+The strip is hidden until the first image is opened and never appears empty.
 
 ---
 
@@ -66,16 +88,31 @@ Meridian includes a lightweight quality-control workflow for culling bad subs be
 
 ### Marking Images
 
-- Click **Reject** to mark the current image. A red X overlay appears on the image and the rejection counter increments.
-- Click **Unreject** to remove the mark from the current image.
+- Click **Reject** to mark the current image. A red X overlay appears on the image, the rejection counter increments, and a `.mrj` sidecar file is written next to the FITS file on disk.
+- Click **Unreject** to remove the mark. The red X disappears and the sidecar file is deleted.
 
-Rejected images are tracked in memory during the session and optionally persisted to disk.
+Rejection state is persisted immediately — if you close and reopen Meridian and rescan the same folder, previously rejected images are automatically pre-marked in the viewer.
+
+The thumbnail strip reflects each image's rejection status with a red dot overlay.
 
 ### Finalising
 
-Click **Finalize Rejected** to batch-move all marked images into a `Rejected/` subfolder next to the originals. This is non-destructive to FITS data — files are moved, not modified.
+Click **Finalize (n)** to batch-move all marked images into a `rejected/` subfolder next to the originals. This is non-destructive to FITS data — files are moved, not modified. Their sidecar files are cleaned up automatically.
 
 A confirmation prompt is shown before any files are moved.
+
+### Rejection Persistence (`.mrj` Files)
+
+When you mark an image as rejected, Meridian writes a small sidecar file alongside the FITS file:
+
+```
+my_image.fits       ← the FITS file
+my_image.fits.mrj   ← rejection sidecar ({"rejected":true})
+```
+
+On the next scan, any FITS file with a `.mrj` sibling is automatically shown as rejected in the viewer. This allows culling sessions to be paused and resumed across multiple days without losing your work.
+
+Sidecar files are removed when you **Unreject** an image or when **Finalize** moves the FITS file to the rejected folder.
 
 ---
 
@@ -83,8 +120,8 @@ A confirmation prompt is shown before any files are moved.
 
 | Operation | How |
 |---|---|
-| Delete current file | Click the delete button; a confirmation prompt is shown |
-| View full path | Hover over the filename in the title bar |
+| Delete current file | Click **Delete File**; a confirmation prompt is shown |
+| View full path | Shown in the footer; hover for a tooltip with the complete path |
 
 ---
 
