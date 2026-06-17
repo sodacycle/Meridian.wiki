@@ -78,10 +78,6 @@ The AppImage now bundles `kio_file.so` and `kio_trash.so` KIO worker plugins. Th
 
 ---
 
-## Known Limitations
-
-- **Seestar USB detection** is not yet functional — the connection panel shows status UI but the detection logic is still in progress
-
 ---
 
 ## Upgrading from 1.0 Beta
