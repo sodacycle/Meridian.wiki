@@ -78,4 +78,15 @@ Objects can be toggled in/out of a per-night plan directly from the Planner. The
 
 ## Wikipedia Panel
 
-Select any object in the Planner list to open the Wikipedia infobox panel. `WikiService` fetches and parses the object's Wikipedia page on demand and displays key data (type, distance, apparent magnitude, angular size, etc.) without leaving the app.
+Select any object in the Planner list to see live data from Wikipedia alongside the stats panel.
+
+When an object is selected, `WikiService` fires a single `action=query` request to the MediaWiki API using `prop=pageimages|extracts` with `redirects=1`. Redirect chains (e.g. "M 31" → Andromeda Galaxy) are resolved automatically server-side.
+
+The panel shows:
+
+- **Thumbnail** — the Wikipedia lead image for the article, displayed to the right of the Magnitude / Size / Peak Altitude stats grid. Sized to fit the height of the stats block.
+- **Extract** — first paragraph of the article, shown below the stats if an extract is available. Truncated at 600 characters.
+
+A `BusyIndicator` spins in the thumbnail area while the request is in flight. If the object has no Wikipedia article the thumbnail area is hidden and no error is surfaced to the user.
+
+Catalog name normalisation (e.g. "M31" → "M 31", "NGC224" → "NGC 224") is applied in `WikiService::articleTitle()` before the API call so that standard Wikipedia article titles are matched correctly.

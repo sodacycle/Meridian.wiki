@@ -74,6 +74,7 @@ The AppImage now bundles `kio_file.so` and `kio_trash.so` KIO worker plugins. Th
 - Fixed thumbnail strip scroll call using non-existent `positionViewAt` — corrected to `positionViewAtIndex`
 - Fixed About dialog SVG icon not loading in AppImage (wrong QRC prefix `qt/qml/Meridian` → `Meridian`)
 - Fixed `QNetworkAccessManager` thread-safety warning — scan signal handlers now run on the main thread via a queued connection context
+- Fixed Wikipedia lookup showing "The page you specified doesn't exist" — switched from `action=parse` to `action=query&prop=pageimages|extracts&redirects=1` which handles redirect chains (e.g. "M 31" → Andromeda Galaxy) automatically
 - AppImage: bundled xcb, TLS, GL integrations, QML modules, SVG plugin, JPEG plugin (`libqjpeg.so` + `libjpeg.so.8`), and KIO workers for portable operation on distributions without a full KDE installation
 
 ---
