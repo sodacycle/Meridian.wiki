@@ -1,13 +1,14 @@
 # Roadmap
 
-## Current Status — v1.0.0
+## Current Status — v1.0.1a
 
-All core features are implemented and working. The table below reflects the state of the codebase as of the initial release.
+All core features are implemented and working. The table below reflects the state of the codebase as of version 1.0.1a.
 
 | Feature | Status |
 |---|---|
 | FITS Scanner | ✅ Complete |
-| Metadata Table (23 columns) | ✅ Complete |
+| Multi-Folder Scan (add/remove directories, partial results) | ✅ Complete |
+| Metadata Table | ✅ Complete |
 | Target Summary | ✅ Complete |
 | Calibration Summary | ✅ Complete |
 | Imaging Calendar + weather overlay | ✅ Complete |
@@ -15,15 +16,18 @@ All core features are implemented and working. The table below reflects the stat
 | Observation Planner (astronomical math) | ✅ Complete |
 | DSO Catalog (13 000+ objects) | ✅ Complete |
 | FITS Image Viewer (stretch, denoise, rejection) | ✅ Complete |
+| JPEG Viewer Support (`.jpg` / `.jpeg` in Image Viewer) | ✅ Complete |
+| Image Rejection Persistence (`.mrj` sidecar files) | ✅ Complete |
+| Thumbnail Strip (viewed images, rejection status) | ✅ Complete |
 | Catalog Breakdown | ✅ Complete |
 | Wikipedia Lookup | ✅ Complete |
-| File Organiser (move, delete, Siril prep) | ✅ Complete |
+| File Organiser (move, delete, Siril prep — multi-dir) | ✅ Complete |
 | Seestar S50 Mode (planner filter) | ✅ Complete |
-| Seestar USB detection | ✅ Stubbed — detection logic in progress |
+| Seestar USB detection | ✅ Complete |
 | Light Pollution lookup | ✅ Complete |
 | Night Scheduler | ✅ Complete |
 | Linux native build | ✅ Complete |
-| AppImage packaging | ✅ Complete |
+| AppImage packaging (KIO workers bundled) | ✅ Complete |
 | Windows build | ✅ Complete |
 | Wayland support | ✅ Complete |
 
@@ -33,13 +37,12 @@ All core features are implemented and working. The table below reflects the stat
 
 These are areas being actively considered or worked on. They are not guaranteed or committed to any release timeline.
 
-### Seestar S50 Integration
+### Seestar Integration
 
-`SeestarService` currently stubs the connection detection. Full integration would include:
+`SeestarService` polls for a mounted volume named "Seestar", reports connection status and free space, and automatically adds its `MyWorks/` folder to the scanner's directory list. Planned next steps:
 
-- Reliable USB/network mount detection across Linux and Windows
-- Free storage display and warnings
-- One-click import of new captures from the Seestar directly into the scan
+- Cross-platform testing: reliable detection across all Linux desktop environments and Windows
+- One-click import / sync of new captures from the Seestar directly into the scan
 
 ### Blink / Browse Feature
 
@@ -56,14 +59,6 @@ Resize the calendar day cells to accommodate more data per night: imaging target
 ### Stacking Integration
 
 A lightweight wrapper around Siril's command-line interface to trigger a preprocessing run directly from within Meridian after the Siril Prep organiser step.
-
-### Image Rejection Persistence
-
-Currently the rejection state is in-memory only during a session. Persisting rejection marks (e.g. a sidecar `.rejected` file or embedded FITS keyword) would allow resuming a culling session.
-
-### Multi-Folder Scans
-
-Currently one root folder is scanned at a time. Supporting a list of roots (e.g. different drives or network shares) in a single session.
 
 ### Export / Reports
 
