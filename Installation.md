@@ -144,15 +144,6 @@ CMake presets are defined in [`CMakePresets.json`](https://github.com/sodacycle/
 
 ## AppImage (portable Linux build)
 
-A pre-built AppImage is available on the [Releases page](https://github.com/sodacycle/Meridian/releases/). Download, make executable, and run — no Qt installation required:
-
-```bash
-chmod +x Meridian-x86_64.AppImage
-./Meridian-x86_64.AppImage
-```
-
-### Build your own AppImage
-
 The `build-appimage.sh` script produces a self-contained AppImage that runs on any x86-64 Linux without Qt installed:
 
 ```bash
@@ -170,6 +161,8 @@ bash build-appimage.sh --skip-build
 ---
 
 ## macOS
+
+> **Note:** macOS builds have not been formally tested or distributed. The codebase is cross-platform Qt 6 and should compile without code changes, but this path is unverified. See [[Roadmap]] for planned macOS support.
 
 Meridian compiles on macOS without code changes. Qt handles platform differences (native macOS file picker, title bar integration, and networking) automatically.
 

@@ -44,6 +44,14 @@ These are areas being actively considered or worked on. They are not guaranteed 
 - Cross-platform testing: reliable detection across all Linux desktop environments and Windows
 - One-click import / sync of new captures from the Seestar directly into the scan
 
+### Wikipedia Article Extract
+
+The Wikipedia lookup currently shows only the lead image thumbnail alongside the object stats. The API response already includes the first-paragraph text extract (truncated at 600 characters) but it is not yet displayed in the UI. A planned follow-up will render the extract as a short paragraph below the stats panel.
+
+### macOS Support
+
+The codebase is cross-platform Qt 6 and compiles on macOS without code changes, but no macOS build or AppImage equivalent has been tested or distributed. Planned work includes CI validation of the macOS build and a `macdeployqt`-based bundle for distribution.
+
 ### Blink / Browse Feature
 
 A frame blinker for rapid visual comparison of FITS images, similar to the Blink tool in PixInsight. Users would select a set of subs and step through them quickly to spot tracking failures, satellite trails, poor seeing, or focus drift before committing to a rejection decision.

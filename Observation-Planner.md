@@ -85,7 +85,6 @@ When an object is selected, `WikiService` fires a single `action=query` request 
 The panel shows:
 
 - **Thumbnail** — the Wikipedia lead image for the article, displayed to the right of the Magnitude / Size / Peak Altitude stats grid. Sized to fit the height of the stats block.
-- **Extract** — first paragraph of the article, shown below the stats if an extract is available. Truncated at 600 characters.
 
 A `BusyIndicator` spins in the thumbnail area while the request is in flight. If the object has no Wikipedia article the thumbnail area is hidden and no error is surfaced to the user.
 
