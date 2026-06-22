@@ -39,6 +39,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 - [[File Organizer]] — batch file tools and Siril prep
 - [[Roadmap]] — current status and planned features
 - [[Release Notes 1.0.2a]] — changelog for version 1.0.2a
+- [[Release Notes 1.0.1a]] — changelog for version 1.0.1a
 
 ---
 
