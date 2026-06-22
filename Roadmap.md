@@ -23,7 +23,6 @@ All core features are implemented and working. The table below reflects the stat
 | Wikipedia Lookup (thumbnail) | ✅ Complete |
 | Sky Arc — twilight shading, rise/set times, meridian crossing | ✅ Complete |
 | File Organiser (move, delete, Siril prep — multi-dir) | ✅ Complete |
-| Seestar S50 Mode (planner filter) | ✅ Complete |
 | Seestar USB detection | ✅ Complete |
 | Light Pollution lookup | ✅ Complete |
 | Night Scheduler | ✅ Complete |
