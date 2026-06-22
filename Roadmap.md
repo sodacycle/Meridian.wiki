@@ -8,41 +8,26 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
 | Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/70c3397) |
 |---|:---:|:---:|:---:|
-| FITS Scanner | ✅ | ✅ | ✅ |
-| Multi-Folder Scan (add/remove directories, partial results) | ✅ | ✅ | ✅ |
+| Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
 | Target Summary | ✅ | ✅ | ✅ |
 | Calibration Summary | ✅ | ✅ | ✅ |
-| Imaging Calendar + weather overlay | ✅ | ✅ | ✅ |
-| Moon phase calculation | ✅ | ✅ | ✅ |
-| Observation Planner (astronomical math) | ✅ | ✅ | ✅ |
-| DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ |
-| FITS Image Viewer (stretch, denoise, rejection) | ✅ | ✅ | ✅ |
-| JPEG Viewer Support (`.jpg` / `.jpeg` in Image Viewer) | ✅ | ✅ | ✅ |
-| Image Rejection Persistence (`.mrj` sidecar files) | ✅ | ✅ | ✅ |
-| Thumbnail Strip (viewed images, rejection status) | ✅ | ✅ | ✅ |
 | Catalog Breakdown | ✅ | ✅ | ✅ |
-| Wikipedia Lookup (thumbnail) | ✅ | ✅ | ✅ |
-| File Organiser (move, delete, Siril prep — multi-dir) | ✅ | ✅ | ✅ |
-| Seestar USB detection | ✅ | ✅ | ✅ |
-| Light Pollution lookup | ✅ | ✅ | ✅ |
+| Imaging Calendar (weather + moon overlay) | ✅ | ✅ | ✅ |
+| FITS Image Viewer (stretch, denoise, rejection, JPEG) | ✅ | ✅ | ✅ |
+| DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ |
+| Observation Planner | ✅ | ✅ | ✅ |
 | Night Scheduler | ✅ | ✅ | ✅ |
-| Linux native build | ✅ | ✅ | ✅ |
-| AppImage packaging (KIO workers bundled) | ✅ | ✅ | ✅ |
-| Windows build | ✅ | ✅ | ✅ |
-| Wayland support | ✅ | ✅ | ✅ |
-| Viewable-area compass filter (sectors + min altitude) | — | ✅ | ✅ |
-| UTC / AM-PM clock toggle | — | ✅ | ✅ |
-| Sky Arc — rise/set bearings, transit label, compass strip | — | ✅ | ✅ |
-| Sky Arc — fixed 18:00–06:00 night window | — | ✅ | ✅ |
-| `azimuthDeg()` C++ helper | — | ✅ | ✅ |
-| Planner timeframe anchored to site longitude (not PC timezone) | — | — | ✅ |
-| Comment-free, self-documenting source pass | — | — | ✅ |
-| Scan: live file path on progress bar + partial results on Stop | — | — | ✅ |
-| Observed Sky Paths (per-target colour altitude arcs, select to highlight) | — | — | ✅ |
-| Sky Arc Detailed View (360° dome) | — | — | 🚧 |
+| Seestar Integration | ✅ | ✅ | ✅ |
+| Light Pollution lookup | ✅ | ✅ | ✅ |
+| Wikipedia Lookup | ✅ | ✅ | ✅ |
+| File Organiser (multi-directory batch tools) | ✅ | ✅ | ✅ |
+| Cross-platform builds (Linux, Windows, Wayland, AppImage) | ✅ | ✅ | ✅ |
+| Planner Sky Arc visualisation | — | ✅ | ✅ |
+| Viewable-area compass filter | — | ✅ | ✅ |
+| Observed Sky Paths | — | — | ✅ |
 | Imaging Calendar month / 7-day / 3-day views | — | — | ✅ |
-| Planner calendar density (scheduled-target rows) | — | — | 🚧 |
+| Sky Arc Detailed View (360° dome) | — | — | 🚧 |
 
 ---
 
