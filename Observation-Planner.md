@@ -39,7 +39,7 @@ All calculations are implemented in `PlannerService` (C++):
 5. **Altitude** — `sin(alt) = sin(dec)·sin(lat) + cos(dec)·cos(lat)·cos(HA)`
 6. **Rise/Set Hour Angle** — solved analytically: `cos(HA₀) = (sin(horizon) − sin(dec)·sin(lat)) / (cos(dec)·cos(lat))`
 
-These same helpers (`toJD`, `lst`, `altitudeDeg`) are also exposed as `Q_INVOKABLE` methods so QML Canvas can draw altitude-over-time curves for selected objects.
+These same helpers (`toJD`, `lst`, `altitudeDeg`, `azimuthDeg`) are also exposed as `Q_INVOKABLE` methods so QML Canvas can draw altitude- and azimuth-over-time curves for selected objects. `azimuthDeg` returns a compass bearing measured from North (0° = N, 90° = E), increasing eastward. A simplified solar position algorithm runs in JavaScript alongside these to compute sun altitude at each time step, driving the twilight shading on the arc.
 
 ---
 
@@ -49,6 +49,43 @@ The `VisibleObjectsModel` supports:
 
 - **Sort** by any column (name, magnitude, peak altitude, window, rise/set time) ascending or descending
 - **Filter** by free-text search across name, common name, type, and constellation
+
+---
+
+## Clock display (UTC / AM-PM)
+
+A small **UTC / AM-PM** toggle next to the search box switches every time shown in the planner — the Observable Objects "Visible" column, the sky-arc hour axis and rise/set/transit labels, and the recommended-observation panel — between two formats:
+
+- **UTC** — 24-hour `HH:MM` in Coordinated Universal Time.
+- **AM-PM** — the observing location's local time as 12-hour `H:MM AM/PM`. Local time is derived from longitude as local *mean solar* time (`UTC + longitude/15`), consistent with the sky-arc reference midnight, so it tracks where you're observing rather than the computer's timezone. (Because it is mean solar time, it can differ from civil clock time by the equation of time and any timezone/DST offset within the zone.)
+
+The column header and the stat label switch between `UTC Visible` and `Local Visible` to match. The setting is session-only.
+
+---
+
+## Sky Arc
+
+Selecting an object opens a sky arc panel below the object's stats and just above the light-pollution panel. The whole detail panel scrolls (like the FITS viewer), so the arc is always drawn at a usable minimum size (240 px tall, 360 px wide) regardless of window size — scrollbars appear when the content is taller or wider than the available space. Daylight hours are excluded entirely: the graph spans only the night (sunset to sunrise, bracketing local midnight) and stretches that window across the full canvas width as an hour-by-hour plot. The reference midnight is the *observing location's* local mean solar time, derived from its longitude (UTC = local − longitude/15) rather than the computer's timezone — so the timeframe is correct even when the PC clock is set to a different zone. The arc shows the object's altitude through the night and includes:
+
+- **Twilight shading** — vertical color bands across the canvas reflect the sun's position at each moment: astronomical twilight (−18° to −12°), nautical (−12° to −6°), and civil (−6° to 0°). Computed via a single-formula solar position approximation accurate to ±1°. (Where the sun never sets, the graph falls back to the full ±12 h window around midnight.)
+- **15° planning limit** — a dashed line marks the minimum altitude threshold below which the arc is not drawn.
+- **Altitude grid** — dashed lines at 30° and 60° with labels on the left edge.
+- **Meridian crossing** — a vertical dashed line where the object transits (Hour Angle = 0), drawn only when the transit falls within the night window. A label at the peak shows peak altitude and UTC transit time.
+- **Rise / set annotations** — UTC times labelled at the left and right endpoints of the arc (▲ rise, ▼ set), each followed by the 16-point compass bearing (e.g. `▲ 21:30 ESE`). Interpolated to sub-step precision. Not shown for circumpolar objects.
+- **Midnight dot** — a filled circle on the arc at local midnight.
+- **Hourly time axis** — a dashed vertical gridline and UTC label at each whole hour across the night.
+- **Compass strip** — a row beneath the time axis showing the object's 16-point compass direction (N / NE / E / … / NW) at each hour it is above the horizon, so you know where to point. Entries are highlighted when the object is inside the viewable area (below) and dimmed otherwise.
+
+### Viewable area
+
+A compact control at the very bottom of the detail panel — below the light-pollution / recommended-observation panels — lets you narrow the planning scope to the sky you can actually see from your site. Along with the light-pollution panel, it stays visible even when no object is selected (unlike the per-object title, stats, and sky arc above), so you can configure your sky first and then browse:
+
+- **Compass-sector toggles** — the sky is divided into 8 directions (N, NE, E, SE, S, SW, W, NW), each a 45° sector. Tap the directions you *can* see to enable them; disabled directions are treated as obstructed. Because each sector toggles independently, non-contiguous views work too — e.g. enable `NE`, `E`, `SE`, `S` for a site that can see north-east through south but has no westerly sky at all, or leave gaps for obstructions on opposite sides.
+- **Min altitude** — `Min altitude ≥ [n]°`, a horizon-obstruction floor (trees, buildings, walls).
+
+The object is considered **in view** when its azimuth falls in an enabled sector *and* its altitude is at or above the floor. On the arc, in-view stretches are drawn solid in the highlight colour while out-of-view stretches are dimmed and thinned; times when the object sits in a disabled sector and the altitude band below the floor are lightly shaded, and the compass-strip entries are highlighted only while in view. **All sky** restores every sector and `Min altitude ≥ 15°`. The setting is session-only and resets when the app restarts.
+
+**Show only objects in my sky** — when this box is ticked, the Observable Objects list itself is filtered to objects that actually pass through an enabled sector above the altitude floor during tonight's darkness window; everything that can only be seen in an obstructed direction is dropped from the list. The filter is applied in `PlannerService::setViewFilter()` and re-runs automatically whenever the sectors, altitude floor, location, or night changes. Unticking it (or **All sky**) restores the full list.
 
 ---
 

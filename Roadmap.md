@@ -1,8 +1,8 @@
 # Roadmap
 
-## Current Status — v1.0.1a
+## Current Status — v1.0.2a
 
-All core features are implemented and working. The table below reflects the state of the codebase as of version 1.0.1a.
+All core features are implemented and working. The table below reflects the state of the codebase as of version 1.0.2a.
 
 | Feature | Status |
 |---|---|
@@ -20,7 +20,8 @@ All core features are implemented and working. The table below reflects the stat
 | Image Rejection Persistence (`.mrj` sidecar files) | ✅ Complete |
 | Thumbnail Strip (viewed images, rejection status) | ✅ Complete |
 | Catalog Breakdown | ✅ Complete |
-| Wikipedia Lookup | ✅ Complete |
+| Wikipedia Lookup (thumbnail) | ✅ Complete |
+| Sky Arc — twilight shading, rise/set times, meridian crossing | ✅ Complete |
 | File Organiser (move, delete, Siril prep — multi-dir) | ✅ Complete |
 | Seestar S50 Mode (planner filter) | ✅ Complete |
 | Seestar USB detection | ✅ Complete |
@@ -50,15 +51,11 @@ The Wikipedia lookup currently shows only the lead image thumbnail alongside the
 
 ### macOS Support
 
-The codebase is cross-platform Qt 6 and compiles on macOS without code changes, but no macOS build or AppImage equivalent has been tested or distributed. Planned work includes CI validation of the macOS build and a `macdeployqt`-based bundle for distribution.
+The codebase is cross-platform Qt 6 and compiles on macOS without code changes. Build instructions with Homebrew and `macdeployqt` are documented in [[Installation]]. macOS is listed as a supported platform in the About dialog. Planned work includes CI validation of the macOS build and a distributable `.dmg` bundle.
 
 ### Blink / Browse Feature
 
 A frame blinker for rapid visual comparison of FITS images, similar to the Blink tool in PixInsight. Users would select a set of subs and step through them quickly to spot tracking failures, satellite trails, poor seeing, or focus drift before committing to a rejection decision.
-
-### Observable Object Arc Visibility Enhancement
-
-Improve the altitude arc display in the Observation Planner to show richer detail per object: a graphical arc over the observable window, annotated rise/set times, twilight boundaries, and meridian crossing. The `PlannerService` already exposes `toJD`, `lst`, and `altitudeDeg` as invokable methods for QML Canvas drawing — this feature builds on that foundation.
 
 ### Tweak Calendar Day Size and Information
 

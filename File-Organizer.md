@@ -49,6 +49,7 @@ Each tool reports:
 - A real-time progress indicator during long operations
 - A summary on completion (files moved / deleted / renamed)
 - Any errors encountered (permission issues, locked files) without aborting the entire batch
+- A dark-themed **console log** panel captures all operation output, with a scrollback and clear button for review
 
 ---
 

@@ -44,7 +44,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 
 ## Current Status
 
-Version **1.0.1a** — all core features are implemented and working on Linux. Windows builds are supported via the same CMake configuration. See [[Roadmap]] for planned improvements.
+Version **1.0.2a** — all core features are implemented and working on Linux. Windows builds are supported via the same CMake configuration. See [[Roadmap]] for planned improvements.
 
 ---
 

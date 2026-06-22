@@ -45,7 +45,8 @@ Meridian/
 ├── CMakeLists.txt
 ├── CMakePresets.json
 ├── build.sh
-└── build-appimage.sh
+├── build-appimage.sh
+└── build-windows.ps1
 ```
 
 ---
