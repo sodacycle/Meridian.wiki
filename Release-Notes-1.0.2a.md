@@ -1,6 +1,6 @@
-# Release Notes — 1.0.1a
+# Release Notes — 1.0.2a
 
-**Meridian 1.0.1a** adds multi-folder scanning, persistent image rejection, a viewed-image thumbnail strip, and several AppImage and UI fixes.
+**Meridian 1.0.2a** adds multi-folder scanning, persistent image rejection, a viewed-image thumbnail strip, and several AppImage and UI fixes.
 
 ---
 
