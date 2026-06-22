@@ -22,7 +22,9 @@ When you are ready, click **Scan FIT** (or **File → Scan FITS Files `Ctrl+Shif
 **During the scan:**
 - A spinning indicator appears next to each folder as it is being processed
 - Partial results appear in the metadata table as each folder finishes — you do not have to wait for all folders to complete
-- The status bar shows which file is being processed and how many have been found so far
+- The progress bar shows the full path of each file as it is scanned, alongside a running count of how many have been found
+
+You can click **Stop** at any time. The scan halts immediately and the metadata for every file scanned **up to that point** — including a partially-scanned folder — is shown in the table, with the summaries and calendar built from it. Stopping does not discard work already done.
 
 When the scan completes:
 
@@ -44,6 +46,7 @@ Scanning is non-destructive — no files are moved, renamed, or modified.
 | **Seestar Panel** | Connection state, telescope file detection, and free-space readout for a connected Seestar telescope |
 | **Target Summary** | Per-object summary: exposure time, sub count, filters, equipment |
 | **Catalog Breakdown** | Imaging history grouped by astronomical catalog |
+| **Observed Sky Paths** | Sky-arc chart of every observed target's altitude across tonight, each in its own colour |
 | **Imaging Calendar** | Month view with session history, moon phase, and weather |
 | **Calibration Summary** | Calibration frames grouped by type and settings |
 | **File Details Table** | Full table of all scanned FITS files and their header fields |
@@ -55,6 +58,15 @@ Scanning is non-destructive — no files are moved, renamed, or modified.
 - Click a **date** in the Imaging Calendar to filter to all images from that night
 
 Click **Show All** (appears after filtering) to restore the full list.
+
+### Observed Sky Paths
+
+Below the Catalog Breakdown, a sky-arc chart — the same altitude-vs-time view used by the planner's [[Observation Planner|Sky Arc]] — plots every observed target. Each target's altitude curve across tonight's night window (18:00–06:00 local) is drawn in its own colour, derived from the RA/Dec in its FITS headers and your site latitude.
+
+- The chart shares the planner's styling: **twilight shading** (astronomical / nautical / civil), the **15° planning limit** and 30°/60° altitude grid, and an **hourly UTC time axis**.
+- A **colour legend** below the chart lists every observed target. **Click a target** (legend chip) to highlight its curve; every other curve greys out. Click it again, or click the chart background, to restore.
+
+Requires a site location (captured from FITS headers or set in the planner) and FITS files with valid RA/Dec headers.
 
 ### Opening an Image
 

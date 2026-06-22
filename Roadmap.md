@@ -1,41 +1,64 @@
 # Roadmap
 
-## Current Status — v1.0.2a
+## Feature Ledger
 
-All core features are implemented and working. The table below reflects the state of the codebase as of version 1.0.2a.
+The matrix tracks which release each feature shipped in. **1.0b** was the initial beta; **1.0.1a** and **1.0.2a** are the documented stable releases. The **Dev** column reflects the current development state, linked to the most recent commit.
 
-| Feature | Status |
-|---|---|
-| FITS Scanner | ✅ Complete |
-| Multi-Folder Scan (add/remove directories, partial results) | ✅ Complete |
-| Metadata Table | ✅ Complete |
-| Target Summary | ✅ Complete |
-| Calibration Summary | ✅ Complete |
-| Imaging Calendar + weather overlay | ✅ Complete |
-| Moon phase calculation | ✅ Complete |
-| Observation Planner (astronomical math) | ✅ Complete |
-| DSO Catalog (13 000+ objects) | ✅ Complete |
-| FITS Image Viewer (stretch, denoise, rejection) | ✅ Complete |
-| JPEG Viewer Support (`.jpg` / `.jpeg` in Image Viewer) | ✅ Complete |
-| Image Rejection Persistence (`.mrj` sidecar files) | ✅ Complete |
-| Thumbnail Strip (viewed images, rejection status) | ✅ Complete |
-| Catalog Breakdown | ✅ Complete |
-| Wikipedia Lookup (thumbnail) | ✅ Complete |
-| Sky Arc — twilight shading, rise/set times, meridian crossing | ✅ Complete |
-| File Organiser (move, delete, Siril prep — multi-dir) | ✅ Complete |
-| Seestar USB detection | ✅ Complete |
-| Light Pollution lookup | ✅ Complete |
-| Night Scheduler | ✅ Complete |
-| Linux native build | ✅ Complete |
-| AppImage packaging (KIO workers bundled) | ✅ Complete |
-| Windows build | ✅ Complete |
-| Wayland support | ✅ Complete |
+Legend: ✅ present · 🚧 framework only / in progress · — not present.
+
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/70c3397) |
+|---|:---:|:---:|:---:|
+| FITS Scanner | ✅ | ✅ | ✅ |
+| Multi-Folder Scan (add/remove directories, partial results) | ✅ | ✅ | ✅ |
+| Metadata Table | ✅ | ✅ | ✅ |
+| Target Summary | ✅ | ✅ | ✅ |
+| Calibration Summary | ✅ | ✅ | ✅ |
+| Imaging Calendar + weather overlay | ✅ | ✅ | ✅ |
+| Moon phase calculation | ✅ | ✅ | ✅ |
+| Observation Planner (astronomical math) | ✅ | ✅ | ✅ |
+| DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ |
+| FITS Image Viewer (stretch, denoise, rejection) | ✅ | ✅ | ✅ |
+| JPEG Viewer Support (`.jpg` / `.jpeg` in Image Viewer) | ✅ | ✅ | ✅ |
+| Image Rejection Persistence (`.mrj` sidecar files) | ✅ | ✅ | ✅ |
+| Thumbnail Strip (viewed images, rejection status) | ✅ | ✅ | ✅ |
+| Catalog Breakdown | ✅ | ✅ | ✅ |
+| Wikipedia Lookup (thumbnail) | ✅ | ✅ | ✅ |
+| File Organiser (move, delete, Siril prep — multi-dir) | ✅ | ✅ | ✅ |
+| Seestar USB detection | ✅ | ✅ | ✅ |
+| Light Pollution lookup | ✅ | ✅ | ✅ |
+| Night Scheduler | ✅ | ✅ | ✅ |
+| Linux native build | ✅ | ✅ | ✅ |
+| AppImage packaging (KIO workers bundled) | ✅ | ✅ | ✅ |
+| Windows build | ✅ | ✅ | ✅ |
+| Wayland support | ✅ | ✅ | ✅ |
+| Viewable-area compass filter (sectors + min altitude) | — | ✅ | ✅ |
+| UTC / AM-PM clock toggle | — | ✅ | ✅ |
+| Sky Arc — rise/set bearings, transit label, compass strip | — | ✅ | ✅ |
+| Sky Arc — fixed 18:00–06:00 night window | — | ✅ | ✅ |
+| `azimuthDeg()` C++ helper | — | ✅ | ✅ |
+| Planner timeframe anchored to site longitude (not PC timezone) | — | — | ✅ |
+| Comment-free, self-documenting source pass | — | — | ✅ |
+| Scan: live file path on progress bar + partial results on Stop | — | — | ✅ |
+| Observed Sky Paths (per-target colour altitude arcs, select to highlight) | — | — | ✅ |
+| Sky Arc Detailed View (360° dome) | — | — | 🚧 |
+| Imaging Calendar month / 7-day / 3-day views | — | — | ✅ |
+| Planner calendar density (scheduled-target rows) | — | — | 🚧 |
 
 ---
 
 ## Planned / In Progress
 
 These are areas being actively considered or worked on. They are not guaranteed or committed to any release timeline.
+
+### Sky Arc Detailed View
+
+A full 360° interactive sky dome, in the style of KStars and other planetarium tools, opening in its own window from a **Detailed View** button beside the Sky Arc in the Observation Planner. The launcher and window framework are already in place (`SkyArcDetailedWindow.qml`); the interactive dome itself is the upcoming work. Planned capabilities:
+
+- Pan and zoom across the whole sky dome
+- Live object positions driven by the user's location and timezone
+- Horizon, altitude, and azimuth grid overlays with cardinal and meridian reference
+- Overlay of previously collected target data from the user's imaging history
+- Selectable objects linked back to the planner
 
 ### Seestar Integration
 
@@ -58,7 +81,12 @@ A frame blinker for rapid visual comparison of FITS images, similar to the Blink
 
 ### Tweak Calendar Day Size and Information
 
-Resize the calendar day cells to accommodate more data per night: imaging targets observed, total integration time, and equipment used alongside the existing moon phase and weather overlay. Includes a configurable density setting so users can balance information richness against calendar readability.
+Resize the calendar day cells to accommodate more data per night: imaging targets observed, total integration time, and equipment used alongside the existing moon phase and weather overlay. Includes a configurable view setting so users can balance breadth against per-night detail.
+
+- **Imaging Calendar** (main window) — a **View** selector chooses the time span shown within the same month-sized area: **Compact** is the full month grid; **Normal** is a single 7-day week (each day a full weekday-width column); **Detailed** is a 3-day view splitting the width into three. Fewer days means taller cells, so Normal and Detailed add more target rows, a total-integration line, and the equipment (telescope) used. Navigation steps by month / week / 3 days to match.
+- **Planner calendar** — a density control (Compact / Normal / Detailed) tunes how many scheduled targets are listed per night before collapsing to a "+N more" summary, and scales the cell height to match.
+
+Remaining work: persist the preference across sessions, broaden the per-night equipment/data aggregation (cameras, filters, sub counts), and align the planner calendar with the same month/week/3-day view model.
 
 ### Stacking Integration
 
