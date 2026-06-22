@@ -89,6 +89,22 @@ The object is considered **in view** when its azimuth falls in an enabled sector
 
 ---
 
+## Detailed Sky View
+
+A **Detailed View** button beside the Sky Arc label opens a full 360° interactive sky dome in its own window (`SkyArcDetailedWindow.qml`), in the style of KStars and other planetarium tools.
+
+The rendering follows KStars' projector model: a **focus-centred azimuthal-equidistant projection**. Rather than a fixed zenith-up bitmap, the view has a *focus* (the alt/az point at screen centre) and a *zoom scale*; every sky point is projected relative to that focus and then scaled to the viewport. The default focus is the zenith, which gives the familiar whole-hemisphere dome (horizon at the rim).
+
+- **Pan re-centres the sky** — dragging moves the focus point across the sky (changing the centre's altitude and azimuth), exactly as KStars pans, so you can swing the view toward any horizon and keep panning past it. Scroll or **Zoom In/Out** changes the scale; **Reset View** returns to the zenith at 1×. The side panel shows the current focus alt/az and zoom.
+- **Live positions** — every catalogue object the planner currently lists is plotted at its real-time altitude/azimuth for your location, recomputed from the site longitude and refreshed every 30 seconds. Objects below the horizon are hidden.
+- **Imaging-history overlay** — objects you have already imaged are drawn as filled accent dots sized by total integration time (cross-referenced through `targetSummaryModel`); catalogue objects you have not imaged appear as small faint dots.
+- **Grid overlays** — horizon circle, altitude rings (15°–75°), azimuth spokes with the meridian (N–S) emphasised, cardinal/intercardinal labels, and the zenith point, all sampled and drawn through the same projector. Toggle with the **Grid** button; object labels toggle with **Labels**.
+- **Selectable, linked to the planner** — click an object to select it; the selection is mirrored two-way with the planner's Sky Arc, so picking an object in the dome loads it in the planner detail panel (and vice-versa). The side panel shows the selected object's type and hours imaged.
+
+The window opens with the planner's current location; it needs a site location and a computed object list.
+
+---
+
 ## Horizon Limit
 
 A configurable minimum altitude (default 15°) excludes objects that never rise high enough for useful imaging. Objects below this threshold are omitted from results entirely.

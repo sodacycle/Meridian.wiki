@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/70c3397) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/5d4ed07) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -27,23 +27,13 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Viewable-area compass filter | — | ✅ | ✅ |
 | Observed Sky Paths | — | — | ✅ |
 | Imaging Calendar month / 7-day / 3-day views | — | — | ✅ |
-| Sky Arc Detailed View (360° dome) | — | — | 🚧 |
+| Sky Arc Detailed View (360° dome) | — | — | ✅ |
 
 ---
 
 ## Planned / In Progress
 
 These are areas being actively considered or worked on. They are not guaranteed or committed to any release timeline.
-
-### Sky Arc Detailed View
-
-A full 360° interactive sky dome, in the style of KStars and other planetarium tools, opening in its own window from a **Detailed View** button beside the Sky Arc in the Observation Planner. The launcher and window framework are already in place (`SkyArcDetailedWindow.qml`); the interactive dome itself is the upcoming work. Planned capabilities:
-
-- Pan and zoom across the whole sky dome
-- Live object positions driven by the user's location and timezone
-- Horizon, altitude, and azimuth grid overlays with cardinal and meridian reference
-- Overlay of previously collected target data from the user's imaging history
-- Selectable objects linked back to the planner
 
 ### Seestar Integration
 
@@ -64,14 +54,13 @@ The codebase is cross-platform Qt 6 and compiles on macOS without code changes. 
 
 A frame blinker for rapid visual comparison of FITS images, similar to the Blink tool in PixInsight. Users would select a set of subs and step through them quickly to spot tracking failures, satellite trails, poor seeing, or focus drift before committing to a rejection decision.
 
-### Tweak Calendar Day Size and Information
+### Calendar Refinements
 
-Resize the calendar day cells to accommodate more data per night: imaging targets observed, total integration time, and equipment used alongside the existing moon phase and weather overlay. Includes a configurable view setting so users can balance breadth against per-night detail.
+The Imaging Calendar now offers Compact (month) / Normal (7-day) / Detailed (3-day) views with richer per-night cells (see the [[Getting Started]] page). Remaining follow-ups:
 
-- **Imaging Calendar** (main window) — a **View** selector chooses the time span shown within the same month-sized area: **Compact** is the full month grid; **Normal** is a single 7-day week (each day a full weekday-width column); **Detailed** is a 3-day view splitting the width into three. Fewer days means taller cells, so Normal and Detailed add more target rows, a total-integration line, and the equipment (telescope) used. Navigation steps by month / week / 3 days to match.
-- **Planner calendar** — a density control (Compact / Normal / Detailed) tunes how many scheduled targets are listed per night before collapsing to a "+N more" summary, and scales the cell height to match.
-
-Remaining work: persist the preference across sessions, broaden the per-night equipment/data aggregation (cameras, filters, sub counts), and align the planner calendar with the same month/week/3-day view model.
+- Persist the selected view across sessions.
+- Broaden the per-night equipment/data aggregation (cameras, filters, sub counts) shown in the wider views.
+- Bring the planner calendar onto the same month / 7-day / 3-day view model (it currently has only a density control for scheduled-target rows).
 
 ### Stacking Integration
 
