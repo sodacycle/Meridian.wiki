@@ -130,6 +130,30 @@ Objects can be toggled in/out of a per-night plan directly from the Planner. The
 
 ---
 
+## Planner Calendar
+
+The calendar at the bottom of the Planner doubles as a session planner. It uses the same look and the same **month / 7-day / 3-day** view model as the [[Getting Started|Imaging Calendar]], selectable from the **View** control:
+
+- **Compact** — full month grid.
+- **Normal** — the 7-day week containing the selected night, each day a full weekday-width column.
+- **Detailed** — a 3-day view splitting the width into thirds, with the most room per night.
+
+Navigation (`‹ ›`) steps by month / week / 3 days to match, and the calendar follows the planned night (set with the header arrows or by clicking a day). Each cell shows the day number, moon phase, and weather (cloud cover, temperature, and humidity together), and the scheduled targets as coloured pills. Selecting a day highlights just its **outer box**.
+
+**Selecting objects** — in Normal and Detailed views, clicking a scheduled target pill switches the planner to that night and loads the object into the detail panel (stats, Sky Arc, etc.), matching it against the recomputed object list.
+
+### Time-blocking (Detailed view)
+
+In **Detailed (3-day)** view each cell is split: the scheduled-target pills list in the upper area, and the bottom third is a **horizontal night timeline** running 18:00 → 06:00. With an object selected, **drag across the timeline** to block out an observing slot for it — drags snap to 15-minute steps and show a live coloured preview. Each block is a coloured horizontal bar (one lane per block) labelled with the object and its time range; **click a bar to remove it**.
+
+Time blocks are stored by `SchedulerService` independently of the object list and persist via `QSettings`:
+
+- `schedulerService.addBlock(date, name, startMin, endMin)` — add a block (minutes measured from 18:00)
+- `schedulerService.removeBlockAt(date, index)` — remove a block
+- `schedulerService.blocksForDate(date)` — list a night's blocks as `{ object, start, end, index }`
+
+---
+
 ## Wikipedia Panel
 
 Select any object in the Planner list to see live data from Wikipedia alongside the stats panel.

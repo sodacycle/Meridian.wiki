@@ -73,7 +73,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 |---|---|---|
 | `CatalogService` | `catalogService` | Loads `ngc-ic-messier-catalog.json` (13 000+ objects) at startup |
 | `PlannerService` | `plannerService` | Computes tonight's visible objects; exposes `VisibleObjectsModel` |
-| `SchedulerService` | `schedulerService` | Stores per-night object selections, persisted via `QSettings` |
+| `SchedulerService` | `schedulerService` | Stores per-night object selections and timed observing blocks, persisted via `QSettings` |
 | `LocationService` | `locationService` | Requests GPS position via `Qt::Positioning`; broadcasts via signal |
 | `WeatherService` | `weatherService` | Fetches historical weather from Open-Meteo for the scan date range |
 | `LightPollutionService` | `lightPollutionService` | Looks up Bortle class and SQM by coordinates |

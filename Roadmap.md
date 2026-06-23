@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/ba610c5) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/be8828f) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -27,6 +27,8 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Viewable-area compass filter | — | ✅ | ✅ |
 | Observed Sky Paths | — | — | ✅ |
 | Imaging Calendar month / 7-day / 3-day views | — | — | ✅ |
+| Planner calendar month / 7-day / 3-day views + per-object selection | — | — | ✅ |
+| Session time-blocking timeline (Detailed planner view) | — | — | ✅ |
 | Sky Arc Detailed View (360° dome) | — | — | ✅ |
 
 ---
@@ -56,11 +58,11 @@ A frame blinker for rapid visual comparison of FITS images, similar to the Blink
 
 ### Calendar Refinements
 
-The Imaging Calendar now offers Compact (month) / Normal (7-day) / Detailed (3-day) views with richer per-night cells (see the [[Getting Started]] page). Remaining follow-ups:
+Both the Imaging Calendar and the Planner calendar now offer Compact (month) / Normal (7-day) / Detailed (3-day) views with richer per-night cells (see the [[Getting Started]] and [[Observation Planner]] pages). Remaining follow-ups:
 
 - Persist the selected view across sessions.
 - Broaden the per-night equipment/data aggregation (cameras, filters, sub counts) shown in the wider views.
-- Bring the planner calendar onto the same month / 7-day / 3-day view model (it currently has only a density control for scheduled-target rows).
+- Extend the Detailed-view time-blocking (drag-to-resize/move existing blocks, conflict highlighting).
 
 ### Stacking Integration
 
