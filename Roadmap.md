@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/5d4ed07) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/ba610c5) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
