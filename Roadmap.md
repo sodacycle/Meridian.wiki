@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/be8828f) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/61f1f1b) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -30,6 +30,11 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Planner calendar month / 7-day / 3-day views + per-object selection | — | — | ✅ |
 | Session time-blocking timeline (Detailed planner view) | — | — | ✅ |
 | Sky Arc Detailed View (360° dome) | — | — | ✅ |
+| Sky Arc as horizontally-locked horizon dome (zoom + degree marks) | — | — | ✅ |
+| Sky Arc panning locked to viewable-area sectors | — | — | ✅ |
+| Planner single-scroll page layout | — | — | ✅ |
+| Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ |
+| Menu-bar entries + hover tooltips | — | — | ✅ |
 
 ---
 

@@ -22,7 +22,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 | **Thumbnail Strip** | Scrollable strip of every image viewed this session with rejection status |
 | **Rejection Persistence** | Rejection marks saved as `.mrj` sidecar files; survive app restarts |
 | **Catalog Breakdown** | Imaging history grouped by catalog (Messier, NGC, IC, Sharpless, …) |
-| **Wikipedia Lookup** | On-demand thumbnail and article summary fetched from Wikipedia |
+| **Wikipedia Lookup** | On-demand Wikipedia lead-image thumbnail shown beside the object stats |
 | **File Organiser** | Batch move, Siril prep, JPG cleanup, and empty-folder removal |
 | **Seestar S50 Mode** | Filters planner to objects the smart telescope can reach |
 | **Light Pollution** | Automatic Bortle/SQM lookup by GPS or FITS coordinates |

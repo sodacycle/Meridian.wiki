@@ -51,6 +51,19 @@ Scanning is non-destructive — no files are moved, renamed, or modified.
 | **Calibration Summary** | Calibration frames grouped by type and settings |
 | **File Details Table** | Full table of all scanned FITS files and their header fields |
 
+### Menu Bar
+
+The menu bar gives keyboard-driven access to the most common actions:
+
+| Menu | Entries |
+|---|---|
+| **File** | Add Folder… `Ctrl+O` · Scan FITS Files `Ctrl+Shift+S` · Stop `Ctrl+.` · Exit `Ctrl+Q` |
+| **Tools** | Open Planner… `Ctrl+P` · **Detailed Sky View… `Ctrl+Shift+P`** (opens the 360° planetarium dome) · Advanced Tools submenu (organise, Siril prep, empty-folder cleanup, JPG tools) |
+| **View** | **Imaging Calendar View** submenu (Compact / Normal / Detailed) · **Show Observed Sky Paths** toggle · Open in Viewer · Reject / Delete the selected file |
+| **Help** | About Meridian… |
+
+The **Imaging Calendar View** items mirror the calendar's own **View** selector, and **Show Observed Sky Paths** hides or shows the sky-arc panel under the Catalog Breakdown.
+
 ### Filtering
 
 - Click a **target name** in the Target Summary to filter the metadata table to that object
@@ -61,7 +74,7 @@ Click **Show All** (appears after filtering) to restore the full list.
 
 ### Observed Sky Paths
 
-Below the Catalog Breakdown, a sky-arc chart — the same altitude-vs-time view used by the planner's [[Observation Planner|Sky Arc]] — plots every observed target. Each target's altitude curve across tonight's night window (18:00–06:00 local) is drawn in its own colour, derived from the RA/Dec in its FITS headers and your site latitude.
+Below the Catalog Breakdown, an altitude-vs-time sky-arc chart plots every observed target. Each target's altitude curve across tonight's night window (18:00–06:00 local) is drawn in its own colour, derived from the RA/Dec in its FITS headers and your site latitude. (The [[Observation Planner|planner's Sky Arc]] is a different, horizon-dome view.)
 
 - The chart shares the planner's styling: **twilight shading** (astronomical / nautical / civil), the **15° planning limit** and 30°/60° altitude grid, and an **hourly UTC time axis**.
 - A **colour legend** below the chart lists every observed target. **Click a target** (legend chip) to highlight its curve; every other curve greys out. Click it again, or click the chart background, to restore.
@@ -91,7 +104,7 @@ The **Advanced Tools** panel contains batch operations: organising stacked files
 ## Tips
 
 - **Temperature units** — click the `°C / °F` button in the calendar header to toggle units. The preference is remembered across sessions.
-- **Wikipedia info** — in the Planner, select any object to see a Wikipedia thumbnail and article summary fetched on demand.
+- **Wikipedia info** — in the Planner, select any object to see its Wikipedia lead-image thumbnail, fetched on demand.
 - **Seestar mode** — if you image with a Seestar S50, enable Seestar mode in the Planner to restrict results to objects within the telescope's reach.
 - **Light pollution** — Meridian automatically looks up your Bortle class and SQM value from your GPS or FITS coordinates.
 - **Rejection persistence** — rejected images are saved as `.mrj` sidecar files on disk so your culling work survives between sessions.

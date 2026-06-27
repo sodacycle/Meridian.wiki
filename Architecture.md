@@ -21,7 +21,7 @@ Meridian/
 │   ├── weatherservice.*    Open-Meteo HTTP fetcher
 │   ├── locationservice.*   OS GPS position via Qt Positioning
 │   ├── lightpollutionservice.* Bortle/SQM lookup by coordinates
-│   ├── wikiservice.*       Wikipedia infobox fetcher and parser
+│   ├── wikiservice.*       Wikipedia thumbnail + article-extract fetcher
 │   └── seestarservice.*    Seestar S50 USB mount detector
 ├── qml/                    QML / UI layer
 │   ├── main.qml            Root window, tab bar, top-level layout
@@ -31,10 +31,12 @@ Meridian/
 │   ├── CalibrationSummaryView.qml
 │   ├── ImagingCalendar.qml
 │   ├── CatalogBreakdown.qml
+│   ├── ObservedSkyDome.qml      Altitude-vs-time chart of observed targets (main window)
 │   ├── FileDetailsView.qml
 │   ├── FitsImageViewer.qml
 │   ├── FitsViewerManager.qml
 │   ├── PlannerWindow.qml
+│   ├── SkyArcDetailedWindow.qml 360° interactive sky dome (planetarium)
 │   ├── AboutDialog.qml
 │   └── components/         Reusable sub-components
 │       └── ProgressIndicator.qml
@@ -77,7 +79,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `LocationService` | `locationService` | Requests GPS position via `Qt::Positioning`; broadcasts via signal |
 | `WeatherService` | `weatherService` | Fetches historical weather from Open-Meteo for the scan date range |
 | `LightPollutionService` | `lightPollutionService` | Looks up Bortle class and SQM by coordinates |
-| `WikiService` | `wikiService` | Fetches and parses Wikipedia infobox data on demand |
+| `WikiService` | `wikiService` | Fetches a Wikipedia lead-image thumbnail and article extract on demand |
 | `SeestarService` | `seestarService` | Polls for Seestar S50 USB mount; exposes `connected`, `mountPath`, `freeBytes` |
 
 ---

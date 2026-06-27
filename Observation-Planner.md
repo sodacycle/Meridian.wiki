@@ -10,6 +10,18 @@ Click **Planner** in the toolbar. If your GPS position was obtained automaticall
 
 ---
 
+## Page layout
+
+The whole planner page **scrolls as one** (a single vertical scroll below the manual-location bar, which stays pinned at the top). Nothing inside scrolls on its own — instead the sections stack and the page grows:
+
+- **Observable Objects list** (upper left) — the sortable/searchable target table. Its height tracks the upper working area, so it extends as that area grows.
+- **Detail column** (upper right) — the selected object's stats, Wikipedia thumbnail, Sky Arc, light-pollution panel, and viewable-area controls. As this column's content grows (e.g. when the Wikipedia thumbnail or light-pollution lookup loads), the upper area grows with it and **pushes the rest of the page downward**.
+- **Calendar** (bottom) — drawn at its natural full height (no internal scroll); it sits below the upper area and is pushed down as the detail column grows.
+
+When everything fits, the upper area fills the window and the calendar sits at the bottom; when the detail column grows past that, the page scrolls and the calendar moves below the fold.
+
+---
+
 ## Night Selection
 
 Use the **night offset slider** to shift the computation forward or backward by days. The planner always works from astronomical twilight end to astronomical twilight start.
@@ -39,7 +51,7 @@ All calculations are implemented in `PlannerService` (C++):
 5. **Altitude** — `sin(alt) = sin(dec)·sin(lat) + cos(dec)·cos(lat)·cos(HA)`
 6. **Rise/Set Hour Angle** — solved analytically: `cos(HA₀) = (sin(horizon) − sin(dec)·sin(lat)) / (cos(dec)·cos(lat))`
 
-These same helpers (`toJD`, `lst`, `altitudeDeg`, `azimuthDeg`) are also exposed as `Q_INVOKABLE` methods so QML Canvas can draw altitude- and azimuth-over-time curves for selected objects. `azimuthDeg` returns a compass bearing measured from North (0° = N, 90° = E), increasing eastward. A simplified solar position algorithm runs in JavaScript alongside these to compute sun altitude at each time step, driving the twilight shading on the arc.
+These same helpers (`toJD`, `lst`, `altitudeDeg`, `azimuthDeg`) are also exposed as `Q_INVOKABLE` methods so the QML Canvas views can plot object positions and paths — the planner's Sky Arc horizon dome and the main-window Observed Sky Paths chart. `azimuthDeg` returns a compass bearing measured from North (0° = N, 90° = E), increasing eastward. A simplified solar position algorithm runs in JavaScript alongside these to compute sun altitude, driving the twilight shading on the Observed Sky Paths chart and the sunset/sunrise markers on the Sky Arc.
 
 ---
 
@@ -65,16 +77,18 @@ The column header and the stat label switch between `UTC Visible` and `Local Vis
 
 ## Sky Arc
 
-Selecting an object opens a sky arc panel below the object's stats and just above the light-pollution panel. The whole detail panel scrolls (like the FITS viewer), so the arc is always drawn at a usable minimum size (240 px tall, 360 px wide) regardless of window size — scrollbars appear when the content is taller or wider than the available space. The graph spans a fixed 12-hour night window — 18:00 to 06:00 local time — centred on the observing location's local midnight. That midnight reference is derived from the site's longitude (UTC = local − longitude/15), not the computer's timezone, so the window is anchored to your observing location rather than the PC clock. The arc shows the object's altitude through the night and includes:
+Selecting an object opens a sky arc panel below the object's stats and just above the light-pollution panel. It is part of the right-hand detail column, which grows with its content and pushes the rest of the page down (the whole page scrolls — see [Page layout](#page-layout) above); the arc itself is drawn at a fixed 240 px tall.
 
-- **Twilight shading** — vertical color bands across the canvas reflect the sun's position at each moment within the night window: astronomical twilight (−18° to −12°), nautical (−12° to −6°), and civil (−6° to 0°). Computed via a single-formula solar position approximation accurate to ±1°.
-- **15° planning limit** — a dashed line marks the minimum altitude threshold below which the arc is not drawn.
-- **Altitude grid** — dashed lines at 30° and 60° with labels on the left edge.
-- **Meridian crossing** — a vertical dashed line where the object transits (Hour Angle = 0), drawn only when the transit falls within the night window. A label at the peak shows peak altitude and UTC transit time.
-- **Rise / set annotations** — UTC times labelled at the left and right endpoints of the arc (▲ rise, ▼ set), each followed by the 16-point compass bearing (e.g. `▲ 21:30 ESE`). Interpolated to sub-step precision. Not shown for circumpolar objects.
-- **Midnight dot** — a filled circle on the arc at local midnight.
-- **Hourly time axis** — a dashed vertical gridline and UTC label at each whole hour across the night.
-- **Compass strip** — a row beneath the time axis showing the object's 16-point compass direction (N / NE / E / … / NW) at each hour it is above the horizon, so you know where to point. Entries are highlighted when the object is inside the viewable area (below) and dimmed otherwise.
+The Sky Arc is a **horizontally-locked sky dome** — the same focus-centred azimuthal-equidistant projection as the [Detailed View](#detailed-sky-view) dome, but confined to the panel and locked so it can only rotate around the horizon. The view always looks **at the horizon** (the curved horizon line runs across the bottom, the zenith is at the top), with the cardinal/intercardinal labels (N · NE · E · SE · S · SW · W · NW) sitting on the horizon. Only the **degree lines of the skybox** are drawn — there is no background star field.
+
+- **Horizontally locked** — you can drag left/right (or horizontally scroll) to spin the dome around the horizon; the altitude/vertical aim never changes. The view auto-centres on the object's meridian (transit) direction when you select a new object or change the night.
+- **Panning is bounded by your viewable area** — when you have enabled all directions, the dome pans freely through the full 360°. When you have disabled some, panning is **clamped to the enabled compass sectors** (the [viewable-area](#viewable-area) band), so you can only swing across the sky you can actually observe; if that band is narrower than the current field of view the dome simply locks centred on it. The bound updates live as you toggle directions and tightens/loosens with zoom.
+- **Zoom the horizon** — use the **+ / −** buttons in the panel header, or scroll the wheel up/down while hovering the arc. Zoom **stretches the view horizontally** (a narrower slice of horizon fills the panel), and as you zoom in the azimuth grid and labels subdivide automatically — extra **degree marks appear between the cardinal directions** (45° → 30° → 15° → 10° → 5° → 2° → 1° as space allows), with their azimuth value printed on the horizon.
+- **Skybox grid** — altitude rings at 15°/30°/45°/60°/75° (labelled up the centre), azimuth spokes (cardinals at the base zoom, subdividing as you zoom in) with the N–S meridian emphasised, and a bright horizon line.
+- **Object path** — the selected object's full above-horizon track is projected through the same dome as a curve.
+- **Markers** — a dot at the object's transit (peak altitude + UTC time), and dots where the object sits at **sunset (▲)** and **sunrise (▼)** so you can see the night window on its path.
+- **Below-horizon notice** — if the object never rises during the night, the panel says so instead of drawing an empty graph.
+
 
 ### Viewable area
 
@@ -83,7 +97,7 @@ A compact control at the very bottom of the detail panel — below the light-pol
 - **Compass-sector toggles** — the sky is divided into 8 directions (N, NE, E, SE, S, SW, W, NW), each a 45° sector. Tap the directions you *can* see to enable them; disabled directions are treated as obstructed. Because each sector toggles independently, non-contiguous views work too — e.g. enable `NE`, `E`, `SE`, `S` for a site that can see north-east through south but has no westerly sky at all, or leave gaps for obstructions on opposite sides.
 - **Min altitude** — `Min altitude ≥ [n]°`, a horizon-obstruction floor (trees, buildings, walls).
 
-The object is considered **in view** when its azimuth falls in an enabled sector *and* its altitude is at or above the floor. On the arc, in-view stretches are drawn solid in the highlight colour while out-of-view stretches are dimmed and thinned; times when the object sits in a disabled sector and the altitude band below the floor are lightly shaded, and the compass-strip entries are highlighted only while in view. **All sky** restores every sector and `Min altitude ≥ 15°`. The setting is session-only and resets when the app restarts.
+The object is considered **in view** when its azimuth falls in an enabled sector *and* its altitude is at or above the floor. The enabled sectors set the **Sky Arc** panning bounds (above) and the **Detailed View** dome's opening direction, and — with **Show only objects in my sky** — filter the Observable Objects list. **All sky** restores every sector and `Min altitude ≥ 15°`. The setting is session-only and resets when the app restarts.
 
 **Show only objects in my sky** — when this box is ticked, the Observable Objects list itself is filtered to objects that actually pass through an enabled sector above the altitude floor during tonight's darkness window; everything that can only be seen in an obstructed direction is dropped from the list. The filter is applied in `PlannerService::setViewFilter()` and re-runs automatically whenever the sectors, altitude floor, location, or night changes. Unticking it (or **All sky**) restores the full list.
 
@@ -93,7 +107,9 @@ The object is considered **in view** when its azimuth falls in an enabled sector
 
 A **Detailed View** button beside the Sky Arc label opens a full 360° interactive sky dome in its own window (`SkyArcDetailedWindow.qml`), in the style of KStars and other planetarium tools.
 
-The rendering follows KStars' projector model: a **focus-centred azimuthal-equidistant projection** drawn on a dark night-sky background. Rather than a fixed zenith-up bitmap, the view has a *focus* (the alt/az point at screen centre) and a *zoom scale*; every sky point is projected relative to that focus and then scaled to the viewport. The default focus is the zenith, which gives the familiar whole-hemisphere dome (horizon at the rim).
+The rendering follows KStars' projector model: a **focus-centred azimuthal-equidistant projection** drawn on a dark night-sky background. Rather than a fixed zenith-up bitmap, the view has a *focus* (the alt/az point at screen centre) and a *zoom scale*; every sky point is projected relative to that focus and then scaled to the viewport.
+
+The window **opens looking at the horizon**, centred on the direction you can actually observe: the start azimuth is the circular mean of the [viewable-area](#viewable-area) directions you have enabled. With all directions enabled (the default) the view starts looking due **north** along the horizon. The level horizon line rests in the **bottom third** of the window so the sky fills the space above it; as you tilt the view upward the centre eases back toward the middle, and **Reset View** returns to the zenith for the familiar whole-hemisphere dome (horizon at the rim). The dome grows and shrinks with the window as you resize it.
 
 - **Real star field** — a built-in bright-star catalogue (`src/bright-stars.json`, ~2,800 stars to magnitude 5.5, loaded via `CatalogService::brightStars()`) is plotted at each star's live altitude/azimuth for your location and time, sized and brightness-faded by magnitude. The field refreshes with the live clock so the sky stays current.
 - **Pan re-centres the sky** — dragging moves the focus point across the sky (changing the centre's altitude and azimuth), exactly as KStars pans, so you can swing the view toward any horizon and keep panning past it. Scroll or **Zoom In/Out** changes the scale; **Reset View** returns to the zenith at 1×. The side panel shows the current focus alt/az and zoom. (To keep panning smooth, the star field is redrawn when you stop moving rather than on every frame.)
@@ -101,7 +117,6 @@ The rendering follows KStars' projector model: a **focus-centred azimuthal-equid
 - **Imaging-history overlay** — objects you have already imaged are drawn in their own colour, sized by total integration time (cross-referenced through `targetSummaryModel`), each with its diurnal **path** across the sky; catalogue objects you have not imaged appear as small faint dots.
 - **Selected object highlighted** — the selected object is ringed and its path drawn thicker in its colour; the selection is mirrored two-way with the planner's Sky Arc, so picking an object in the dome loads it in the planner detail panel (and vice-versa).
 - **Grid overlays** — horizon circle, altitude rings (15°–75°), azimuth spokes with the meridian (N–S) emphasised, cardinal/intercardinal labels, and the zenith point, all sampled and drawn through the same projector. Toggle with the **Grid** button; object labels toggle with **Labels**.
-
 A legend in the side panel explains each marker (star, catalogue object, imaged target, selected). The window opens with the planner's current location; it needs a site location and a computed object list.
 
 ---
@@ -138,7 +153,9 @@ The calendar at the bottom of the Planner doubles as a session planner. It uses 
 - **Normal** — the 7-day week containing the selected night, each day a full weekday-width column.
 - **Detailed** — a 3-day view splitting the width into thirds, with the most room per night.
 
-Navigation (`‹ ›`) steps by month / week / 3 days to match, and the calendar follows the planned night (set with the header arrows or by clicking a day). Each cell shows the day number, moon phase, and weather (cloud cover, temperature, and humidity together), and the scheduled targets as coloured pills. Selecting a day highlights just its **outer box**.
+Navigation (`‹ ›`) steps by month / week / 3 days to match, and the calendar follows the planned night (set with the header arrows or by clicking a day). Each cell shows the day number and a single weather/moon line, with the scheduled targets as coloured pills below. In **Detailed** view the line reads **cloud chance | temperature | 💨 wind speed & direction | 🌇 sunset – 🌅 sunrise | moon phase** (e.g. `☀️ 20% | 🌡 12°C | 💨 12 km/h NE | 🌇 21:45 – 🌅 06:12 | 🌕`). **Normal** view is more compact — it drops the sunset/sunrise times and the wind emoji (`☀️ 20% | 🌡 12°C | 12 km/h NE | 🌕`). Both are drawn ~20 % larger; the **month** view keeps `cloud | temperature | humidity | moon`. Selecting a day highlights just its **outer box**.
+
+All weather figures are **focused on the overnight window** (20:00–06:00) rather than averaged across the whole day, so cloud, humidity, temperature, and wind reflect the hours you would actually be observing. Wind direction is a circular (vector) mean of the overnight hours.
 
 **Selecting objects** — in Normal and Detailed views, clicking a scheduled target pill switches the planner to that night and loads the object into the detail panel (stats, Sky Arc, etc.), matching it against the recomputed object list.
 
