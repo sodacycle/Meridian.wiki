@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/6fcb290) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/d87e0cb) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -34,7 +34,8 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Sky Arc panning locked to viewable-area sectors | — | — | ✅ |
 | Planner single-scroll page layout | — | — | ✅ |
 | Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ |
-| Menu-bar entries + hover tooltips | — | — | ✅ |
+| Detailed Sky View night window (sunset–sunrise, date-aware live sky) | — | — | ✅ |
+| Detailed Sky View RA/Dec coordinate grid | — | — | ✅ |
 
 ---
 

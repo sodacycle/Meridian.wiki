@@ -9,6 +9,8 @@
 ### New Features
 
 - **Sky Arc Detailed View** — a full 360° interactive sky dome (KStars-style) opening from a **Detailed View** button beside the planner's Sky Arc. Live star field for your location, live catalogue positions, per-target imaging-history paths, pan/zoom, and click-to-select mirrored with the planner.
+- **Detailed Sky View overnight & date-aware sky** — the dome now renders the **selected night** rather than a generic "now" snapshot. It computes that night's **sunset→sunrise** window for the planner's chosen date (Tonight / Tomorrow / a future night, passed live from the planner), draws the star field and catalogue positions at a representative time inside that window, and clips each object's path to the observing hours. Positions track the date (Earth's orientation through the year), so different nights genuinely differ. When you are actually out observing — after sunset at your location on the current night — it switches to the **live current** sky instead of the projected midpoint.
+- **Detailed Sky View RA/Dec grid** — an equatorial coordinate graticule overlays the dome: declination parallels and right-ascension meridians drawn through the same projection, with **RA (hours) and Dec (degrees) labels** styled like the compass marks. Labels lock to their line but ride the **outer edges** of the window (and stay **above the horizon**) as you pan and zoom, and the grid (and the compass degree marks between the cardinals) subdivides finer the further you zoom in.
 - **Observed Sky Paths** — a new panel under the Catalog Breakdown that plots every observed target's altitude across tonight, each in its own colour, with click-to-highlight.
 - **Sky Arc panning bounded by viewable area** — the planner's horizon Sky Arc now clamps its left/right panning to your enabled compass sectors: with all directions on it pans the full 360°, and with some disabled it only swings across the sky you can actually see (locking centred if that band is narrower than the view). It updates live as you toggle directions.
 - **Overnight weather, wind & sun times** — the planner calendar's weather now includes **wind speed and direction** and the night's **sunset/sunrise times** (shown in the Normal/Detailed views), and every figure (cloud, humidity, temperature, wind) is averaged over the **20:00–06:00 overnight window** instead of the whole day, so it reflects the hours you'd be observing. Wind direction uses a circular mean.
@@ -23,7 +25,10 @@
 
 ### Bug Fixes
 
-- **Planner timeframe** is now anchored to the observing site's longitude rather than the PC's timezone, so the night window and sky arc are correct even when the computer clock is set elsewhere.
+- **Planner timeframe** is now anchored to the observing site's longitude rather than the PC's timezone, so the night window and sky arc are correct even when the computer clock is set elsewhere. The night anchor now uses the local-noon boundary, so evening hours fall inside the correct night (and the Detailed view can show the live sky after sunset).
+- **Imaging Calendar view switch** — switching back to **Compact** now redraws the month grid immediately instead of waiting until you stepped to a previous/next month (the rebuild is deferred until the view-mode binding settles).
+- **Sky Arc scroll-to-zoom** — the mouse wheel now zooms both the planner's Sky Arc and the Detailed dome. The wheel events were being swallowed by the surrounding page Flickable and the dome's overlay MouseArea; zoom is now handled directly on the area under the cursor.
+- **Detailed dome spoke labels** — azimuth/degree labels are now bold and hover just above the horizon with a short tick mark at each spoke for easier reading and fine zooming.
 - **Detailed-view object overlay** — catalogue objects and paths failed to render because a bare model has no QML `count`; fixed with an explicit count accessor.
 - **Target Summary** now stretches to meet the top of the Imaging Calendar instead of leaving a gap when the adjacent column is taller.
 
