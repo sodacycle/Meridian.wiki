@@ -84,7 +84,7 @@ The strip is hidden until the first image is opened and never appears empty.
 
 ## Image Rejection Workflow
 
-Meridian includes a lightweight quality-control workflow for culling bad subs before stacking.
+Meridian includes a lightweight quality-control workflow for culling bad subs before stacking. This is also the mechanism [[Auto-Sort]] will write to once its batch analysis and review workflow are built — Auto-Sort is designed to surface *candidates* for rejection, not to introduce a second rejection system.
 
 ### Marking Images
 

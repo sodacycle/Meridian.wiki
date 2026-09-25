@@ -95,6 +95,12 @@ Use the night offset slider to plan sessions for upcoming nights. Objects can be
 
 ---
 
+## Auto-Sort
+
+Click **Auto-Sort** in the controls panel to open the frame-quality analyzer. Choose a good control image and Meridian reports its star count, FWHM, eccentricity, brightness, and background noise. See [[Auto-Sort]] for details — batch comparison against the rest of your subs is planned but not yet implemented.
+
+---
+
 ## File Organiser Tools
 
 The **Advanced Tools** panel contains batch operations: organising stacked files, Siril folder prep, JPG cleanup, and empty directory removal. All tools operate across **all added scan directories** simultaneously. See [[File Organizer]] for details.

@@ -13,6 +13,9 @@ Meridian/
 │   ├── fitsparser.*        FITS header parser (no external library)
 │   ├── fitsscanner.*       Async recursive file scanner
 │   ├── fitsimageprovider.* QML image:// provider — decodes FITS pixel data
+│   ├── fitspixelreader.*   Shared raw-pixel FITS decoder (mono/RGB/Bayer)
+│   ├── starfinder.*        Star detection + FWHM/eccentricity/flux measurement
+│   ├── framecullingservice.* Auto-Sort control-image analysis (Q_OBJECT)
 │   ├── metadatamodel.*     Four QAbstractListModels exposed to QML
 │   ├── fileorganizer.*     Batch file operations (move, delete, Siril prep)
 │   ├── catalogservice.*    Loads the built-in NGC/IC/Messier JSON catalog
@@ -36,6 +39,7 @@ Meridian/
 │   ├── FitsImageViewer.qml
 │   ├── FitsViewerManager.qml
 │   ├── PlannerWindow.qml
+│   ├── AutoSortWindow.qml       Auto-Sort control-image analysis window
 │   ├── SkyArcDetailedWindow.qml 360° interactive sky dome (planetarium)
 │   ├── AboutDialog.qml
 │   └── components/         Reusable sub-components
@@ -68,6 +72,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `CalibrationSummaryModel` | `calibrationSummaryModel` | Calibration frames grouped by type and settings |
 | `CatalogModel` | `catalogModel` | Imaging history grouped by NGC/Messier/IC/… catalog |
 | `FileOrganizer` | `organizer` | Batch move, delete, Siril prep — all async with progress signals |
+| `FrameCullingService` | `cullingService` | Auto-Sort: runs `StarFinder` on a chosen control image via `QtConcurrent`, exposes baseline metrics and an insufficient-usable-stars warning |
 
 ### Astronomy Services
 
@@ -132,6 +137,8 @@ QML table binds to plannerService.objects
 
 **Stack allocation in `main.cpp`.** All backend objects live on the stack in reverse-destruction order: the QML engine is destroyed first while all services are still valid, preventing dangling-pointer crashes on exit.
 
-**Async everywhere.** `FitsScanner` runs in a `QThreadPool` via `QtConcurrent::run`. `FileOrganizer` operations use the same pattern. The UI thread never blocks.
+**Async everywhere.** `FitsScanner` runs in a `QThreadPool` via `QtConcurrent::run`. `FileOrganizer` operations use the same pattern. `FrameCullingService` follows it too, via a `QFutureWatcher<FrameQuality>`. The UI thread never blocks.
+
+**One FITS pixel decoder, shared.** `FitsPixelReader` factors the raw-pixel binary parsing (header block loop, BITPIX/BSCALE/BZERO, Bayer detection) out of `FitsImageProvider` into a reusable component. `FitsImageProvider` still owns display-only concerns (asinh stretch, denoising); `StarFinder` consumes `FitsPixelReader`'s plain luminance plane directly. This avoids two FITS binary parsers drifting apart.
 
 **QSettings persistence.** User preferences (temperature unit, last folder, night schedule) are stored via `QSettings` in the standard platform location — no custom config file format to maintain.

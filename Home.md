@@ -26,6 +26,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 | **File Organiser** | Batch move, Siril prep, JPG cleanup, and empty-folder removal |
 | **Seestar S50 Mode** | Filters planner to objects the smart telescope can reach |
 | **Light Pollution** | Automatic Bortle/SQM lookup by GPS or FITS coordinates |
+| **Auto-Sort** *(in development)* | Automatic frame-quality analysis against a chosen control image — star detection, FWHM, eccentricity, and noise metrics |
 
 ---
 
@@ -37,6 +38,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 - [[Observation Planner]] — session scheduling, astronomical math, Seestar mode
 - [[FITS Image Viewer]] — image processing controls, rejection workflow, and thumbnail strip
 - [[File Organizer]] — batch file tools and Siril prep
+- [[Auto-Sort]] — automatic frame-quality culling against a control image
 - [[Roadmap]] — current status and planned features
 - [[Release Notes 1.0.3a]] — changelog for upcoming version 1.0.3a
 - [[Release Notes 1.0.2a]] — changelog for version 1.0.2a

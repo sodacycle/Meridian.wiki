@@ -36,12 +36,25 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ |
 | Detailed Sky View night window (sunset–sunrise, date-aware live sky) | — | — | ✅ |
 | Detailed Sky View RA/Dec coordinate grid | — | — | ✅ |
+| Auto-Sort: control-image star analysis (FWHM, eccentricity, flux, noise) | — | — | 🚧 |
+| Auto-Sort: batch comparison, decision engine, review workflow | — | — | — |
 
 ---
 
 ## Planned / In Progress
 
 These are areas being actively considered or worked on. They are not guaranteed or committed to any release timeline.
+
+### Auto-Sort (Automatic Frame Culling)
+
+See [[Auto-Sort]] for user-facing documentation of what's implemented so far. The feature is being built in phases:
+
+- **Phase 1 — Analyzer (done):** select a control image, detect its stars, and compute five baseline metrics (star count, median FWHM, median star flux, median eccentricity, background noise) via a new `StarFinder`/`FrameCullingService` backend. Reachable from the **Auto-Sort** button beside **Open Planner**.
+- **Phase 2 — Decision engine (planned):** compatible-frame grouping by target/filter/exposure/binning/gain/camera/telescope, batch analysis across those frames, and PASS / BORDERLINE / REJECT classification against configurable thresholds (with Conservative/Balanced/Aggressive presets) plus an INSUFFICIENT DATA state.
+- **Phase 3 — Review UI (planned):** results summary, per-frame rejection reasons, and Keep/Reject overrides before anything is applied.
+- **Phase 4 — Integration (planned):** apply the final, user-approved rejection set through the existing `.mrj` sidecar mechanism — no new or parallel rejection system.
+
+The core design principle carries through every phase: Meridian identifies frames that are *measurably* worse than a chosen control image; it does not judge "good astrophotography," and nothing is rejected without the user's final approval.
 
 ### Seestar Integration
 
