@@ -2,49 +2,49 @@
 
 ## Feature Ledger
 
-The matrix tracks which release each feature shipped in. **1.0b** was the initial beta; **1.0.1a** and **1.0.2a** are the documented stable releases. The **Dev** column reflects the current development state, linked to the most recent commit.
+The matrix tracks which release each feature shipped in. **1.0b** was the initial beta; **1.0.1a**, **1.0.2a**, and **1.0.3a** are earlier releases, and **1.0.3.1** is the latest (its column links to the release commit).
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/8532620) |
-|---|:---:|:---:|:---:|
-| Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
-| Metadata Table | ✅ | ✅ | ✅ |
-| Target Summary | ✅ | ✅ | ✅ |
-| Calibration Summary | ✅ | ✅ | ✅ |
-| Catalog Breakdown | ✅ | ✅ | ✅ |
-| Imaging Calendar (weather + moon overlay) | ✅ | ✅ | ✅ |
-| Image Viewer (stretch, denoise, rejection, JPEG) | ✅ | ✅ | ✅ |
-| DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ |
-| Observation Planner | ✅ | ✅ | ✅ |
-| Night Scheduler | ✅ | ✅ | ✅ |
-| Seestar Integration | ✅ | ✅ | ✅ |
-| Light Pollution lookup | ✅ | ✅ | ✅ |
-| Wikipedia Lookup | ✅ | ✅ | ✅ |
-| File Organiser (multi-directory batch tools) | ✅ | ✅ | ✅ |
-| Cross-platform builds (Linux, Windows, Wayland, AppImage) | ✅ | ✅ | ✅ |
-| Planner Sky Arc visualisation | — | ✅ | ✅ |
-| Viewable-area compass filter | — | ✅ | ✅ |
-| Observed Sky Paths | — | — | ✅ |
-| Imaging Calendar month / 7-day / 3-day views | — | — | ✅ |
-| Planner calendar month / 7-day / 3-day views + per-object selection | — | — | ✅ |
-| Session time-blocking timeline (Detailed planner view) | — | — | ✅ |
-| Sky Arc Detailed View (360° dome) | — | — | ✅ |
-| Sky Arc as horizontally-locked horizon dome (zoom + degree marks) | — | — | ✅ |
-| Sky Arc panning locked to viewable-area sectors | — | — | ✅ |
-| Planner single-scroll page layout | — | — | ✅ |
-| Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ |
-| Detailed Sky View night window (sunset–sunrise, date-aware live sky) | — | — | ✅ |
-| Detailed Sky View RA/Dec coordinate grid | — | — | ✅ |
-| Image Viewer redesigned as a tabbed workspace (Viewer / Files / Culling) | — | — | ✅ |
-| Image Viewer Files browser (.fit list from the scan folders) | — | — | ✅ |
-| Image Viewer Settings tab (auto-sort defaults + stretch limits, persisted) | — | — | ✅ |
-| Frame Culling: control-image quality analyzer | — | — | ✅ |
-| Frame Culling: control-image recommender (scores compatible frames) | — | — | ✅ |
-| Frame Culling: batch analysis + PASS/BORDERLINE/REJECT decision engine | — | — | ✅ |
-| Frame Culling: sensitivity presets + per-metric toggles | — | — | ✅ |
-| Frame Culling: per-frame review with Keep/Reject overrides | — | — | ✅ |
-| Frame Culling: apply approved rejections (.mrj) | — | — | ✅ |
+| Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.3.1](https://github.com/sodacycle/Meridian/commit/8532620) |
+|---|:---:|:---:|:---:|:---:|
+| Multi-Folder FITS Scanner | ✅ | ✅ | ✅ | ✅ |
+| Metadata Table | ✅ | ✅ | ✅ | ✅ |
+| Target Summary | ✅ | ✅ | ✅ | ✅ |
+| Calibration Summary | ✅ | ✅ | ✅ | ✅ |
+| Catalog Breakdown | ✅ | ✅ | ✅ | ✅ |
+| Imaging Calendar (weather + moon overlay) | ✅ | ✅ | ✅ | ✅ |
+| Image Viewer (stretch, denoise, rejection, JPEG) | ✅ | ✅ | ✅ | ✅ |
+| DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ | ✅ |
+| Observation Planner | ✅ | ✅ | ✅ | ✅ |
+| Night Scheduler | ✅ | ✅ | ✅ | ✅ |
+| Seestar Integration | ✅ | ✅ | ✅ | ✅ |
+| Light Pollution lookup | ✅ | ✅ | ✅ | ✅ |
+| Wikipedia Lookup | ✅ | ✅ | ✅ | ✅ |
+| File Organiser (multi-directory batch tools) | ✅ | ✅ | ✅ | ✅ |
+| Cross-platform builds (Linux, Windows, Wayland, AppImage) | ✅ | ✅ | ✅ | ✅ |
+| Planner Sky Arc visualisation | — | ✅ | ✅ | ✅ |
+| Viewable-area compass filter | — | ✅ | ✅ | ✅ |
+| Observed Sky Paths | — | — | ✅ | ✅ |
+| Imaging Calendar month / 7-day / 3-day views | — | — | ✅ | ✅ |
+| Planner calendar month / 7-day / 3-day views + per-object selection | — | — | ✅ | ✅ |
+| Session time-blocking timeline (Detailed planner view) | — | — | ✅ | ✅ |
+| Sky Arc Detailed View (360° dome) | — | — | ✅ | ✅ |
+| Sky Arc as horizontally-locked horizon dome (zoom + degree marks) | — | — | ✅ | ✅ |
+| Sky Arc panning locked to viewable-area sectors | — | — | ✅ | ✅ |
+| Planner single-scroll page layout | — | — | ✅ | ✅ |
+| Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ | ✅ |
+| Detailed Sky View night window (sunset–sunrise, date-aware live sky) | — | — | ✅ | ✅ |
+| Detailed Sky View RA/Dec coordinate grid | — | — | ✅ | ✅ |
+| Image Viewer redesigned as a tabbed workspace (Viewer / Files / Culling) | — | — | — | ✅ |
+| Image Viewer Files browser (.fit list from the scan folders) | — | — | — | ✅ |
+| Image Viewer Settings tab (auto-sort defaults + stretch limits, persisted) | — | — | — | ✅ |
+| Frame Culling: control-image quality analyzer | — | — | — | ✅ |
+| Frame Culling: control-image recommender (scores compatible frames) | — | — | — | ✅ |
+| Frame Culling: batch analysis + PASS/BORDERLINE/REJECT decision engine | — | — | — | ✅ |
+| Frame Culling: sensitivity presets + per-metric toggles | — | — | — | ✅ |
+| Frame Culling: per-frame review with Keep/Reject overrides | — | — | — | ✅ |
+| Frame Culling: apply approved rejections (.mrj) | — | — | — | ✅ |
 
 ---
 
