@@ -1,6 +1,6 @@
 # Release Notes — 1.0.3a
 
-**Meridian 1.0.3a** is a sky-visualisation release. It adds an interactive 360° planetarium dome with a real star field, an all-targets sky-path chart in the main window, three time-span views for the Imaging Calendar, and a more resilient scanner — on top of a full self-documenting-source refactor and a location-correct planner timeframe. It also lays the groundwork for **frame culling**: a redesigned tabbed Image Viewer whose Culling tab analyzes and can recommend a control image.
+**Meridian 1.0.3a** is a sky-visualisation release. It adds an interactive 360° planetarium dome with a real star field, an all-targets sky-path chart in the main window, three time-span views for the Imaging Calendar, and a more resilient scanner — on top of a full self-documenting-source refactor and a location-correct planner timeframe.
 
 ---
 
@@ -22,13 +22,6 @@
 - **Resilient scanning** — the progress bar now shows each file's path as it is scanned, and pressing **Stop** keeps the data for everything scanned up to that point.
 - **Menu-bar access to the new views** — **Tools → Detailed Sky View… `Ctrl+Shift+P`** opens the planetarium dome directly, and the **View** menu adds an **Imaging Calendar View** submenu (Compact / Normal / Detailed) and a **Show Observed Sky Paths** toggle.
 - **Hover tooltips everywhere** — every interactive button and menu item now shows an explanatory tooltip on hover, including the menu bar (via a custom `MenuItem` delegate), the Detailed Sky View controls, and the planner's location, navigation, schedule, and viewable-area controls.
-- **Image Viewer workspace** — the Image Viewer is now a **tabbed workspace** with a left rail (Viewer / Files / Culling / Stacking / Settings), opened from a metadata-table row (onto the Viewer) or a new **Image Viewer** button in the controls panel (onto Files). The **Files** tab lists the `.fit` files in your scan folders (`FitsScanner::listFitsFiles`), highlighting the current file and flagging rejected ones; clicking a file opens it in the Viewer.
-- **Frame Culling (Auto-Sort)** — the new **Culling** tab provides a complete **Control → Analyze → Review → Apply** frame-culling pipeline, all in C++:
-  - **Control** — analyze a chosen control image (star count, median FWHM, eccentricity, flux, background level/noise), or **Recommend for Me** to have Meridian score the frames compatible with the image you opened (same target, filter, exposure, binning, gain, camera and telescope) and pick the sharpest, star-richest.
-  - **Analyze** — pick which metrics to weigh and a sensitivity preset (Conservative / Balanced / Aggressive, which drive a live threshold table), then batch-analyze every compatible frame in parallel and classify each **PASS / BORDERLINE / REJECT** (or **INSUFFICIENT DATA**) against the control.
-  - **Review** — a Pass/Borderline/Reject summary with rejection-reason breakdown, and per-frame review of the rejected/borderline frames (each shown with your Viewer stretch/denoise and its per-metric deviation) with **Keep / Reject** overrides.
-  - **Apply** — writes the approved rejection set to `.mrj` sidecars via the same mechanism as manual rejection, so the marks show immediately in the Viewer/Files tabs and persist on the next scan.
-- **Image Viewer Settings tab** — a **Settings** tab collects the auto-sort defaults (which metrics, default sensitivity) and the Viewer's stretch / clip / denoise slider limits, saved with `QtCore.Settings` so they persist between sessions.
 
 ### Bug Fixes
 
@@ -44,8 +37,7 @@
 - **Project-wide self-documenting refactor** — all comments removed from the C++/QML sources (39 files); terse identifiers renamed and magic numbers replaced with named constants.
 - **Bundled bright-star catalogue** (`src/bright-stars.json`) loaded through a new `CatalogService::brightStars()` accessor.
 - **`VisibleObjectsModel::entryCount()`** invokable added for reliable model iteration from QML.
-- **New QML windows/panels** — `SkyArcDetailedWindow.qml`, `ObservedSkyDome.qml`, and the viewer workspace's `CullingView.qml`, `FileListView.qml`, `PlaceholderSection.qml`.
-- **Frame-culling backend** — `FrameCullingService` (`cullingService`) gains the control-image analyzer and a parallel recommender (`QtConcurrent::mapped` over compatible frames), backed by `StarFinder` and the shared `FitsPixelReader`; `FitsScanner::listFitsFiles()` enumerates the scan folders' `.fit` files for the Files tab. (The standalone `AutoSortWindow.qml` is superseded by the Culling tab.)
+- **New QML windows/panels** — `SkyArcDetailedWindow.qml`, `ObservedSkyDome.qml`.
 
 ---
 

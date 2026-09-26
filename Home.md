@@ -40,7 +40,8 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 - [[File Organizer]] — batch file tools and Siril prep
 - [[Auto-Sort]] — the Culling tab: control-image analysis and control-image recommendation
 - [[Roadmap]] — current status and planned features
-- [[Release Notes 1.0.3a]] — changelog for upcoming version 1.0.3a
+- [[Release Notes 1.0.3.1]] — changelog for version 1.0.3.1 (latest)
+- [[Release Notes 1.0.3a]] — changelog for version 1.0.3a
 - [[Release Notes 1.0.2a]] — changelog for version 1.0.2a
 
 ---
