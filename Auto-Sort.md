@@ -1,20 +1,30 @@
-# Auto-Sort (Automatic Frame Culling)
+# Auto-Sort (Frame Culling)
 
-> **Status: in development.** The star-detection analyzer described below is implemented and usable today. Batch comparison against a full set of frames, the PASS / BORDERLINE / REJECT decision engine, and the review workflow are **not yet implemented** — see [[Roadmap]] for what's planned next.
+> **Status: functional.** The whole **Control → Analyze → Review → Apply** pipeline works today: analyze or recommend a control image, batch-analyze the compatible frames with a chosen sensitivity, classify them PASS / BORDERLINE / REJECT, review and override individual frames, and apply the result to `.mrj` sidecars. It's a young feature — see [[Roadmap]] for possible refinements.
 
-Auto-Sort identifies subs that are measurably worse than a "good" frame you choose, so you can spot clouds, tracking drift, focus loss, and transparency changes without eyeballing every sub yourself. The guiding principle is that **Meridian never decides for you** — it surfaces evidence, and any rejection is still applied through the same [[FITS Image Viewer|`.mrj` rejection mechanism]] you already control.
-
----
-
-## Opening Auto-Sort
-
-Click **Auto-Sort** in the controls panel, next to **Open Planner**. It opens in its own window so you can keep the main scan/table view open alongside it.
+Auto-Sort (the **Culling** tab of the [[FITS Image Viewer|Image Viewer]]) identifies subs that are measurably worse than a "good" frame you choose, so you can spot clouds, tracking drift, focus loss, and transparency changes without eyeballing every sub yourself. The guiding principle is that **Meridian never decides for you** — it surfaces evidence, and any rejection is still applied through the same [[FITS Image Viewer|`.mrj` rejection mechanism]] you already control.
 
 ---
 
-## Selecting a Control Image
+## Opening Culling
 
-Click **Choose Control Image…** and pick a `.fit` / `.fits` file that represents a good sub from your session — sharp stars, round shapes, normal background. Meridian analyzes it in the background (a spinner shows while it works) and displays its baseline metrics:
+Culling lives inside the Image Viewer, not in a separate window:
+
+1. Open the Image Viewer — click **Image Viewer** on the main window (it opens on the **Files** tab), or click any row in the metadata table (it opens on the **Viewer** tab).
+2. Select **Culling** in the left navigation rail. (From an open image you can also press the **Auto-Sort** button in the Viewer's side panel.)
+
+The workspace runs a four-step stepper across the top — **Control → Analyze → Review → Apply** — and you can click any step to move between screens.
+
+---
+
+## Step 1 — Select a Control Image
+
+The control image sets the quality baseline every other frame is compared against. You have two ways to choose one:
+
+- **Choose Control Image…** — pick a `.fit` / `.fits` file yourself: a good sub with sharp, round stars and a normal background.
+- **Recommend for Me** — let Meridian pick. It scores the frames **compatible with the image you opened** and selects the best one (see below).
+
+Either way Meridian analyzes the frame in the background (a spinner shows while it works) and displays its baseline metrics:
 
 | Metric | What it measures |
 |---|---|
@@ -25,7 +35,23 @@ Click **Choose Control Image…** and pick a `.fit` / `.fits` file that represen
 | **Median eccentricity** | Median star roundness (0 = perfectly round, closer to 1 = elongated) |
 | **Background level / noise** | Sigma-clipped background median and noise, with star pixels excluded |
 
-If fewer than 50 usable stars are found, an amber warning appears: *"Only N usable stars detected. This may not be a suitable control image."* This is advisory — choose a different frame or continue anyway once batch comparison is implemented.
+If fewer than 50 usable stars are found, an amber warning appears — advisory only. A green badge confirms a good control image, and once one is set you can **Choose Another…**, **Recommend for Me** again, or continue to the next step.
+
+---
+
+## Recommending a Control Image
+
+If you're not sure which frame to use, **Recommend for Me** does it for you. Rather than scanning your whole library, it only considers frames that **match the image you opened** — same **target, filter, exposure, binning, gain, camera, and telescope** (drawn from the scanned metadata; if the opened file has no metadata it falls back to the other frames in the same folder). The count of matching frames is shown next to the button.
+
+Meridian runs the same star analysis over every candidate **in parallel, off the UI thread**, with a live progress readout, then scores each frame:
+
+```
+score = usableStars × log(1 + flux / noise) / (FWHM × (1 + eccentricity))
+```
+
+so it favours frames that are star-rich, sharp, round, and have good signal-to-noise. The highest-scoring frame becomes the control image, flagged **"Recommended Control."** Frames with no usable stars or unreadable data are skipped.
+
+> Because it analyzes each candidate's pixels, recommending over a large matching set is thorough but can take a little time; the run is parallelised across cores and reports progress as it goes.
 
 ---
 
@@ -42,21 +68,36 @@ Colour (Bayer/OSC) frames are analyzed on a cheap 2×2 superpixel-averaged lumin
 
 ---
 
-## What's Not Built Yet
+## Step 2 — Analyze
 
-The full workflow described in the original design spec is planned but not implemented:
+Choose which metrics to weigh (Star Count, Star Brightness, FWHM, Eccentricity, Background Noise) and a **sensitivity preset**:
 
-- **Compatible-frame grouping** — matching frames to the control by target, filter, exposure, binning, gain, camera, and telescope before comparing them.
-- **Batch analysis** — running the same analyzer across every compatible frame with progress reporting.
-- **Decision engine** — PASS / BORDERLINE / REJECT classification against configurable thresholds (with sensitivity presets), plus an INSUFFICIENT DATA state for frames with too few usable stars.
-- **Review UI** — a results summary, per-frame rejection reasons, and Keep/Reject overrides.
-- **Apply step** — writing the final, user-approved rejection set via the existing `.mrj` sidecar mechanism, exactly as manual rejection in the [[FITS Image Viewer]] already does. Auto-Sort will not introduce a second rejection system.
+- **Conservative** — rejects only clearly bad frames (fewest rejections).
+- **Balanced** — a good mix of sensitivity and false positives.
+- **Aggressive** — rejects anything measurably below the control (most rejections).
 
-See [[Roadmap]] for the phased plan.
+The preset drives the thresholds table shown on the screen. *Analyze Frames* then runs the star analyzer across every compatible frame in parallel (off the UI thread, with progress) and classifies each one relative to the control image:
+
+- **PASS** — within the preferred limits on every enabled metric.
+- **BORDERLINE** — outside the preferred limits but not the rejection limits.
+- **REJECT** — outside the rejection limits on at least one enabled metric.
+- **INSUFFICIENT DATA** — too few usable stars to judge.
+
+Only the metrics you leave enabled are used for both the classification and the review readout.
+
+## Step 3 — Review
+
+The **Results** screen tallies Pass / Borderline / Reject (green / amber / red) with percentages, notes any Insufficient-data frames, and breaks down the rejection reasons. From there, **Review Rejected** or **Review Borderline** steps through those frames one at a time, showing each frame's image (rendered with your current Viewer stretch/denoise settings) and its per-metric deviation from the control, with **Keep / Reject** controls. Your overrides are tracked and update the running rejection count.
+
+## Step 4 — Apply
+
+The **Apply** screen shows how many frames are marked for rejection — the automatic rejects, minus any you kept, plus any you rejected by hand. Applying writes that set to `.mrj` sidecars through the same mechanism manual rejection in the [[FITS Image Viewer]] uses, so the frames immediately show as rejected in the **Viewer** and **Files** tabs and stay rejected on the next scan. You can then move them aside with **Finalize** in the Viewer whenever you like. Auto-Sort does not introduce a second rejection system, and nothing is written without this confirmation.
+
+See [[Roadmap]] for possible refinements.
 
 ---
 
 ## Related
 
-- [[FITS Image Viewer]] — the manual rejection workflow Auto-Sort's Apply step will reuse
+- [[FITS Image Viewer]] — the tabbed workspace Culling lives in, and the manual rejection workflow the Apply step will reuse
 - [[Architecture]] — `FrameCullingService`, `StarFinder`, and `FitsPixelReader` implementation details

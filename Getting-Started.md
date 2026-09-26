@@ -83,7 +83,7 @@ Requires a site location (captured from FITS headers or set in the planner) and 
 
 ### Opening an Image
 
-Click any row in the metadata table to open that FITS file in the [[FITS Image Viewer]]. Use `←` / `→` keyboard shortcuts to step through images without returning to the table. The **Thumbnail Strip** at the bottom of the viewer shows every image you have visited this session — click any thumbnail to jump back to it.
+Click any row in the metadata table to open that FITS file in the [[FITS Image Viewer]] — a tabbed workspace with a left rail (**Viewer / Files / Culling / Stacking / Settings**). You can also open the workspace on its own with the **Image Viewer** button in the controls panel, which lands on the **Files** tab so you can browse and pick a frame. In the Viewer tab, use `←` / `→` to step through images, and the **Thumbnail Strip** shows every image you have visited this session — click any thumbnail to jump back to it.
 
 ---
 
@@ -95,9 +95,9 @@ Use the night offset slider to plan sessions for upcoming nights. Objects can be
 
 ---
 
-## Auto-Sort
+## Auto-Sort (Frame Culling)
 
-Click **Auto-Sort** in the controls panel to open the frame-quality analyzer. Choose a good control image and Meridian reports its star count, FWHM, eccentricity, brightness, and background noise. See [[Auto-Sort]] for details — batch comparison against the rest of your subs is planned but not yet implemented.
+Open the Image Viewer and select the **Culling** tab. Choose a good control image — or press **Recommend for Me** to have Meridian score the frames matching your opened image and pick the sharpest, star-richest one — and it reports star count, FWHM, eccentricity, brightness, and background noise. See [[Auto-Sort]] for details. The rest of the culling workflow (batch comparison, Pass/Borderline/Reject decisions, review and apply) is present as a designed interface but not yet wired.
 
 ---
 

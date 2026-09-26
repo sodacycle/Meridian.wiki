@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/d87e0cb) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/bb6bbfe) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -36,8 +36,15 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Overnight-focused weather + wind & sunset/sunrise times | — | — | ✅ |
 | Detailed Sky View night window (sunset–sunrise, date-aware live sky) | — | — | ✅ |
 | Detailed Sky View RA/Dec coordinate grid | — | — | ✅ |
-| Auto-Sort: control-image star analysis (FWHM, eccentricity, flux, noise) | — | — | 🚧 |
-| Auto-Sort: batch comparison, decision engine, review workflow | — | — | — |
+| Image Viewer redesigned as a tabbed workspace (Viewer / Files / Culling) | — | — | ✅ |
+| Image Viewer Files browser (.fit list from the scan folders) | — | — | ✅ |
+| Image Viewer Settings tab (auto-sort defaults + stretch limits, persisted) | — | — | ✅ |
+| Frame Culling: control-image quality analyzer | — | — | ✅ |
+| Frame Culling: control-image recommender (scores compatible frames) | — | — | ✅ |
+| Frame Culling: batch analysis + PASS/BORDERLINE/REJECT decision engine | — | — | ✅ |
+| Frame Culling: sensitivity presets + per-metric toggles | — | — | ✅ |
+| Frame Culling: per-frame review with Keep/Reject overrides | — | — | ✅ |
+| Frame Culling: apply approved rejections (.mrj) | — | — | ✅ |
 
 ---
 
@@ -45,16 +52,22 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
 These are areas being actively considered or worked on. They are not guaranteed or committed to any release timeline.
 
-### Auto-Sort (Automatic Frame Culling)
+### Frame Culling (Auto-Sort)
 
-See [[Auto-Sort]] for user-facing documentation of what's implemented so far. The feature is being built in phases:
+Frame culling now lives as the **Culling** tab inside the redesigned [[FITS Image Viewer|Image Viewer]] workspace, reached from the **Image Viewer** button on the main window. See [[Auto-Sort]] for user-facing documentation. The core principle is unchanged: Meridian surfaces frames *measurably* worse than a control image you choose — it does not judge "good astrophotography," and nothing is rejected without your approval, through the same `.mrj` mechanism the viewer already uses.
 
-- **Phase 1 — Analyzer (done):** select a control image, detect its stars, and compute five baseline metrics (star count, median FWHM, median star flux, median eccentricity, background noise) via a new `StarFinder`/`FrameCullingService` backend. Reachable from the **Auto-Sort** button beside **Open Planner**.
-- **Phase 2 — Decision engine (planned):** compatible-frame grouping by target/filter/exposure/binning/gain/camera/telescope, batch analysis across those frames, and PASS / BORDERLINE / REJECT classification against configurable thresholds (with Conservative/Balanced/Aggressive presets) plus an INSUFFICIENT DATA state.
-- **Phase 3 — Review UI (planned):** results summary, per-frame rejection reasons, and Keep/Reject overrides before anything is applied.
-- **Phase 4 — Integration (planned):** apply the final, user-approved rejection set through the existing `.mrj` sidecar mechanism — no new or parallel rejection system.
+The full **Control → Analyze → Review → Apply** pipeline is now functional:
 
-The core design principle carries through every phase: Meridian identifies frames that are *measurably* worse than a chosen control image; it does not judge "good astrophotography," and nothing is rejected without the user's final approval.
+- **Control image** — choose a frame, or use **Recommend for Me** to score the frames compatible with the image you opened (same target, filter, exposure, binning, gain, camera and telescope) and pick the sharpest, star-richest one — analysed in parallel off the UI thread. The `StarFinder` / `FrameCullingService` backend reports five baseline metrics.
+- **Analyze** — pick which metrics to weigh and a sensitivity preset (**Conservative / Balanced / Aggressive**, which drive the live threshold table), then run the analyzer across every compatible frame in parallel. Each frame is classified **PASS / BORDERLINE / REJECT** (plus **INSUFFICIENT DATA**) by comparing its metrics to the control.
+- **Review** — the Results screen shows the tallies, percentages, and a rejection-reason breakdown; step through the rejected or borderline frames to see each one's image and per-metric deviation from the control, and **Keep / Reject** each (overrides update the running count).
+- **Apply** — write the approved rejection set (auto-rejections, minus any you kept, plus any you rejected by hand) through the existing `.mrj` sidecar mechanism — the same one manual rejection in the [[FITS Image Viewer]] uses, so the marks appear immediately in the Viewer/Files tabs and persist on the next scan. No second rejection system.
+
+Possible refinements (not committed): remembering the last metrics/sensitivity choice, editable per-metric thresholds (beyond the three presets), and unrejecting frames from the review screen.
+
+### Image Viewer workspace
+
+The Image Viewer is now a tabbed workspace with a left navigation rail: **Viewer** (image display and processing), **Files** (a browsable list of the `.fit` files in your scan folders), **Culling** (above), **Settings** (auto-sort defaults and the Viewer's stretch/clip/denoise slider limits, persisted between sessions), and a placeholder **Stacking** tab. It opens either from a metadata-table row (onto the Viewer) or from the main-window **Image Viewer** button (onto Files).
 
 ### Seestar Integration
 

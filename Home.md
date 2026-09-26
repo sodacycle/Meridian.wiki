@@ -18,7 +18,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 | **Imaging Calendar** | Month view with moon phase and historical weather overlay |
 | **Observation Planner** | Tonight's visible objects ranked by peak altitude (pure C++ math) |
 | **DSO Catalog** | Built-in NGC/IC/Messier catalog with 13 000+ objects |
-| **FITS Image Viewer** | In-app viewer with asinh stretch, denoising, and rejection workflow |
+| **FITS Image Viewer** | Tabbed in-app workspace (Viewer / Files / Culling) with asinh stretch, denoising, and rejection workflow |
 | **Thumbnail Strip** | Scrollable strip of every image viewed this session with rejection status |
 | **Rejection Persistence** | Rejection marks saved as `.mrj` sidecar files; survive app restarts |
 | **Catalog Breakdown** | Imaging history grouped by catalog (Messier, NGC, IC, Sharpless, …) |
@@ -26,7 +26,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 | **File Organiser** | Batch move, Siril prep, JPG cleanup, and empty-folder removal |
 | **Seestar S50 Mode** | Filters planner to objects the smart telescope can reach |
 | **Light Pollution** | Automatic Bortle/SQM lookup by GPS or FITS coordinates |
-| **Auto-Sort** *(in development)* | Automatic frame-quality analysis against a chosen control image — star detection, FWHM, eccentricity, and noise metrics |
+| **Frame Culling (Auto-Sort)** *(in development)* | The Image Viewer's Culling tab — analyzes a control image (star detection, FWHM, eccentricity, flux, noise) and can **recommend** one by scoring the frames that match your opened image |
 
 ---
 
@@ -36,9 +36,9 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 - [[Getting Started]] — first launch, scanning directories, UI overview
 - [[Architecture]] — C++/QML structure, services, and data flow
 - [[Observation Planner]] — session scheduling, astronomical math, Seestar mode
-- [[FITS Image Viewer]] — image processing controls, rejection workflow, and thumbnail strip
+- [[FITS Image Viewer]] — tabbed viewer workspace, image processing controls, rejection workflow, and thumbnail strip
 - [[File Organizer]] — batch file tools and Siril prep
-- [[Auto-Sort]] — automatic frame-quality culling against a control image
+- [[Auto-Sort]] — the Culling tab: control-image analysis and control-image recommendation
 - [[Roadmap]] — current status and planned features
 - [[Release Notes 1.0.3a]] — changelog for upcoming version 1.0.3a
 - [[Release Notes 1.0.2a]] — changelog for version 1.0.2a

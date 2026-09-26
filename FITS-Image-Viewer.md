@@ -1,6 +1,16 @@
 # FITS Image Viewer
 
-The FITS Image Viewer opens directly inside Meridian — no external tool required. Click any row in the metadata table to view that file. All pixel processing runs in C++ via `FitsImageProvider`.
+The FITS Image Viewer opens directly inside Meridian — no external tool required. All pixel processing runs in C++ via `FitsImageProvider`.
+
+It is a **tabbed workspace** with a left navigation rail:
+
+| Tab | What it does |
+|---|---|
+| **Viewer** | Displays and processes the current image (the sections below). Opens here when you click a metadata-table row. |
+| **Files** | A browsable list of the `.fit` files in your scan folders (`scanner.listFitsFiles`), with the current file highlighted and rejected files flagged. Click a file to open it in the Viewer. Opens here when you launch the workspace with the main-window **Image Viewer** button. |
+| **Culling** | Frame culling — control-image analysis and the [[Auto-Sort]] workflow. |
+| **Settings** | Auto-Sort defaults (which metrics, default sensitivity) and the Viewer's stretch / clip / denoise slider limits — persisted between sessions. |
+| **Stacking** | Placeholder reserved for a later phase. |
 
 Supported file types:
 
@@ -84,7 +94,7 @@ The strip is hidden until the first image is opened and never appears empty.
 
 ## Image Rejection Workflow
 
-Meridian includes a lightweight quality-control workflow for culling bad subs before stacking. This is also the mechanism [[Auto-Sort]] will write to once its batch analysis and review workflow are built — Auto-Sort is designed to surface *candidates* for rejection, not to introduce a second rejection system.
+Meridian includes a lightweight quality-control workflow for culling bad subs before stacking. This is also the mechanism the [[Auto-Sort|Culling tab]] will write to once its batch analysis and review workflow are built — Auto-Sort is designed to surface *candidates* for rejection, not to introduce a second rejection system.
 
 ### Marking Images
 
@@ -113,6 +123,15 @@ my_image.fits.mrj   ← rejection sidecar ({"rejected":true})
 On the next scan, any FITS file with a `.mrj` sibling is automatically shown as rejected in the viewer. This allows culling sessions to be paused and resumed across multiple days without losing your work.
 
 Sidecar files are removed when you **Unreject** an image or when **Finalize** moves the FITS file to the rejected folder.
+
+---
+
+## Settings tab
+
+The **Settings** tab collects the workspace's preferences, saved with `QtCore.Settings` so they persist between sessions:
+
+- **Auto-Sort defaults** — which metrics are weighed (Star Count, Star Brightness, FWHM, Star Eccentricity, Background Noise) and the default sensitivity preset (Conservative / Balanced / Aggressive). These are the values the [[Auto-Sort|Culling]] tab's Analyze step starts from; changing them here or on the Analyze screen is the same setting.
+- **Image stretch limits** — the ranges of the Viewer's **Stretch (a)**, **Clip (%)**, and **Denoise** sliders (minimums, maximums, and the maximum denoise radius). Widen or narrow them to suit your data; the current value is clamped into any new range. A **Reset to defaults** button restores the original ranges and Auto-Sort defaults.
 
 ---
 
