@@ -83,7 +83,7 @@ Requires a site location (captured from FITS headers or set in the planner) and 
 
 ### Opening an Image
 
-Click any row in the metadata table to open that FITS file in the [[FITS Image Viewer]] — a tabbed workspace with a left rail (**Viewer / Files / Culling / Stacking / Settings**). You can also open the workspace on its own with the **Image Viewer** button in the controls panel, which lands on the **Files** tab so you can browse and pick a frame. In the Viewer tab, use `←` / `→` to step through images, and the **Thumbnail Strip** shows every image you have visited this session — click any thumbnail to jump back to it.
+Click any row in the metadata table to open that FITS file in the [[Image Viewer]] — a tabbed workspace with a left rail (**Viewer / Files / Culling / Stacking / Settings**). You can also open the workspace on its own with the **Image Viewer** button in the controls panel, which lands on the **Files** tab so you can browse and pick a frame. In the Viewer tab, use `←` / `→` to step through images, and the **Thumbnail Strip** shows every image you have visited this session — click any thumbnail to jump back to it.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Status: functional.** The whole **Control → Analyze → Review → Apply** pipeline works today: analyze or recommend a control image, batch-analyze the compatible frames with a chosen sensitivity, classify them PASS / BORDERLINE / REJECT, review and override individual frames, and apply the result to `.mrj` sidecars. It's a young feature — see [[Roadmap]] for possible refinements.
 
-Auto-Sort (the **Culling** tab of the [[FITS Image Viewer|Image Viewer]]) identifies subs that are measurably worse than a "good" frame you choose, so you can spot clouds, tracking drift, focus loss, and transparency changes without eyeballing every sub yourself. The guiding principle is that **Meridian never decides for you** — it surfaces evidence, and any rejection is still applied through the same [[FITS Image Viewer|`.mrj` rejection mechanism]] you already control.
+Auto-Sort (the **Culling** tab of the [[Image Viewer]]) identifies subs that are measurably worse than a "good" frame you choose, so you can spot clouds, tracking drift, focus loss, and transparency changes without eyeballing every sub yourself. The guiding principle is that **Meridian never decides for you** — it surfaces evidence, and any rejection is still applied through the same [[Image Viewer|`.mrj` rejection mechanism]] you already control.
 
 ---
 
@@ -91,7 +91,7 @@ The **Results** screen tallies Pass / Borderline / Reject (green / amber / red) 
 
 ## Step 4 — Apply
 
-The **Apply** screen shows how many frames are marked for rejection — the automatic rejects, minus any you kept, plus any you rejected by hand. Applying writes that set to `.mrj` sidecars through the same mechanism manual rejection in the [[FITS Image Viewer]] uses, so the frames immediately show as rejected in the **Viewer** and **Files** tabs and stay rejected on the next scan. You can then move them aside with **Finalize** in the Viewer whenever you like. Auto-Sort does not introduce a second rejection system, and nothing is written without this confirmation.
+The **Apply** screen shows how many frames are marked for rejection — the automatic rejects, minus any you kept, plus any you rejected by hand. Applying writes that set to `.mrj` sidecars through the same mechanism manual rejection in the [[Image Viewer]] uses, so the frames immediately show as rejected in the **Viewer** and **Files** tabs and stay rejected on the next scan. You can then move them aside with **Finalize** in the Viewer whenever you like. Auto-Sort does not introduce a second rejection system, and nothing is written without this confirmation.
 
 See [[Roadmap]] for possible refinements.
 
@@ -99,5 +99,5 @@ See [[Roadmap]] for possible refinements.
 
 ## Related
 
-- [[FITS Image Viewer]] — the tabbed workspace Culling lives in, and the manual rejection workflow the Apply step will reuse
+- [[Image Viewer]] — the tabbed workspace Culling lives in, and the manual rejection workflow the Apply step will reuse
 - [[Architecture]] — `FrameCullingService`, `StarFinder`, and `FitsPixelReader` implementation details

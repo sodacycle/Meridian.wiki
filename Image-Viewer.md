@@ -1,6 +1,6 @@
-# FITS Image Viewer
+# Image Viewer
 
-The FITS Image Viewer opens directly inside Meridian — no external tool required. All pixel processing runs in C++ via `FitsImageProvider`.
+The Image Viewer opens directly inside Meridian — no external tool required. All pixel processing runs in C++ via `FitsImageProvider`.
 
 It is a **tabbed workspace** with a left navigation rail:
 

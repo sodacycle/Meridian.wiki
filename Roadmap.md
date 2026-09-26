@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/bb6bbfe) |
+| Feature | 1.0.1a | 1.0.2a | [Dev](https://github.com/sodacycle/Meridian/commit/f2a435e) |
 |---|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ |
@@ -14,7 +14,7 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Calibration Summary | ✅ | ✅ | ✅ |
 | Catalog Breakdown | ✅ | ✅ | ✅ |
 | Imaging Calendar (weather + moon overlay) | ✅ | ✅ | ✅ |
-| FITS Image Viewer (stretch, denoise, rejection, JPEG) | ✅ | ✅ | ✅ |
+| Image Viewer (stretch, denoise, rejection, JPEG) | ✅ | ✅ | ✅ |
 | DSO Catalog (13 000+ objects) | ✅ | ✅ | ✅ |
 | Observation Planner | ✅ | ✅ | ✅ |
 | Night Scheduler | ✅ | ✅ | ✅ |
@@ -54,14 +54,14 @@ These are areas being actively considered or worked on. They are not guaranteed 
 
 ### Frame Culling (Auto-Sort)
 
-Frame culling now lives as the **Culling** tab inside the redesigned [[FITS Image Viewer|Image Viewer]] workspace, reached from the **Image Viewer** button on the main window. See [[Auto-Sort]] for user-facing documentation. The core principle is unchanged: Meridian surfaces frames *measurably* worse than a control image you choose — it does not judge "good astrophotography," and nothing is rejected without your approval, through the same `.mrj` mechanism the viewer already uses.
+Frame culling now lives as the **Culling** tab inside the redesigned [[Image Viewer]] workspace, reached from the **Image Viewer** button on the main window. See [[Auto-Sort]] for user-facing documentation. The core principle is unchanged: Meridian surfaces frames *measurably* worse than a control image you choose — it does not judge "good astrophotography," and nothing is rejected without your approval, through the same `.mrj` mechanism the viewer already uses.
 
 The full **Control → Analyze → Review → Apply** pipeline is now functional:
 
 - **Control image** — choose a frame, or use **Recommend for Me** to score the frames compatible with the image you opened (same target, filter, exposure, binning, gain, camera and telescope) and pick the sharpest, star-richest one — analysed in parallel off the UI thread. The `StarFinder` / `FrameCullingService` backend reports five baseline metrics.
 - **Analyze** — pick which metrics to weigh and a sensitivity preset (**Conservative / Balanced / Aggressive**, which drive the live threshold table), then run the analyzer across every compatible frame in parallel. Each frame is classified **PASS / BORDERLINE / REJECT** (plus **INSUFFICIENT DATA**) by comparing its metrics to the control.
 - **Review** — the Results screen shows the tallies, percentages, and a rejection-reason breakdown; step through the rejected or borderline frames to see each one's image and per-metric deviation from the control, and **Keep / Reject** each (overrides update the running count).
-- **Apply** — write the approved rejection set (auto-rejections, minus any you kept, plus any you rejected by hand) through the existing `.mrj` sidecar mechanism — the same one manual rejection in the [[FITS Image Viewer]] uses, so the marks appear immediately in the Viewer/Files tabs and persist on the next scan. No second rejection system.
+- **Apply** — write the approved rejection set (auto-rejections, minus any you kept, plus any you rejected by hand) through the existing `.mrj` sidecar mechanism — the same one manual rejection in the [[Image Viewer]] uses, so the marks appear immediately in the Viewer/Files tabs and persist on the next scan. No second rejection system.
 
 Possible refinements (not committed): remembering the last metrics/sensitivity choice, editable per-metric thresholds (beyond the three presets), and unrejecting frames from the review screen.
 
