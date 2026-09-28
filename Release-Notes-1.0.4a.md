@@ -1,6 +1,6 @@
-# Release Notes — 1.0.3.1
+# Release Notes — 1.0.4a
 
-**Meridian 1.0.3.1** turns the image viewer into a proper workspace and lands a complete **frame-culling** toolset. The viewer is now a tabbed shell — **Viewer · Files · Culling · Settings** — and the new **Culling** tab carries an end-to-end **Control → Analyze → Review → Apply** pipeline that flags subs measurably worse than a control image you choose. It builds on the sky-visualisation work in [[Release Notes 1.0.3a|1.0.3a]].
+**Meridian 1.0.4a** turns the image viewer into a proper workspace and lands a complete **frame-culling** toolset. The viewer is now a tabbed shell — **Viewer · Files · Culling · Settings** — and the new **Culling** tab carries an end-to-end **Control → Analyze → Review → Apply** pipeline that flags subs measurably worse than a control image you choose. It builds on the sky-visualisation work in [[Release Notes 1.0.3a|1.0.3a]].
 
 ---
 
@@ -9,12 +9,12 @@
 ### New Features
 
 - **Image Viewer workspace** — the viewer is now a **tabbed workspace** with a left navigation rail: **Viewer** (image display and processing), **Files**, **Culling**, **Settings**, and a placeholder **Stacking** tab. It opens from a metadata-table row (onto the Viewer) or from a new **Image Viewer** button in the controls panel (onto Files). *(The feature was also renamed from "FITS Image Viewer" to simply "Image Viewer".)*
-- **Files tab** — a browsable list of every `.fit` file in your scan folders, with the current file highlighted and rejected files flagged. Click a file to open it in the Viewer.
+- **Files tab** — a browsable list of every `.fit` file in your scan folders, with the current file highlighted and rejected files flagged. Click a file to open it in the Viewer; the Viewer's ◀/▶ then step through the Files list you opened from.
 - **Frame Culling (Auto-Sort)** — the **Culling** tab provides a full frame-culling pipeline, all in C++ (no external astrometry):
   - **Control** — analyze a chosen control image and read its baseline metrics (stars, usable stars, median FWHM, median star flux, median eccentricity, background level/noise). **Recommend for Me** picks one for you by scoring the frames compatible with your opened image — same target, filter, exposure, binning, gain, camera and telescope — in parallel off the UI thread, and choosing the sharpest, star-richest.
-  - **Analyze** — choose which metrics to weigh and a sensitivity preset (**Conservative / Balanced / Aggressive**, which drive a live threshold table), then batch-analyze every compatible frame and classify each **PASS / BORDERLINE / REJECT** (or **INSUFFICIENT DATA**) against the control.
+  - **Analyze** — choose which metrics to weigh and a sensitivity preset (**Conservative / Balanced / Aggressive**, or **Custom** for editable per-metric limits, saved between sessions), then batch-analyze every compatible frame and classify each **PASS / BORDERLINE / REJECT** (or **INSUFFICIENT DATA**) against the control.
   - **Review** — a Pass / Borderline / Reject summary with a rejection-reason breakdown, plus per-frame review of the rejected or borderline frames (each shown with your current Viewer stretch/denoise and its per-metric deviation from the control) with **Keep / Reject** overrides.
-  - **Apply** — writes the approved rejection set to `.mrj` sidecars through the same mechanism as manual rejection, so the marks appear immediately in the **Viewer** and **Files** tabs and persist on the next scan. Nothing is rejected without this confirmation, and no second rejection system is introduced.
+  - **Apply** — writes the approved rejection set to `.mrj` sidecars through the same mechanism as manual rejection, so the marks appear immediately in the **Viewer** and **Files** tabs and persist on the next scan. **Keep** unrejects: a frame you kept has its mark cleared on apply, and changing any decision re-enables Apply so you can write the updated set. Nothing is rejected without this confirmation, and no second rejection system is introduced.
 - **Settings tab** — collects the Auto-Sort defaults (which metrics, default sensitivity) and the Viewer's **stretch / clip / denoise slider limits**, saved with `QtCore.Settings` so they persist between sessions.
 
 ### Bug Fixes

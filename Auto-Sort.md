@@ -75,6 +75,7 @@ Choose which metrics to weigh (Star Count, Star Brightness, FWHM, Eccentricity, 
 - **Conservative** — rejects only clearly bad frames (fewest rejections).
 - **Balanced** — a good mix of sensitivity and false positives.
 - **Aggressive** — rejects anything measurably below the control (most rejections).
+- **Custom** — set your own per-metric limits. The thresholds panel becomes editable, with two values per metric: how many percent worse than the control a frame may be before it's **borderline** (OK ≤) and before it's **rejected** (Reject >). Your custom limits are saved between sessions.
 
 The preset drives the thresholds table shown on the screen. *Analyze Frames* then runs the star analyzer across every compatible frame in parallel (off the UI thread, with progress) and classifies each one relative to the control image:
 
@@ -93,7 +94,7 @@ The **Results** screen tallies Pass / Borderline / Reject (green / amber / red) 
 
 The **Apply** screen shows how many frames are marked for rejection — the automatic rejects, minus any you kept, plus any you rejected by hand. Applying writes that set to `.mrj` sidecars through the same mechanism manual rejection in the [[Image Viewer]] uses, so the frames immediately show as rejected in the **Viewer** and **Files** tabs and stay rejected on the next scan. You can then move them aside with **Finalize** in the Viewer whenever you like. Auto-Sort does not introduce a second rejection system, and nothing is written without this confirmation.
 
-See [[Roadmap]] for possible refinements.
+**Keep** in review works both ways: keeping a frame that Meridian rejected clears its `.mrj` mark on the next Apply (an "unreject"). If you change any Keep/Reject decision after applying, the Apply button re-enables so you can write the updated set.
 
 ---
 
