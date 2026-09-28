@@ -25,7 +25,8 @@ Meridian/
 │   ├── locationservice.*   OS GPS position via Qt Positioning
 │   ├── lightpollutionservice.* Bortle/SQM lookup by coordinates
 │   ├── wikiservice.*       Wikipedia thumbnail + article-extract fetcher
-│   └── seestarservice.*    Seestar S50 USB mount detector
+│   ├── seestarservice.*    Seestar S50 USB mount detector
+│   └── exportservice.*     CSV / printable-HTML export of summaries and history
 ├── qml/                    QML / UI layer
 │   ├── main.qml            Root window, tab bar, top-level layout
 │   ├── ControlsPanel.qml   Folder picker, filters, scan controls
@@ -76,6 +77,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `CalibrationSummaryModel` | `calibrationSummaryModel` | Calibration frames grouped by type and settings |
 | `CatalogModel` | `catalogModel` | Imaging history grouped by NGC/Messier/IC/… catalog |
 | `FileOrganizer` | `organizer` | Batch move, delete, Siril prep — all async with progress signals |
+| `ExportService` | `exportService` | Writes the Target Summary / session history to CSV, or a printable HTML report; caches the last scan's rows via `setData` |
 | `FrameCullingService` | `cullingService` | Frame culling: runs `StarFinder` on a chosen control image, exposes its baseline metrics + an insufficient-usable-stars warning, and **recommends** a control by scoring compatible frames in parallel (`QtConcurrent::mapped` with progress) |
 
 ### Astronomy Services

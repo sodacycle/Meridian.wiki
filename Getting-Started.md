@@ -107,6 +107,18 @@ The **Advanced Tools** panel contains batch operations: organising stacked files
 
 ---
 
+## Export / Reports
+
+After a scan, **File → Export** saves your data for use elsewhere:
+
+- **Target Summary (CSV)** — one row per target (target, FITS count, files with exposure, total integration time).
+- **Session History (CSV)** — one row per scanned FITS file, with every metadata column.
+- **Report (HTML)** — a self-contained, printable HTML page with your totals, the target summary, and the session history (rejected frames struck through). Open it in any browser and print or save to PDF.
+
+Each option opens a save dialog, and the status line confirms where the file was written.
+
+---
+
 ## Tips
 
 - **Temperature units** — click the `°C / °F` button in the calendar header to toggle units. The preference is remembered across sessions.

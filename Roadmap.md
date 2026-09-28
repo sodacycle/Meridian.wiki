@@ -6,7 +6,7 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
-| Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.4a](https://github.com/sodacycle/Meridian/commit/a317dba) |
+| Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.4a](https://github.com/sodacycle/Meridian/commit/c0425ae) |
 |---|:---:|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ | ✅ |
@@ -45,6 +45,7 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Frame Culling: sensitivity presets, custom thresholds + per-metric toggles | — | — | — | ✅ |
 | Frame Culling: per-frame review with Keep/Reject overrides | — | — | — | ✅ |
 | Frame Culling: apply approved rejections (.mrj) | — | — | — | ✅ |
+| Export / Reports (Target Summary + session history → CSV / printable HTML) | — | — | — | ✅ |
 
 ---
 
@@ -82,10 +83,6 @@ Both the Imaging Calendar and the Planner calendar now offer Compact (month) / N
 ### Stacking Integration
 
 A lightweight wrapper around Siril's command-line interface to trigger a preprocessing run directly from within Meridian after the Siril Prep organiser step.
-
-### Export / Reports
-
-Export the Target Summary or session history as CSV or a printable HTML report.
 
 ---
 

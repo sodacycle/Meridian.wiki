@@ -24,6 +24,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 | **Catalog Breakdown** | Imaging history grouped by catalog (Messier, NGC, IC, Sharpless, …) |
 | **Wikipedia Lookup** | On-demand Wikipedia lead-image thumbnail shown beside the object stats |
 | **File Organiser** | Batch move, Siril prep, JPG cleanup, and empty-folder removal |
+| **Export / Reports** | Target Summary or session history as CSV, or a printable HTML report (File → Export) |
 | **Seestar S50 Mode** | Filters planner to objects the smart telescope can reach |
 | **Light Pollution** | Automatic Bortle/SQM lookup by GPS or FITS coordinates |
 | **Frame Culling (Auto-Sort)** *(in development)* | The Image Viewer's Culling tab — analyzes a control image (star detection, FWHM, eccentricity, flux, noise) and can **recommend** one by scoring the frames that match your opened image |

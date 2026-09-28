@@ -16,6 +16,7 @@
   - **Review** — a Pass / Borderline / Reject summary with a rejection-reason breakdown, plus per-frame review of the rejected or borderline frames (each shown with your current Viewer stretch/denoise and its per-metric deviation from the control) with **Keep / Reject** overrides.
   - **Apply** — writes the approved rejection set to `.mrj` sidecars through the same mechanism as manual rejection, so the marks appear immediately in the **Viewer** and **Files** tabs and persist on the next scan. **Keep** unrejects: a frame you kept has its mark cleared on apply, and changing any decision re-enables Apply so you can write the updated set. Nothing is rejected without this confirmation, and no second rejection system is introduced.
 - **Settings tab** — collects the Auto-Sort defaults (which metrics, default sensitivity) and the Viewer's **stretch / clip / denoise slider limits**, saved with `QtCore.Settings` so they persist between sessions.
+- **Export / Reports** — **File → Export** saves the **Target Summary** or the full **session history** as **CSV**, or a self-contained **printable HTML report** (totals, target summary, and session history with rejected frames struck through). Backed by a new `ExportService`.
 
 ### Bug Fixes
 
