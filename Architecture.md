@@ -11,7 +11,7 @@ Meridian/
 ├── src/                    C++ backend
 │   ├── main.cpp            Application entry point, wires all services together
 │   ├── fitsparser.*        FITS header parser (no external library)
-│   ├── fitsscanner.*       Async recursive file scanner (+ listFitsFiles for the viewer's Files tab)
+│   ├── fitsscanner.*       Async recursive file scanner (+ listFitsFiles / listFitsInDir helpers)
 │   ├── fitsimageprovider.* QML image:// provider — decodes FITS pixel data
 │   ├── fitspixelreader.*   Shared raw-pixel FITS decoder (mono/RGB/Bayer)
 │   ├── starfinder.*        Star detection + FWHM/eccentricity/flux measurement; star centroids for alignment
@@ -40,7 +40,7 @@ Meridian/
 │   ├── FileDetailsView.qml
 │   ├── FitsImageViewer.qml     Tabbed viewer workspace (Viewer / Files / Culling / Stacking / Settings)
 │   ├── FitsViewerManager.qml
-│   ├── FileListView.qml        Files tab — .fit list from the scan folders
+│   ├── FileListView.qml        Files tab — files from the File-Level Details view
 │   ├── CullingView.qml         Culling tab — control analyzer, recommender, culling workflow UI
 │   ├── StackingView.qml        Stacking tab — align/combine options, progress, result + open
 │   ├── SettingsView.qml        Settings tab — auto-sort defaults + viewer stretch limits (QtCore Settings)
@@ -75,7 +75,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `FitsScanner` | `scanner` | Recursively walks directories, parses FITS headers, emits `scanCompleted(meta, targets, cals)`; skips unchanged files against the `SessionStore` cache and persists each scan |
 | `SessionStore` | `sessionStore` | SQLite-backed session persistence (`Qt6::Sql`): saves scanned metadata + folder list, offers resume vs. start-fresh, and supplies the known `path → (mtime, size)` map for incremental scanning |
 | `FitsImageProvider` | *(image provider)* | Decodes FITS pixel data on demand for `image://fitsprovider/…` URLs in QML |
-| `MetadataTableModel` | `metadataModel` | `QAbstractListModel` that is the single in-memory store of all FITS rows and the direct (virtualised) source for the File-Level Details table; holds the rows once and an index view for sort/filter (catalog, target, date) so the UI never duplicates the dataset in JavaScript |
+| `MetadataTableModel` | `metadataModel` | `QAbstractListModel` that is the single in-memory store of all FITS rows and the direct (virtualised) source for the File-Level Details table; holds the rows once and an index view for sort/filter (catalog, target, date) so the UI never duplicates the dataset in JavaScript. `viewPaths()` exposes the current view (the Files tab mirrors it) and `pathsForTarget()` gathers a target's frames across folders (the Stacking tab's *Entire target* source) |
 | `TargetSummaryModel` | `targetSummaryModel` | Per-target aggregates (exposure, sub count) |
 | `CalibrationSummaryModel` | `calibrationSummaryModel` | Calibration frames grouped by type and settings |
 | `CatalogModel` | `catalogModel` | Imaging history grouped by NGC/Messier/IC/… catalog |
