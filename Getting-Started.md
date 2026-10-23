@@ -2,10 +2,23 @@
 
 ## First Launch
 
-When Meridian opens you will see the main window with an empty metadata table. The application immediately:
+### Access & Privacy consent
+
+The very first time you run Meridian, before the main window opens, a one-time **Access & Privacy** window explains how the application uses your internet connection (secure lookups for location, weather, light pollution, and Wikipedia object info — no accounts, tracking, or file uploads) and your files (it reads only the folders you add, writes small `.mrj` rejection sidecars and a local session database, and sends deletions to the Trash). It also discloses that Meridian was designed and developed with the assistance of Claude (an AI assistant by Anthropic) under the author's direction, and summarises how it helped. Choose:
+
+- **Agree & Continue** — your consent is remembered and the main window opens. You won't be asked again.
+- **I Do Not Agree — Close** — a short notice explains that Meridian cannot run without this access; clicking **OK** closes the application without changing anything on your system.
+
+Once consent has been given, Meridian goes straight to the main window on future launches.
+
+### After consent
+
+When the main window opens you will see an empty metadata table. The application then:
 
 1. Requests your GPS location from the OS (used for weather and the observation planner)
 2. Falls back to coordinates found in your FITS headers if the OS position is unavailable
+
+If you have scanned before, a **Resume Previous Session** dialog appears first, reporting how many files and folders were saved and when they were last scanned. Choose **Resume Session** to reload everything instantly — metadata table, summaries, calendar, and folder list — with no rescan, or **Start Fresh** to clear the saved data and begin with an empty window. (See [Sessions & Incremental Scanning](#sessions--incremental-scanning) below.)
 
 No configuration is required before scanning.
 
@@ -33,6 +46,17 @@ When the scan completes:
 - The **Imaging Calendar** fetches historical weather data for the full date range covered
 
 Scanning is non-destructive — no files are moved, renamed, or modified.
+
+---
+
+## Sessions & Incremental Scanning
+
+Every completed scan is saved to a local **SQLite database** in your application-data directory, together with the list of folders you scanned. This powers two things:
+
+- **Resume on launch** — when a saved session exists, Meridian offers to **Resume** it (reloading all data instantly, with no rescan) or **Start Fresh** (clearing the database and starting empty). See [First Launch](#first-launch).
+- **Incremental re-scanning** — when you scan a folder that is already saved, Meridian compares each file's modification time and size against the stored record. Unchanged files are reused without re-reading their headers, and only **new or modified** files are parsed; files that have since been deleted are dropped from the data. For large libraries this turns a full rescan into a near-instant refresh — you can re-scan after each imaging night and only the new subs are read.
+
+Rejection marks (`.mrj` sidecars) are always re-checked during a scan, so Keep/Reject changes are reflected even for files that were otherwise unchanged.
 
 ---
 

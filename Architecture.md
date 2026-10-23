@@ -14,8 +14,9 @@ Meridian/
 │   ├── fitsscanner.*       Async recursive file scanner (+ listFitsFiles for the viewer's Files tab)
 │   ├── fitsimageprovider.* QML image:// provider — decodes FITS pixel data
 │   ├── fitspixelreader.*   Shared raw-pixel FITS decoder (mono/RGB/Bayer)
-│   ├── starfinder.*        Star detection + FWHM/eccentricity/flux measurement
+│   ├── starfinder.*        Star detection + FWHM/eccentricity/flux measurement; star centroids for alignment
 │   ├── framecullingservice.* Frame culling — control-image analyzer + recommender (Q_OBJECT)
+│   ├── stackingservice.*   Image stacking — align + combine compatible frames into a FITS (Q_OBJECT)
 │   ├── metadatamodel.*     Four QAbstractListModels exposed to QML
 │   ├── fileorganizer.*     Batch file operations (move, delete, Siril prep)
 │   ├── catalogservice.*    Loads the built-in NGC/IC/Messier JSON catalog
@@ -41,8 +42,9 @@ Meridian/
 │   ├── FitsViewerManager.qml
 │   ├── FileListView.qml        Files tab — .fit list from the scan folders
 │   ├── CullingView.qml         Culling tab — control analyzer, recommender, culling workflow UI
+│   ├── StackingView.qml        Stacking tab — align/combine options, progress, result + open
 │   ├── SettingsView.qml        Settings tab — auto-sort defaults + viewer stretch limits (QtCore Settings)
-│   ├── PlaceholderSection.qml  Stacking tab placeholder
+│   ├── PlaceholderSection.qml  Generic "Planned" placeholder panel (reusable)
 │   ├── PlannerWindow.qml
 │   ├── AutoSortWindow.qml       Legacy standalone Auto-Sort window (superseded by the Culling tab)
 │   ├── SkyArcDetailedWindow.qml 360° interactive sky dome (planetarium)
@@ -70,15 +72,17 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 
 | Class | Context name | Responsibility |
 |---|---|---|
-| `FitsScanner` | `scanner` | Recursively walks directories, parses FITS headers, emits `scanCompleted(meta, targets, cals)` |
+| `FitsScanner` | `scanner` | Recursively walks directories, parses FITS headers, emits `scanCompleted(meta, targets, cals)`; skips unchanged files against the `SessionStore` cache and persists each scan |
+| `SessionStore` | `sessionStore` | SQLite-backed session persistence (`Qt6::Sql`): saves scanned metadata + folder list, offers resume vs. start-fresh, and supplies the known `path → (mtime, size)` map for incremental scanning |
 | `FitsImageProvider` | *(image provider)* | Decodes FITS pixel data on demand for `image://fitsprovider/…` URLs in QML |
-| `MetadataTableModel` | `metadataModel` | `QAbstractListModel` of all FITS rows; supports filter by target/date/catalog |
+| `MetadataTableModel` | `metadataModel` | `QAbstractListModel` that is the single in-memory store of all FITS rows and the direct (virtualised) source for the File-Level Details table; holds the rows once and an index view for sort/filter (catalog, target, date) so the UI never duplicates the dataset in JavaScript |
 | `TargetSummaryModel` | `targetSummaryModel` | Per-target aggregates (exposure, sub count) |
 | `CalibrationSummaryModel` | `calibrationSummaryModel` | Calibration frames grouped by type and settings |
 | `CatalogModel` | `catalogModel` | Imaging history grouped by NGC/Messier/IC/… catalog |
 | `FileOrganizer` | `organizer` | Batch move, delete, Siril prep — all async with progress signals |
-| `ExportService` | `exportService` | Writes the Target Summary / session history to CSV, or a printable HTML report; caches the last scan's rows via `setData` |
+| `ExportService` | `exportService` | Writes the Target Summary / session history to CSV, or a printable HTML report; holds only the compact target summary and takes the session history as a call argument |
 | `FrameCullingService` | `cullingService` | Frame culling: runs `StarFinder` on a chosen control image, exposes its baseline metrics + an insufficient-usable-stars warning, and **recommends** a control by scoring compatible frames in parallel (`QtConcurrent::mapped` with progress) |
+| `StackingService` | `stackingService` | Image stacking: registers the compatible (non-rejected) frames to a reference by star-based translation, combines them (Average or 3σ-clipped mean), and writes a 32-bit float FITS into a `stacked/` subfolder — Mono, Colour (RGB via `FitsPixelReader::readColor()`'s superpixel debayer), or a single R/G/B channel. Runs off the UI thread (`QtConcurrent::run`) with phase/progress reporting and cancel |
 
 ### Astronomy Services
 

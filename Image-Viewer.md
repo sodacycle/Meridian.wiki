@@ -10,7 +10,7 @@ It is a **tabbed workspace** with a left navigation rail:
 | **Files** | A browsable list of the `.fit` files in your scan folders (`scanner.listFitsFiles`), with the current file highlighted and rejected files flagged. Click a file to open it in the Viewer. Opens here when you launch the workspace with the main-window **Image Viewer** button. |
 | **Culling** | Frame culling — control-image analysis and the [[Auto-Sort]] workflow. |
 | **Settings** | Auto-Sort defaults (which metrics, default sensitivity) and the Viewer's stretch / clip / denoise slider limits — persisted between sessions. |
-| **Stacking** | Placeholder reserved for a later phase. |
+| **Stacking** | Integrates the frames compatible with the open image into a single, deeper image — star-based alignment plus Average or sigma-clipped combination. See [[Image Viewer#Stacking|Stacking]] below. |
 
 Supported file types:
 
@@ -90,6 +90,8 @@ A scrollable strip appears along the bottom of the image area once you open at l
 
 The strip is hidden until the first image is opened and never appears empty.
 
+When you **Apply** a batch of rejections from the [[Auto-Sort|Culling tab]], the strip is cleared and rebuilt from the frame currently open in the Viewer, giving a clean slate alongside the culling cycle's own reset. It then grows again as you view more images.
+
 ---
 
 ## Image Rejection Workflow
@@ -123,6 +125,31 @@ my_image.fits.mrj   ← rejection sidecar ({"rejected":true})
 On the next scan, any FITS file with a `.mrj` sibling is automatically shown as rejected in the viewer. This allows culling sessions to be paused and resumed across multiple days without losing your work.
 
 Sidecar files are removed when you **Unreject** an image or when **Finalize** moves the FITS file to the rejected folder.
+
+---
+
+## Stacking
+
+The **Stacking** tab integrates many sub-exposures of the same target into one deeper, cleaner image, entirely in C++ (`StackingService`) — no external stacker required. It is a first, foundational implementation: a **register → combine → write** pipeline that later phases extend (rotation, drizzle, colour, calibration frames).
+
+### What gets stacked
+
+Stacking operates on the frames **compatible with the image you opened** — the same set the [[Auto-Sort|Culling]] tab uses, matched on target, filter, exposure, binning, gain, camera, and telescope. Any frame you have **rejected** (`.mrj`) is left out automatically, so you cull first and stack what remains. The reference frame — the one every other frame is aligned to — is the image currently open in the Viewer.
+
+### Options
+
+| Option | Effect |
+|---|---|
+| **Align frames (star-based)** | Detects stars in every frame and registers each to the reference by correcting its X/Y shift (dithering, small drift), using offset voting across the brightest stars. Turn off only if the frames are already registered. *(This first version corrects translation only; field rotation is a later phase.)* |
+| **Combine → Average** | Plain mean of every frame. Fastest; per-pixel outliers (hot pixels, satellite/plane trails) survive into the result. |
+| **Combine → Sigma-clipped average** | Rejects per-pixel values beyond 3σ of the running mean before averaging, removing transient outliers. Slower, as each frame is read twice. |
+| **Output → Mono / Colour / Red / Green / Blue** | What the stack produces. **Mono** is a single greyscale (luminance) image and works for any frame. **Colour (RGB)** produces a three-channel image via a **superpixel debayer** — each 2×2 Bayer cell becomes one RGB pixel (red site, averaged greens, blue site), so the result is half the sensor resolution. **Red / Green / Blue** stack one channel on its own and save it as a greyscale image. The colour and single-channel modes need **colour (OSC) frames** — the frame's Bayer pattern is read from its FITS header (e.g. Seestar writes `BAYERPAT`); mono-only frames can only produce a Mono stack. Alignment always runs on the luminance plane, so every channel is registered identically. Raw OSC colour is **green-heavy** until you white-balance it in post. |
+
+### Result
+
+The integrated image is written as a 32-bit float **FITS** file into a `stacked/` subfolder beside the reference frame (named `Stacked_<target>_<N>f_<method>_<output>.fit` — e.g. `…_avg_color.fit` or `…_sigma_mono.fit` — carrying a `STACKCNT` header; colour output is a 3-plane RGB cube, which the Viewer renders in colour). Because it lives in `stacked/` — a folder the scanner skips — it is not re-ingested as a light frame. A progress bar reports the alignment and combination phases, **Cancel** stops the run, and **Open Result in Viewer** loads the finished stack straight into the Viewer tab.
+
+> Colour integration uses a superpixel debayer (half resolution). Full-resolution demosaic, rotation-aware registration, calibration frames, and automatic colour balance are on the [[Roadmap]].
 
 ---
 

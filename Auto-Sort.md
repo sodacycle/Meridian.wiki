@@ -86,6 +86,19 @@ The preset drives the thresholds table shown on the screen. *Analyze Frames* the
 
 Only the metrics you leave enabled are used for both the classification and the review readout.
 
+### Mosaics
+
+If you image a target as a **mosaic**, the panels point at different patches of sky, so they legitimately contain different numbers of stars at different brightnesses. Comparing every panel against a single control would wrongly flag frames from the sparser panels.
+
+Meridian detects this automatically. It reads the **RA/DEC written into each frame's FITS header** (already captured during the scan — nothing to rename) and clusters the matching frames by pointing. When two or more distinct pointings are found, a **Mosaic Detected** dialog offers to enable **mosaic-aware culling**, and a *Mosaic-aware (N panels)* checkbox appears on the Analyze screen. Your choice is remembered per target.
+
+With mosaic-aware culling on:
+
+- **Star Count** and **Star Brightness** are judged against **each panel's own frames** (the panel's median), so a sparse panel is measured against itself rather than a star-rich control — clouds and transparency drops are still caught, per panel.
+- **FWHM**, **Eccentricity**, and **Background Noise** stay compared to your single control image, because focus, tracking, and sky quality don't depend on where the telescope is pointed.
+
+Targets captured at a single pointing (with normal dithering) collapse to one panel and are treated exactly as before. Gear that doesn't record RA/DEC simply falls back to the standard single-field comparison and the mosaic prompt never appears.
+
 ## Step 3 — Review
 
 The **Results** screen tallies Pass / Borderline / Reject (green / amber / red) with percentages, notes any Insufficient-data frames, and breaks down the rejection reasons. From there, **Review Rejected** or **Review Borderline** steps through those frames one at a time, showing each frame's image (rendered with your current Viewer stretch/denoise settings) and its per-metric deviation from the control, with **Keep / Reject** controls. Your overrides are tracked and update the running rejection count.
@@ -93,6 +106,8 @@ The **Results** screen tallies Pass / Borderline / Reject (green / amber / red) 
 ## Step 4 — Apply
 
 The **Apply** screen shows how many frames are marked for rejection — the automatic rejects, minus any you kept, plus any you rejected by hand. Applying writes that set to `.mrj` sidecars through the same mechanism manual rejection in the [[Image Viewer]] uses, so the frames immediately show as rejected in the **Viewer** and **Files** tabs and stay rejected on the next scan. You can then move them aside with **Finalize** in the Viewer whenever you like. Auto-Sort does not introduce a second rejection system, and nothing is written without this confirmation.
+
+After the rejections are written, Apply briefly confirms with **✓ Rejections Applied** and then resets the culling cycle back to **Control**, clearing the previous batch analysis, review state, and per-frame overrides so you can start a fresh pass. The [[Image Viewer]]'s thumbnail strip is also rebuilt at the same time (see [[Image Viewer#thumbnail-strip]]).
 
 **Keep** in review works both ways: keeping a frame that Meridian rejected clears its `.mrj` mark on the next Apply (an "unreject"). If you change any Keep/Reject decision after applying, the Apply button re-enables so you can write the updated set.
 

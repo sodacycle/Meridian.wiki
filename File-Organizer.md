@@ -18,7 +18,7 @@ Recursively finds all `.jpg` files in the current directory tree and displays th
 
 ### Delete JPG Files
 
-Permanently removes all `.jpg` files found by the scan above. Shows a count before asking for confirmation.
+Moves all `.jpg` files found by the scan above to the system Trash (from where they can be restored). Shows a count before asking for confirmation.
 
 > This is irreversible. Confirm the scan results before deleting.
 

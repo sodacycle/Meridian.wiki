@@ -6,6 +6,9 @@ The matrix tracks which release each feature shipped in. **1.0b** was the initia
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
+<details>
+<summary><b>Feature matrix</b> — click to expand (it's a long list)</summary>
+
 | Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.4a](https://github.com/sodacycle/Meridian/commit/c0425ae) |
 |---|:---:|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ | ✅ |
@@ -45,7 +48,14 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Frame Culling: sensitivity presets, custom thresholds + per-metric toggles | — | — | — | ✅ |
 | Frame Culling: per-frame review with Keep/Reject overrides | — | — | — | ✅ |
 | Frame Culling: apply approved rejections (.mrj) | — | — | — | ✅ |
+| Frame Culling: auto mosaic detection + per-panel culling (RA/DEC) | — | — | — | ✅ |
 | Export / Reports (Target Summary + session history → CSV / printable HTML) | — | — | — | ✅ |
+| Session database & resume (SQLite persistence, resume vs. start-fresh) | — | — | — | ✅ |
+| Incremental re-scanning (skip unchanged files by mtime + size) | — | — | — | ✅ |
+| Image Viewer Stacking (star-based alignment + Average / sigma-clip, FITS output) | — | — | — | ✅ |
+| Image Viewer Stacking output modes (Mono / Colour RGB / per-channel, superpixel debayer) | — | — | — | ✅ |
+
+</details>
 
 ---
 
@@ -80,9 +90,15 @@ Both the Imaging Calendar and the Planner calendar now offer Compact (month) / N
 - Broaden the per-night equipment/data aggregation (cameras, filters, sub counts) shown in the wider views.
 - Extend the Detailed-view time-blocking (drag-to-resize/move existing blocks, conflict highlighting).
 
-### Stacking Integration
+### Stacking
 
-A lightweight wrapper around Siril's command-line interface to trigger a preprocessing run directly from within Meridian after the Siril Prep organiser step.
+A first, native stacker shipped in 1.0.4a: the Image Viewer's **Stacking** tab integrates the frames compatible with the open image (rejected frames excluded) with star-based translation alignment, a choice of Average or sigma-clipped combination, and an Output mode — Mono, Colour (RGB via superpixel debayer), or a single Red/Green/Blue channel — writing a 32-bit float FITS result (see [[Image Viewer#Stacking|Image Viewer]]). It is deliberately a foundation — the register → combine → write pipeline is built so later phases slot in. Planned extensions:
+
+- **Rotation / affine registration** — the current aligner corrects X/Y translation only; alt-az rigs with field rotation need rotation (and eventually distortion) correction.
+- **Full-resolution colour** — a proper demosaic (bilinear/VNG) instead of the half-resolution superpixel debayer, and optional automatic colour balance so raw OSC stacks aren't green-heavy.
+- **Calibration frames** — apply darks/flats/bias before integration, reusing the File Organiser's calibration grouping.
+- **Sub-pixel resampling & drizzle** — bilinear/Lanczos resampling and a drizzle option for dithered sets.
+- **Siril hand-off** — optionally pass the compatible, culled set to Siril's command-line interface for a full preprocessing run after the Siril Prep organiser step.
 
 ---
 
