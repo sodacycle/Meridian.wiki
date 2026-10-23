@@ -2,14 +2,14 @@
 
 ## Feature Ledger
 
-The matrix tracks which release each feature shipped in. **1.0b** was the initial beta; **1.0.1a**, **1.0.2a**, and **1.0.3a** are earlier releases, and **1.0.4a** is the latest (its column links to the release commit).
+The matrix tracks which release each feature shipped in. **1.0b** was the initial beta; **1.0.1a**, **1.0.2a**, and **1.0.3a** are earlier releases (the latest released build is **1.0.3.1**), and **1.0.4a** is the current **in-development** build — its column links to a zip of the latest `master`, so you can try the newest work before it is released.
 
 Legend: ✅ present · 🚧 framework only / in progress · — not present.
 
 <details>
 <summary><b>Feature matrix</b> — click to expand (it's a long list)</summary>
 
-| Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.4a](https://github.com/sodacycle/Meridian/commit/c0425ae) |
+| Feature | 1.0.1a | 1.0.2a | 1.0.3a | [1.0.4a](https://github.com/sodacycle/Meridian/archive/refs/heads/master.zip) |
 |---|:---:|:---:|:---:|:---:|
 | Multi-Folder FITS Scanner | ✅ | ✅ | ✅ | ✅ |
 | Metadata Table | ✅ | ✅ | ✅ | ✅ |
@@ -54,6 +54,11 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Incremental re-scanning (skip unchanged files by mtime + size) | — | — | — | ✅ |
 | Image Viewer Stacking (star-based alignment + Average / sigma-clip, FITS output) | — | — | — | ✅ |
 | Image Viewer Stacking output modes (Mono / Colour RGB / per-channel, superpixel debayer) | — | — | — | ✅ |
+| Stacking: rotation / affine registration | — | — | — | 🚧 |
+| Stacking: full-resolution colour (demosaic + auto colour balance) | — | — | — | 🚧 |
+| Stacking: calibration frames (darks / flats / bias) | — | — | — | 🚧 |
+| Stacking: sub-pixel resampling & drizzle | — | — | — | 🚧 |
+| Stacking: Siril command-line hand-off | — | — | — | 🚧 |
 
 </details>
 
