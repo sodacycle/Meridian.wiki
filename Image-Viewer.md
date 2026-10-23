@@ -140,7 +140,7 @@ Stacking operates on the frames **compatible with the image you opened** — the
 
 | Option | Effect |
 |---|---|
-| **Align frames (star-based)** | Detects stars in every frame and registers each to the reference by correcting its X/Y shift (dithering, small drift), using offset voting across the brightest stars. Turn off only if the frames are already registered. *(This first version corrects translation only; field rotation is a later phase.)* |
+| **Align frames (star-based)** | Matches star patterns between each frame and the reference and registers each by correcting for **shift and field rotation** — a RANSAC similarity fit refined to an affine, applied with **sub-pixel bilinear resampling**. This handles dithered sets and the field rotation of alt-az rigs (e.g. Seestar). Frames that don't match (a different target, or too few stars) are detected and left out rather than smeared in. Turn off only if the frames are already registered. |
 | **Combine → Average** | Plain mean of every frame. Fastest; per-pixel outliers (hot pixels, satellite/plane trails) survive into the result. |
 | **Combine → Sigma-clipped average** | Rejects per-pixel values beyond 3σ of the running mean before averaging, removing transient outliers. Slower, as each frame is read twice. |
 | **Output → Mono / Colour / Red / Green / Blue** | What the stack produces. **Mono** is a single greyscale (luminance) image and works for any frame. **Colour (RGB)** produces a three-channel image via a **superpixel debayer** — each 2×2 Bayer cell becomes one RGB pixel (red site, averaged greens, blue site), so the result is half the sensor resolution. **Red / Green / Blue** stack one channel on its own and save it as a greyscale image. The colour and single-channel modes need **colour (OSC) frames** — the frame's Bayer pattern is read from its FITS header (e.g. Seestar writes `BAYERPAT`); mono-only frames can only produce a Mono stack. Alignment always runs on the luminance plane, so every channel is registered identically. Raw OSC colour is **green-heavy** until you white-balance it in post. |
@@ -149,7 +149,7 @@ Stacking operates on the frames **compatible with the image you opened** — the
 
 The integrated image is written as a 32-bit float **FITS** file into a `stacked/` subfolder beside the reference frame (named `Stacked_<target>_<N>f_<method>_<output>.fit` — e.g. `…_avg_color.fit` or `…_sigma_mono.fit` — carrying a `STACKCNT` header; colour output is a 3-plane RGB cube, which the Viewer renders in colour). Because it lives in `stacked/` — a folder the scanner skips — it is not re-ingested as a light frame. A progress bar reports the alignment and combination phases, **Cancel** stops the run, and **Open Result in Viewer** loads the finished stack straight into the Viewer tab.
 
-> Colour integration uses a superpixel debayer (half resolution). Full-resolution demosaic, rotation-aware registration, calibration frames, and automatic colour balance are on the [[Roadmap]].
+> Registration is rotation-aware (an affine fit with sub-pixel resampling), and colour integration uses a superpixel debayer (half resolution). Full-resolution demosaic, automatic colour balance, calibration frames, and drizzle are on the [[Roadmap]].
 
 ---
 

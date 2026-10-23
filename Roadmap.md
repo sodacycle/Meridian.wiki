@@ -54,7 +54,7 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Incremental re-scanning (skip unchanged files by mtime + size) | — | — | — | ✅ |
 | Image Viewer Stacking (star-based alignment + Average / sigma-clip, FITS output) | — | — | — | ✅ |
 | Image Viewer Stacking output modes (Mono / Colour RGB / per-channel, superpixel debayer) | — | — | — | ✅ |
-| Stacking: rotation / affine registration | — | — | — | 🚧 |
+| Stacking: rotation-aware (affine) registration + sub-pixel resampling | — | — | — | ✅ |
 | Stacking: full-resolution colour (demosaic + auto colour balance) | — | — | — | 🚧 |
 | Stacking: calibration frames (darks / flats / bias) | — | — | — | 🚧 |
 | Stacking: sub-pixel resampling & drizzle | — | — | — | 🚧 |
@@ -97,9 +97,8 @@ Both the Imaging Calendar and the Planner calendar now offer Compact (month) / N
 
 ### Stacking
 
-A first, native stacker shipped in 1.0.4a: the Image Viewer's **Stacking** tab integrates the frames compatible with the open image (rejected frames excluded) with star-based translation alignment, a choice of Average or sigma-clipped combination, and an Output mode — Mono, Colour (RGB via superpixel debayer), or a single Red/Green/Blue channel — writing a 32-bit float FITS result (see [[Image Viewer#Stacking|Image Viewer]]). It is deliberately a foundation — the register → combine → write pipeline is built so later phases slot in. Planned extensions:
+A native stacker shipped in 1.0.4a: the Image Viewer's **Stacking** tab integrates the frames compatible with the open image (rejected frames excluded) with **rotation-aware (affine) star registration** and sub-pixel resampling, a choice of Average or sigma-clipped combination, and an Output mode — Mono, Colour (RGB via superpixel debayer), or a single Red/Green/Blue channel — writing a 32-bit float FITS result (see [[Image Viewer#Stacking|Image Viewer]]). It is deliberately a foundation — the register → combine → write pipeline is built so later phases slot in. Planned extensions:
 
-- **Rotation / affine registration** — the current aligner corrects X/Y translation only; alt-az rigs with field rotation need rotation (and eventually distortion) correction.
 - **Full-resolution colour** — a proper demosaic (bilinear/VNG) instead of the half-resolution superpixel debayer, and optional automatic colour balance so raw OSC stacks aren't green-heavy.
 - **Calibration frames** — apply darks/flats/bias before integration, reusing the File Organiser's calibration grouping.
 - **Sub-pixel resampling & drizzle** — bilinear/Lanczos resampling and a drizzle option for dithered sets.
