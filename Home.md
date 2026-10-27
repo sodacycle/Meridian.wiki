@@ -4,6 +4,10 @@ Meridian is a desktop application for astrophotographers. It scans a folder tree
 
 Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows with full support for KDE Plasma, GNOME, and Wayland.
 
+![Meridian dashboard](images/dashboard.png)
+
+*See the full [[Screenshots]] tour for the Image Viewer, culling, stacking, and planner.*
+
 ---
 
 ## Features at a Glance
@@ -33,6 +37,7 @@ Built with **Qt 6 / QML** and **C++17**, it runs natively on Linux and Windows w
 
 ## Documentation
 
+- [[Screenshots]] — a visual tour of the app
 - [[Installation]] — requirements, build instructions, AppImage
 - [[Getting Started]] — first launch, scanning directories, UI overview
 - [[Architecture]] — C++/QML structure, services, and data flow

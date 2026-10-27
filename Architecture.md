@@ -43,7 +43,9 @@ Meridian/
 │   ├── FileListView.qml        Files tab — files from the File-Level Details view
 │   ├── CullingView.qml         Culling tab — control analyzer, recommender, culling workflow UI
 │   ├── StackingView.qml        Stacking tab — align/combine options, progress, result + open
-│   ├── SettingsView.qml        Settings tab — auto-sort defaults + viewer stretch limits (QtCore Settings)
+│   ├── SettingsView.qml        Settings tab + Preferences body — auto-sort defaults + viewer stretch limits (bound to AppSettings)
+│   ├── AppSettingsWindow.qml   Preferences window (File → Preferences…) — app behaviour + Image Viewer section
+│   ├── HelpWindow.qml          Help guide (Help → Meridian Help…) — searchable topic list + article pane
 │   ├── PlaceholderSection.qml  Generic "Planned" placeholder panel (reusable)
 │   ├── PlannerWindow.qml
 │   ├── AutoSortWindow.qml       Legacy standalone Auto-Sort window (superseded by the Culling tab)
@@ -82,7 +84,8 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `FileOrganizer` | `organizer` | Batch move, delete, Siril prep — all async with progress signals |
 | `ExportService` | `exportService` | Writes the Target Summary / session history to CSV, or a printable HTML report; holds only the compact target summary and takes the session history as a call argument |
 | `FrameCullingService` | `cullingService` | Frame culling: runs `StarFinder` on a chosen control image, exposes its baseline metrics + an insufficient-usable-stars warning, and **recommends** a control by scoring compatible frames in parallel (`QtConcurrent::mapped` with progress) |
-| `StackingService` | `stackingService` | Image stacking: registers the compatible (non-rejected) frames to a reference by star-based translation, combines them (Average or 3σ-clipped mean), and writes a 32-bit float FITS into a `stacked/` subfolder — Mono, Colour (RGB via `FitsPixelReader::readColor()`'s superpixel debayer), or a single R/G/B channel. Runs off the UI thread (`QtConcurrent::run`) with phase/progress reporting and cancel |
+| `StackingService` | `stackingService` | Image stacking: registers the frames (a target across folders, or the Files list) to a reference by **rotation-aware affine** star matching with sub-pixel resampling, combines them (Average or 3σ-clipped mean), and writes a 32-bit float FITS into a `stacked/` subfolder — Mono, full-resolution or superpixel Colour (via `FitsPixelReader::readColor()`), or a single R/G/B channel, with optional grey-world auto colour balance. Optional calibration (auto-matched from folders beside the lights, or manual) builds sigma-clipped master darks/flats/bias. When the frames span several pointings it can **assemble a mosaic** — panels (clustered by RA/DEC) are tied into the open frame's panel through the stars they share and composited onto one enlarged canvas. Runs off the UI thread (`QtConcurrent::run`) with phase/progress reporting and cancel |
+| `AppSettings` | `appSettings` | App-wide preferences over `QSettings`, exposed as `Q_PROPERTY`s with change signals so every window stays in sync: the Image Viewer stretch/clip/denoise limits and Auto-Sort defaults (keys kept under the legacy `viewer`/`culling` groups), plus application behaviour under `app` (open-viewer-on-select, reuse-one-viewer-window, remember-viewer-geometry, confirm-reject/delete, the default **astrophotography folder**, the **Seestar auto-import** toggle, and the saved viewer geometry). Edited live from the viewer's Settings tab, and through a Save/Defaults/Close draft in the top-menu Preferences window |
 
 ### Astronomy Services
 
@@ -95,7 +98,7 @@ All services are instantiated in `main.cpp` as stack objects. They are registere
 | `WeatherService` | `weatherService` | Fetches historical weather from Open-Meteo for the scan date range |
 | `LightPollutionService` | `lightPollutionService` | Looks up Bortle class and SQM by coordinates |
 | `WikiService` | `wikiService` | Fetches a Wikipedia lead-image thumbnail and article extract on demand |
-| `SeestarService` | `seestarService` | Polls for Seestar S50 USB mount; exposes `connected`, `mountPath`, `freeBytes` |
+| `SeestarService` | `seestarService` | Polls for a Seestar USB mount; exposes `connected`, `mountPath`, `freeBytes`, `hasMyWorks`. Also imports the **contents of the Seestar's MyWorks folder** directly into a chosen library folder via `importMyWorks()` — an off-UI-thread (`QtConcurrent`) recursive copy that skips files already present, with `importing`/`importDone`/`importTotal` progress, `cancelImport()`, and an `importFinished` signal |
 
 ---
 

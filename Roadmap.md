@@ -42,6 +42,9 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Image Viewer redesigned as a tabbed workspace (Viewer / Files / Culling) | — | — | — | ✅ |
 | Image Viewer Files browser (.fit list from the scan folders) | — | — | — | ✅ |
 | Image Viewer Settings tab (auto-sort defaults + stretch limits, persisted) | — | — | — | ✅ |
+| App-wide Preferences window (File → Preferences…) + behaviour options | — | — | — | ✅ |
+| In-app Help guide (searchable topics + article pane) | — | — | — | ✅ |
+| Default astrophotography folder + one-click Seestar MyWorks import | — | — | — | ✅ |
 | Frame Culling: control-image quality analyzer | — | — | — | ✅ |
 | Frame Culling: control-image recommender (scores compatible frames) | — | — | — | ✅ |
 | Frame Culling: batch analysis + PASS/BORDERLINE/REJECT decision engine | — | — | — | ✅ |
@@ -57,6 +60,8 @@ Legend: ✅ present · 🚧 framework only / in progress · — not present.
 | Stacking: rotation-aware (affine) registration + sub-pixel resampling | — | — | — | ✅ |
 | Stacking: full-resolution colour (demosaic) + auto colour balance | — | — | — | ✅ |
 | Stacking: calibration frames (darks / flats / bias) | — | — | — | ✅ |
+| Stacking: calibration auto-matching + sigma-clipped masters | — | — | — | ✅ |
+| Stacking: mosaic detection + multi-panel assembly | — | — | — | ✅ |
 | Stacking: drizzle integration | — | — | — | 🚧 |
 | Stacking: Siril command-line hand-off | — | — | — | 🚧 |
 
@@ -70,10 +75,11 @@ These are areas being actively considered or worked on. They are not guaranteed 
 
 ### Seestar Integration
 
-`SeestarService` polls for a mounted volume named "Seestar", reports connection status and free space, and automatically adds its `MyWorks/` folder to the scanner's directory list. Planned next steps:
+`SeestarService` polls for a mounted volume named "Seestar", reports connection status and free space, and automatically adds its `MyWorks/` folder to the scanner's directory list. It can also **import** the contents of the Seestar's `MyWorks` folder directly into a user-chosen default astrophotography folder — on connection it offers the copy (when enabled in Preferences), runs it off the UI thread with progress and cancel, and skips files already present. Planned next steps:
 
 - Cross-platform testing: reliable detection across all Linux desktop environments and Windows
-- One-click import / sync of new captures from the Seestar directly into the scan
+- Auto-scan the imported folder after a Seestar import, and an unattended "import silently" mode
+- Two-way sync / incremental mirroring of new captures beyond the current additive copy
 
 ### Wikipedia Article Extract
 
@@ -97,9 +103,10 @@ Both the Imaging Calendar and the Planner calendar now offer Compact (month) / N
 
 ### Stacking
 
-A native stacker shipped in 1.0.4a: the Image Viewer's **Stacking** tab integrates the frames compatible with the open image (rejected frames excluded) with **rotation-aware (affine) star registration** and sub-pixel resampling, a choice of Average or sigma-clipped combination, and an Output mode — Mono, Colour (full-resolution bilinear demosaic or half-res superpixel), or a single Red/Green/Blue channel — with optional **grey-world auto colour balance** and optional **calibration frames** (user-supplied darks / flats / bias), writing a 32-bit float FITS result (see [[Image Viewer#Stacking|Image Viewer]]). It is deliberately a foundation — the register → combine → write pipeline is built so later phases slot in. Planned extensions:
+A native stacker shipped in 1.0.4a: the Image Viewer's **Stacking** tab integrates the frames compatible with the open image (rejected frames excluded) with **rotation-aware (affine) star registration** and sub-pixel resampling, a choice of Average or sigma-clipped combination, and an Output mode — Mono, Colour (full-resolution bilinear demosaic or half-res superpixel), or a single Red/Green/Blue channel — with optional **grey-world auto colour balance** and optional **calibration frames** (user-supplied darks / flats / bias), writing a 32-bit float FITS result (see [[Image Viewer#Stacking|Image Viewer]]). When the set spans several pointings it is detected as a **mosaic** and can be assembled across panels. It is deliberately a foundation — the register → combine → write pipeline is built so later phases slot in. Planned extensions:
 
-- **Calibration auto-matching** — auto-select darks/flats by exposure and temperature from the scanned library (the current support takes user-chosen folders), and master combination by median / sigma-clip rather than mean.
+- **Calibration refinements** — calibration now **auto-matches** darks/flats/bias from `darks`/`flats`/`bias` folders beside the lights (darks by exposure and temperature, all by frame size) and builds **sigma-clipped** masters. Remaining: a true **median** master option, library-wide matching from the scanned Calibration Summary (beyond folder-adjacency), and flat matching by filter/gear.
+- **Mosaic refinements** — mosaics are now **auto-detected** by pointing and, on request, assembled onto one canvas by registering each panel through the stars it shares with the others (overlapping panels only; non-overlapping panels are reported and left out), with the panels **background-matched** so they don't leave brightness steps. Remaining: seam feathering across the overlap, full gradient removal between panels, and placement from WCS/pointing for panels that don't overlap.
 - **Drizzle** — a drizzle option for well-dithered sets, for extra resolution.
 - **Siril hand-off** — optionally pass the compatible, culled set to Siril's command-line interface for a full preprocessing run after the Siril Prep organiser step.
 

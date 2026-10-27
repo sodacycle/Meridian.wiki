@@ -2,6 +2,12 @@
 
 The Observation Planner computes which deep-sky objects are visible from your location on a given night and ranks them by peak altitude. All astronomical math runs in C++ — no external library or network call is needed for the calculations themselves.
 
+![Observation Planner](images/planner.png)
+
+The **Detailed Sky View** is a full 360° interactive dome with a RA/Dec grid and live star positions:
+
+![Detailed Sky View](images/sky-arc.png)
+
 ---
 
 ## Opening the Planner

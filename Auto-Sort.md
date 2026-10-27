@@ -4,6 +4,16 @@
 
 Auto-Sort (the **Culling** tab of the [[Image Viewer]]) identifies subs that are measurably worse than a "good" frame you choose, so you can spot clouds, tracking drift, focus loss, and transparency changes without eyeballing every sub yourself. The guiding principle is that **Meridian never decides for you** — it surfaces evidence, and any rejection is still applied through the same [[Image Viewer|`.mrj` rejection mechanism]] you already control.
 
+![Culling — control image analysis](images/culling.png)
+
+The **Analyze** step chooses which metrics to weigh and how strict the thresholds are (with mosaic-aware culling for multi-panel targets):
+
+![Culling — analysis settings](images/culling-analyze.png)
+
+The **Review** step summarises the results — PASS / BORDERLINE / REJECT with a rejection-reason breakdown — before anything is written:
+
+![Culling — results](images/culling-review.png)
+
 ---
 
 ## Opening Culling

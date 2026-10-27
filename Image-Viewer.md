@@ -2,6 +2,8 @@
 
 The Image Viewer opens directly inside Meridian — no external tool required. All pixel processing runs in C++ via `FitsImageProvider`.
 
+![Image Viewer](images/image-viewer.png)
+
 It is a **tabbed workspace** with a left navigation rail:
 
 | Tab | What it does |
@@ -10,14 +12,14 @@ It is a **tabbed workspace** with a left navigation rail:
 | **Files** | The files in the **File-Level Details** list — i.e. the metadata table's current view (`metadataModel.viewPaths()`), so it follows whatever filter you've applied (a target, a catalog, a night). It spans directories, with the current file highlighted and rejected files flagged. Click a file to open it in the Viewer. The list is left untouched while a cull or stack is running, then catches up when the operation finishes. |
 | **Culling** | Frame culling — control-image analysis and the [[Auto-Sort]] workflow. |
 | **Settings** | Auto-Sort defaults (which metrics, default sensitivity) and the Viewer's stretch / clip / denoise slider limits — persisted between sessions. |
-| **Stacking** | Integrates many frames of a target into a single, deeper image — a chosen source (the whole target across all folders, or the Files-tab list), minus culled frames, with star-based alignment plus Average or sigma-clipped combination. See [[Image Viewer#Stacking|Stacking]] below. |
+| **Stacking** | Integrates many frames of a target into a single, deeper image — a chosen source (the whole target across all folders, or the Files-tab list), minus culled frames, with star-based alignment plus Average or sigma-clipped combination, and mosaic assembly when the frames span several pointings. See [[Image Viewer#Stacking|Stacking]] below. |
 
 Supported file types:
 
 | Type | Extensions | Notes |
 |---|---|---|
-| FITS | `.fit`, `.fits` | Full stretch, denoise, and rejection workflow |
-| JPEG | `.jpg`, `.jpeg` | Displayed as-is; stretch/denoise/reject controls are hidden |
+| FITS | `.fit`, `.fits` | Full stretch, denoise, tone adjustments, and rejection workflow |
+| JPEG | `.jpg`, `.jpeg` | Displayed as-is; processing and rejection controls are hidden |
 
 ---
 
@@ -61,9 +63,18 @@ An optional **box blur** (radius 0–5 pixels) smooths noise without degrading s
 
 Default: off (radius 0)
 
+### Tone Adjustments
+
+Four further sliders fine-tune the look of the stretched image. They act on the display output, *after* the stretch and denoise, and are never written back to the file:
+
+- **Brightness** (−1.00 … +1.00, default 0) — shifts every tone lighter or darker.
+- **Contrast** (0.20× … 2.50×, default 1.00×) — expands or compresses tones around mid-grey.
+- **Gamma** (0.20 … 3.00, default 1.00) — brightens or darkens the mid-tones while leaving the black and white points fixed.
+- **Saturation** (0.00× … 2.00×, default 1.00×) — colour intensity for colour (OSC/RGB) images; 0 renders greyscale. It has no effect on mono frames.
+
 ### Reset
 
-The **Reset** button restores all processing parameters to defaults (`a=0.10`, clip=99.0%, denoise=off).
+The **Reset** button restores all processing parameters to defaults (`a=0.10`, clip=99.0%, denoise=off, brightness=0, contrast=1.00×, gamma=1.00, saturation=1.00×).
 
 ---
 
@@ -132,7 +143,9 @@ Sidecar files are removed when you **Unreject** an image or when **Finalize** mo
 
 ## Stacking
 
-The **Stacking** tab integrates many sub-exposures of the same target into one deeper, cleaner image, entirely in C++ (`StackingService`) — no external stacker required. It is a first, foundational implementation: a **register → combine → write** pipeline that later phases extend (rotation, drizzle, colour, calibration frames).
+The **Stacking** tab integrates many sub-exposures of the same target into one deeper, cleaner image, entirely in C++ (`StackingService`) — no external stacker required. It is a first, foundational implementation: a **register → combine → write** pipeline that later phases extend (rotation, colour, calibration frames, mosaics, drizzle).
+
+![Stacking tab](images/stacking.png)
 
 ### What gets stacked
 
@@ -155,27 +168,43 @@ Either way, any frame you have **culled / rejected** (`.mrj`) — whether from t
 
 ### Calibration frames
 
-Seestar telescopes calibrate their subs internally, so Seestar users can ignore this. For a **DSLR or dedicated-camera rig**, tick **Apply calibration frames (darks / flats / bias)** and point Meridian at your own calibration-frame folders — each set is optional and chosen with its own **Choose…** button (the frame count is shown once selected):
+Seestar telescopes calibrate their subs internally, so Seestar users can ignore this. For a **DSLR or dedicated-camera rig**, tick **Apply calibration frames (darks / flats / bias)**, then choose how the frames are found:
+
+- **Auto-match near lights** *(default)* — press **Find matching calibration** and Meridian looks in `darks` / `flats` / `bias` folders sitting **beside the lights** (sibling folders, and one level up — the usual `…/target/lights`, `…/target/darks`, … layout). It keeps **darks** whose **exposure** (and temperature, when both report it) matches the lights, and **flats / bias** that match the lights' frame **size**. The per-set counts are shown; if nothing matches, it says so.
+- **Choose folders** — pick each set's folder yourself with its **Choose…** button (the frame count is shown once selected). Use this when your calibration frames live elsewhere.
+
+Either way, the masters are built and applied the same:
 
 | Set | What it does |
 |---|---|
-| **Darks** | A master dark (the per-pixel mean of the folder's frames) is **subtracted** from every light, removing thermal signal and the bias pedestal. Provide darks that match your lights' exposure, gain, and temperature. |
+| **Darks** | A master dark (a **sigma-clipped mean** of the frames) is **subtracted** from every light, removing thermal signal and the bias pedestal. |
 | **Flats** | A master flat is built, **bias-corrected** (if you also provide bias), **normalised** to mean 1 per channel, and **divided** into every light to correct vignetting and dust shadows. |
 | **Bias** | A master bias is used to correct the flats, and — if you provide no darks — is subtracted from the lights instead. |
 
-Calibration is applied to each light (and to the reference) **before** registration and combining, so alignment runs on calibrated data. Masters are built to match the lights' geometry and output mode; any calibration frame whose dimensions **don't match the lights is skipped** — and if some are skipped, the result panel says so (e.g. *"Some calibration frames didn't match the lights' size and were skipped (darks 0/4 used)"*), so you're never left wondering whether your darks were applied. When calibration is applied the output filename gains a `_cal` tag. *(This first version combines masters by mean and matches by frame dimensions only — median/sigma-clip masters and automatic exposure/temperature matching are on the [[Roadmap]].)*
+Calibration is applied to each light (and to the reference) **before** registration and combining, so alignment runs on calibrated data. Masters are built to match the lights' geometry and output mode; any calibration frame whose dimensions **don't match the lights is skipped** — and if some are skipped, the result panel says so (e.g. *"Some calibration frames didn't match the lights' size and were skipped (darks 0/4 used)"*), so you're never left wondering whether your darks were applied. When calibration is applied the output filename gains a `_cal` tag. *(Masters use a sigma-clipped mean; a true median option, library-wide matching from the Calibration Summary, and flat matching by filter/gear are on the [[Roadmap]].)*
+
+### Mosaics
+
+If the frames you're about to stack cover **more than one pointing** — a mosaic — Meridian notices. It clusters the frames by their **RA/DEC** (the same pointing clustering the [[Auto-Sort|Culling tab]] uses, at 0.2°) and, when 2+ panels are populated, shows a **Mosaic detected** banner (and, the first time, a dialog) with two choices, remembered per target:
+
+- **Stack as mosaic (combine all panels)** — assemble every panel into one wide image.
+- **Focus on one panel (the open frame's)** — stack only the frames that share the open frame's pointing, ignoring the rest. This is also what you get on a mosaic target if you never make a choice.
+
+When you stack as a mosaic, each panel is first aligned internally (the usual star registration), then **tied to the open frame's panel through the stars the panels share in their overlaps** — so a panel is positioned by real image data, not by a pointing-to-pixel guess, and field rotation between panels is handled. Before compositing, the panels are **background-matched** — each panel's per-channel sky level is measured and lifted to the common level — so panels shot at different times or altitudes don't leave visible brightness steps where they meet. The panels are then composited onto one enlarged canvas and the overlaps are blended by the same per-pixel averaging (and sigma-clipping) as a normal stack. A panel that overlaps **none** of the others shares no stars and is left out, with the result panel reporting it (e.g. *"1 of 4 mosaic panels shared no stars with the others and were left out"*). Mosaic output needs **Align frames** on, and its filename gains a `_mosaic` tag. Memory grows with the mosaic's total area, so a large multi-panel mosaic is heavier than a single-panel stack.
+
+*(Seam feathering across the overlap and full gradient removal between panels, and placement from WCS for panels that don't overlap, are on the [[Roadmap]].)*
 
 ### Result
 
-The integrated image is written as a 32-bit float **FITS** file into a `stacked/` subfolder beside the reference frame (named `Stacked_<target>_<N>f_<method>_<output>.fit` — e.g. `…_avg_color.fit` or `…_sigma_mono.fit` — carrying a `STACKCNT` header; colour output is a 3-plane RGB cube, which the Viewer renders in colour). Because it lives in `stacked/` — a folder the scanner skips — it is not re-ingested as a light frame. A progress bar reports the alignment and combination phases, **Cancel** stops the run, and **Open Result in Viewer** loads the finished stack straight into the Viewer tab.
+The integrated image is written as a 32-bit float **FITS** file into a `stacked/` subfolder beside the reference frame (named `Stacked_<target>_<N>f_<method>_<output>.fit` — e.g. `…_avg_color.fit` or `…_sigma_mono.fit`, gaining `_cal` when calibrated and `_mosaic` when assembled from panels — carrying a `STACKCNT` header; colour output is a 3-plane RGB cube, which the Viewer renders in colour). Because it lives in `stacked/` — a folder the scanner skips — it is not re-ingested as a light frame. A progress bar reports the alignment and combination phases, **Cancel** stops the run, and **Open Result in Viewer** loads the finished stack straight into the Viewer tab. When it displays, the Viewer's auto-stretch **ignores the no-data (black) border** a mosaic leaves around its panels, so the black point is set from the real sky rather than the padding — the background stays dark and the faint signal is visible instead of washed out to grey.
 
-> Registration is rotation-aware (an affine fit with sub-pixel resampling); colour integration offers a full-resolution bilinear demosaic (or a faster half-res superpixel) with optional grey-world auto colour balance; and optional calibration frames (darks/flats/bias) are supported. Median/sigma-clip masters with automatic exposure matching, and drizzle, are on the [[Roadmap]].
+> Registration is rotation-aware (an affine fit with sub-pixel resampling); colour integration offers a full-resolution bilinear demosaic (or a faster half-res superpixel) with optional grey-world auto colour balance; optional calibration frames (darks/flats/bias) are supported; and multi-pointing sets are detected and can be assembled as a mosaic. Seam feathering between panels, a true median master, and drizzle are on the [[Roadmap]].
 
 ---
 
 ## Settings tab
 
-The **Settings** tab collects the workspace's preferences, saved with `QtCore.Settings` so they persist between sessions:
+The **Settings** tab collects the workspace's preferences, persisted between sessions. The same panel also appears in the app-wide **Preferences** window (**File → Preferences…**, Ctrl+,) under an *Image Viewer* heading, so these values can be changed with or without a viewer open — both places edit the one shared `AppSettings` store and update live:
 
 - **Auto-Sort defaults** — which metrics are weighed (Star Count, Star Brightness, FWHM, Star Eccentricity, Background Noise) and the default sensitivity preset (Conservative / Balanced / Aggressive). These are the values the [[Auto-Sort|Culling]] tab's Analyze step starts from; changing them here or on the Analyze screen is the same setting.
 - **Image stretch limits** — the ranges of the Viewer's **Stretch (a)**, **Clip (%)**, and **Denoise** sliders (minimums, maximums, and the maximum denoise radius). Widen or narrow them to suit your data; the current value is clamped into any new range. A **Reset to defaults** button restores the original ranges and Auto-Sort defaults.
