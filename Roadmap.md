@@ -8,10 +8,10 @@ These parts are built and pass their tests, but the tests use made-up photos or 
 
 | What | So far |
 |---|---|
-| **Windows** | Not run on a Windows computer |
-| **macOS** | Not built or run on a Mac |
+| **Windows** | It builds. Testing and some fixes are planned for a future release |
+| **macOS** | It builds. Testing and some fixes are planned for a future release |
 | **Other Linux systems** | Used on CachyOS. The AppImage for everyone is also built and tested inside AlmaLinux 8 |
-| **Automatic builds** | Set up for Linux, Windows and macOS, not run yet |
+| **Automatic builds** | Working for Linux. On Windows and macOS Meridian builds, but some of the automatic tests fail |
 | **Siril on Windows and macOS** | Works with Siril 1.4.2 on Linux |
 | **Combining photos of comets** | Tested with made-up comets |
 | **Planets and comets** | Checked against NASA's positions, not yet at the telescope |

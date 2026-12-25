@@ -123,13 +123,13 @@ Not sure? Take the first one. It runs on new computers just as well.
 
 **Windows**
 
-- The build script starts in the PowerShell that comes with Windows. Network drives, whole drives, long paths and reserved names are handled. *(Not tried on a Windows computer yet.)*
+- The build script starts in the PowerShell that comes with Windows. Network drives, whole drives, long paths and reserved names are handled. *(Windows still needs testing and some fixes, planned for a future release.)*
 
 ---
 
 ## Still to be tried
 
-Meridian 1.1.0 is tested on Linux: more than 120 full rounds in English, 20 in each other language, and a library of 44,000 photos. Windows, macOS, a real comet and the translations still need people to try them. See the [[Roadmap]].
+Meridian 1.1.0 is tested on Linux: more than 120 full rounds in English, 20 in each other language, and a library of 44,000 photos. A real comet and the translations still need people to try them. Windows and macOS still need testing and some fixes, planned for a future release. See the [[Roadmap]].
 
 ## Upgrading from 1.0.4a
 

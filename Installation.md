@@ -18,7 +18,7 @@ chmod +x Meridian-x86_64.AppImage
 ./Meridian-x86_64.AppImage
 ```
 
-For Windows and macOS there is no download yet. Build Meridian as described below.
+For Windows and macOS there is no download yet. Meridian still needs testing and some fixes there, which are planned for a future release. If you want to try it anyway, build it as described below.
 
 ---
 
@@ -133,7 +133,7 @@ Both scripts take `--skip-build` to package again without compiling, and say at 
 
 ## Build on Windows
 
-> Not tried on a Windows computer yet. Please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
+> Still needs testing and some fixes, planned for a future release. If you try it, please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
 
 1. Install Qt 6.6 or newer with the [Qt installer](https://www.qt.io/download-qt-installer). Choose the **MSVC 64-bit** kit and tick **Qt Positioning**.
 2. Install [Visual Studio](https://visualstudio.microsoft.com/) with **Desktop development with C++**. CMake comes with it.
@@ -151,7 +151,7 @@ The finished program is in `dist\Meridian`, with everything it needs. If the scr
 
 ## Build on macOS
 
-> Not tried on a Mac yet. Please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
+> Still needs testing and some fixes, planned for a future release. If you try it, please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
 
 ```bash
 xcode-select --install

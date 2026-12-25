@@ -85,7 +85,7 @@ The picture is saved as a FITS file in a `Stacked` folder next to `lights`. Its 
 
 ## Working with Siril
 
-[Siril](https://siril.org/) is a free program for astrophotos. If Meridian cannot find it, it asks once where it is. This works with Siril 1.4.2 on Linux, and has not been tried on Windows or macOS yet.
+[Siril](https://siril.org/) is a free program for astrophotos. If Meridian cannot find it, it asks once where it is. This works with Siril 1.4.2 on Linux, and still needs testing on Windows and macOS.
 
 **Open in Siril** starts Siril with your photos already open. Siril gets copies, in `process/Siril_<name>` next to your photos. Delete them when you are done. A single photo is opened where it is.
 
