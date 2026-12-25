@@ -2,7 +2,7 @@
 
 ## The first launch
 
-A short **privacy page** says what Meridian looks up online and which files it uses. Nothing is read or looked up until you choose **Agree & Continue**. [[Privacy and Data]] has the details.
+A short **privacy page** says what Meridian looks up online and which files it uses. Nothing is read or looked up until you choose **Agree & Continue**. [[Privacy and Data]] has the details. The same page asks whether Meridian should look for new versions of itself.
 
 Meridian then asks **What do you have?** and opens the best place to start. You can skip this, and show it again from **Settings**.
 
@@ -140,4 +140,5 @@ With **Advanced** on:
 - **°C / °F** in the calendar switches the temperature unit.
 - **Pictures on Best picks** can be your own combined photos, pictures from Wikipedia, or drawings. [[More|Observation Planner#best-picks]]
 - **From the internet** shows how much space the looked-up weather, descriptions and pictures take, and can clear them or keep nothing at all. [[More|Privacy and Data#what-is-kept-from-the-internet]]
+- **Updates** decides whether you hear about all new versions, only big ones, or none. [[More|Installation#updates]]
 - **Use my desktop's colours and controls** replaces Meridian's own look.

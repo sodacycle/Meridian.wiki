@@ -12,10 +12,11 @@ Your photos stay on your computer. Meridian never uploads them, and there is no 
 | **Weather** | [Open-Meteo](https://open-meteo.com/) | Your location, rounded to about a kilometre, and the dates |
 | **Descriptions and pictures** | Wikipedia and Wikimedia | The name of the object |
 | **Comet orbits** | [Minor Planet Center](https://www.minorplanetcenter.net/) | Nothing about you. The whole list is fetched |
+| **New versions** | [GitHub](https://github.com/sodacycle/Meridian/releases) | The version you have. Like any website, GitHub also sees your internet address |
 
 Nothing is looked up until you choose **Agree & Continue** on the privacy page. You can read that page again from the **Help** menu.
 
-To send less, type in your location yourself, or set **Settings ▸ Pictures on Best picks** to **Drawings only**.
+To send less, type in your location yourself, or set **Settings ▸ Pictures on Best picks** to **Drawings only**. **Settings ▸ Updates ▸ Don't check** keeps Meridian from asking GitHub by itself.
 
 ---
 

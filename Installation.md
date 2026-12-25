@@ -2,12 +2,12 @@
 
 ## Download
 
-The current release is **1.1.0**. For Linux it comes as two files, made from the same code. They look and work the same.
+The current release is **1.1.1**. For Linux it comes as two files, made from the same code. They look and work the same.
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 
@@ -185,4 +185,26 @@ The tests make their own star fields. Two settings are optional: `MERIDIAN_SAMPL
 
 ## Updating and removing
 
-Your settings, plans and last session are kept in your user folder, not in the program. A new version carries on where the old one left off. To remove Meridian, delete the program and the [[files listed here|Privacy and Data#where-your-settings-and-session-are]].
+Your settings, plans and last session are kept in your user folder, not in the program. A new version carries on where the old one left off.
+
+### Updates
+
+From 1.1.1 on, Meridian looks on GitHub for a new version each time it opens. It only tells you, and changes nothing until you press **Update now**.
+
+![Meridian asks whether you want the new version](images/update-available.webp)
+
+- **Update now** downloads the file for your system, checks that it arrived intact and that it starts on your computer, and then puts it in place of the old one, under the same name. You can carry on working, and stop it at any point.
+- **Meridian is never updated while it is busy** copying, counting, sorting, reading, checking, combining or saving. The question waits until that is finished, also when another Meridian window is the busy one. An update you have started stops for that time and then carries on where it was.
+- The old version stays next to it as a file ending in `.previous` until the new one has started properly. Then Meridian removes it. If the new one does not open, delete it, take `.previous` off the end of the old file's name and start that.
+- **Later** asks again the next time you open Meridian. **Skip this version** waits for the one after it.
+- **Settings ▸ Updates** has **All updates**, **Only big updates** (such as 1.2 or 2.0, but not 1.1.2) and **Don't check**. **Check now** works with each of them, and so does **Help ▸ Check for Updates**.
+
+![Updates in Settings](images/settings-updates.webp)
+
+If the file is in a folder you cannot write to, or you built Meridian yourself, it opens the download page instead.
+
+**From 1.1.0 or older**, download the new file yourself once. After that Meridian can do it for you.
+
+### Removing
+
+To remove Meridian, delete the program and the [[files listed here|Privacy and Data#where-your-settings-and-session-are]].

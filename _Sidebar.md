@@ -16,6 +16,7 @@
 - [[Architecture]]
 
 **Release notes**
+- [[1.1.1|Release Notes 1.1.1]]
 - [[1.1.0|Release Notes 1.1.0]]
 - [[1.0.4a|Release Notes 1.0.4a]]
 - [[1.0.3a|Release Notes 1.0.3a]]

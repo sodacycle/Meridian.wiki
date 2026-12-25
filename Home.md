@@ -4,6 +4,8 @@ Meridian copies the photos from your smart telescope, sorts them, and helps you 
 
 ![Meridian's photo viewer](images/photo-viewer.webp)
 
+> **New in 1.1.1:** Meridian can look for new versions and update itself, if you want it to. [[More|Release Notes 1.1.1]]
+>
 > **New in 1.1.0:** Meridian has been reworked and redesigned to be simple to use, with one window, a clear menu and plain words. Every in-depth tool is still there behind the **Advanced** switch. [[See everything that changed|Release Notes 1.1.0]]
 
 ## Start here
@@ -30,6 +32,6 @@ Meridian copies the photos from your smart telescope, sorts them, and helps you 
 | [[Roadmap]] | What still needs trying, and how to help |
 | [[Architecture]] | How the code is organised |
 
-**Release notes:** [[1.1.0|Release Notes 1.1.0]] (current) · [[1.0.4a|Release Notes 1.0.4a]] · [[1.0.3a|Release Notes 1.0.3a]] · [[1.0.2a|Release Notes 1.0.2a]]
+**Release notes:** [[1.1.1|Release Notes 1.1.1]] (current) · [[1.1.0|Release Notes 1.1.0]] · [[1.0.4a|Release Notes 1.0.4a]] · [[1.0.3a|Release Notes 1.0.3a]] · [[1.0.2a|Release Notes 1.0.2a]]
 
 [Source code](https://github.com/sodacycle/Meridian) · [Downloads](https://github.com/sodacycle/Meridian/releases) · [Report a problem](https://github.com/sodacycle/Meridian/issues)

@@ -78,6 +78,7 @@ All services are created in `main.cpp` and given to QML under the name in the se
 | Class | In QML | Job |
 |---|---|---|
 | `AppSettings` | `appSettings` | Preferences, shared by every window, and which tips have been seen |
+| `UpdateService` | `updateService` | Looks for a new release on GitHub, downloads and checks it, and swaps the AppImage. Before the swap it starts the new file with `--check`, which must print `Meridian` and the version, so every release has to keep that option |
 | `Language` | `language` | Language choice and translations |
 | `Appearance` | | Meridian's look, or the desktop's |
 

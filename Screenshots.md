@@ -78,4 +78,14 @@ Short tips introduce each section the first time you open it. [[Read more|Gettin
 
 ![Settings](images/settings.webp)
 
+![Updates in Settings](images/settings-updates.webp)
+
 ![Help](images/help.webp)
+
+## Updates
+
+Meridian asks on the first launch whether you want to hear about new versions, and always asks before it updates. [[Read more|Installation#updates]]
+
+![The first page, with the question about updates](images/before-you-begin.webp)
+
+![A new version is available](images/update-available.webp)
