@@ -1,260 +1,188 @@
 # Installation
 
-## Requirements
+## Download
 
-| Dependency | Minimum version |
-|---|---|
-| Qt | 6.4 |
-| CMake | 3.16 |
-| C++ compiler | C++17 (GCC 10 / Clang 13 / MSVC 2019 or later) |
-| Qt modules | Core, Widgets, Quick, QuickControls2, Network, Concurrent, Positioning |
+The current release is **1.1.0**. For Linux it comes as two files, made from the same code. They look and work the same.
 
----
-
-## Linux
-
-### Arch Linux / CachyOS
-
-```bash
-sudo pacman -S qt6-base qt6-declarative qt6-quickcontrols2 qt6-positioning cmake gcc
-```
-
-### Manjaro
-
-```bash
-sudo pamac install qt6-base qt6-declarative qt6-quickcontrols2 qt6-positioning cmake gcc
-```
-
-### Ubuntu 24.04+
-
-```bash
-sudo apt install qt6-base-dev qt6-declarative-dev qt6-quickcontrols2-dev \
-                 qt6-positioning-dev cmake g++
-```
-
-### Ubuntu 22.04
-
-Qt 6.4 is not in the default 22.04 repositories. Install from the [Qt online installer](https://www.qt.io/download-qt-installer) (free account required), then build normally. Alternatively, add the `ubuntu-toolchain-r/test` PPA and use the Qt 6 packages from it if available for your system.
-
-### Debian 12 (Bookworm)
-
-```bash
-sudo apt install qt6-base-dev qt6-declarative-dev qt6-quickcontrols2-dev \
-                 qt6-positioning-dev cmake g++
-```
-
-### Debian 11 (Bullseye)
-
-Qt 6.4 is not available in Bullseye's repositories. Use the [Qt online installer](https://www.qt.io/download-qt-installer) to obtain Qt 6.6+ and build from source using CMake directly (skip the `--preset` flag and pass `-DCMAKE_PREFIX_PATH=/path/to/Qt/6.x/gcc_64` instead).
-
-### Linux Mint 21+
-
-Linux Mint 21 is based on Ubuntu 22.04 — see the Ubuntu 22.04 note above. Linux Mint 22 is based on Ubuntu 24.04 and can use the Ubuntu 24.04 instructions directly.
-
-```bash
-sudo apt install qt6-base-dev qt6-declarative-dev qt6-quickcontrols2-dev \
-                 qt6-positioning-dev cmake g++
-```
-
-### Fedora 39+
-
-```bash
-sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel \
-                 qt6-qtquickcontrols2-devel qt6-qtpositioning-devel \
-                 cmake gcc-c++
-```
-
-### openSUSE Tumbleweed
-
-```bash
-sudo zypper install qt6-base-devel qt6-declarative-devel \
-                    qt6-quickcontrols2-devel qt6-positioning-devel \
-                    cmake gcc-c++
-```
-
-### openSUSE Leap 15.5+
-
-```bash
-sudo zypper install qt6-base-devel qt6-declarative-devel \
-                    qt6-quickcontrols2-devel qt6-positioning-devel \
-                    cmake gcc-c++
-```
-
-If Qt 6.4+ is not available in your Leap version's repositories, use the [Qt online installer](https://www.qt.io/download-qt-installer).
-
-### Gentoo
-
-```bash
-sudo emerge --ask dev-qt/qtbase:6 dev-qt/qtdeclarative:6 \
-                  dev-qt/qtpositioning:6 dev-libs/cmake
-```
-
-### NixOS
-
-Add the following to your `configuration.nix` or `shell.nix`:
-
-```nix
-buildInputs = with pkgs; [
-  qt6.qtbase
-  qt6.qtdeclarative
-  qt6.qtquickcontrols2
-  qt6.qtpositioning
-  cmake
-  gcc
-];
-```
-
----
-
-### Desktop Environment Extras (Linux)
-
-| Desktop | Package to install | What it provides |
+| Download | Your Linux system | Your processor |
 |---|---|---|
-| KDE Plasma | *(built-in)* | Full Breeze theming, native file picker |
-| GNOME | `qt6-platformtheme-gtk3` (Arch) / `qt6-gtk-platformtheme` (Ubuntu/Debian/Fedora) | GTK colour scheme, native GNOME file picker |
-| XFCE / Cinnamon / MATE | same as GNOME | GTK colour scheme, native file picker |
-| Wayland | `qt6-wayland` (Arch) / `qt6-wayland` (Ubuntu/Debian) / `qt6-qtwayland-devel` (Fedora) | Native Wayland rendering and HiDPI scaling |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
-Meridian detects the running desktop at startup and applies the correct theme plugin automatically.
+Not sure? Take the first one. It runs on new computers just as well.
+
+Nothing else has to be installed. Make the file executable and start it:
+
+```bash
+chmod +x Meridian-x86_64.AppImage
+./Meridian-x86_64.AppImage
+```
+
+For Windows and macOS there is no download yet. Build Meridian as described below.
 
 ---
 
-## Building from Source (Linux / macOS)
+## Which AppImage to use
+
+`Meridian-x86_64.AppImage` is the safe choice for everyone, on old and new computers alike. It needs glibc 2.28 or newer, which nearly every desktop Linux released since 2019 has.
+
+`Meridian-CachyOS-x86_64.AppImage` is made with the newer Qt and the faster packages of CachyOS. That is why it needs both a very up-to-date Linux system and a processor that is not too old:
+
+- glibc 2.44 or newer
+- the C++ library (libstdc++) of GCC 16.1 or newer
+- a processor with x86-64-v3: most Intel Core from the 4th generation (2013) on, and all AMD Ryzen. Many Pentium, Celeron and Atom processors do not have it
+
+| Linux system | `Meridian-x86_64` | `Meridian-CachyOS-x86_64` |
+|---|---|---|
+| CachyOS | Works, tested | Works, tested |
+| Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed | Should work | Should work when fully updated |
+| Fedora | 29 or newer should work | 45 or newer should work |
+| Ubuntu | 20.04 or newer should work | 26.10 or newer should work |
+| Linux Mint | 20 or newer should work | Up to 22: does not start |
+| Debian | 10 or newer should work | Up to 13: does not start |
+| SteamOS | 3.9 should work | 3.9: does not start |
+| AlmaLinux, Rocky Linux, Red Hat | 8 or newer. Tested inside AlmaLinux 8 | Up to 9: does not start |
+
+"Should work" and "does not start" come from comparing library versions in December 2026, not from trying each system.
+
+To check a computer for the CachyOS file, run these two commands. The first should say 2.44 or higher, the second should print a line with `supported`:
+
+```bash
+ldd --version | head -n 1
+/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v3
+```
+
+---
+
+## What you need to build it
+
+| | Minimum |
+|---|---|
+| Qt | 6.6 |
+| CMake | 3.16 |
+| Compiler | Any with C++17: GCC 10, Clang 13, Visual Studio 2019 |
+| Qt parts | Core, Widgets, Quick, Quick Controls, Network, Concurrent, Positioning, SQL with SQLite, and Linguist tools for the translations |
+
+Without the Linguist tools Meridian still builds, but only in English.
+
+### Linux packages
+
+**Arch, CachyOS, Manjaro**
+
+```bash
+sudo pacman -S --needed base-devel cmake qt6-base qt6-declarative qt6-positioning qt6-svg qt6-tools
+```
+
+**Debian 13, Ubuntu 26.04 and newer**
+
+```bash
+sudo apt install build-essential cmake qt6-base-dev qt6-declarative-dev qt6-positioning-dev \
+  qt6-l10n-tools qt6-tools-dev libqt6sql6-sqlite qt6-svg-plugins qml6-module-qtcore \
+  qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
+  qml6-module-qtquick-window qml6-module-qtqml-workerscript
+```
+
+**Fedora**
+
+```bash
+sudo dnf install gcc-c++ cmake qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtpositioning-devel \
+  qt6-qtsvg qt6-qttools-devel
+```
+
+**openSUSE Tumbleweed**
+
+```bash
+sudo zypper install gcc-c++ cmake qt6-base-devel qt6-declarative-devel qt6-quickcontrols2-devel \
+  qt6-positioning-devel qt6-linguist-devel qt6-sql-sqlite
+```
+
+**Older systems.** Debian 12, Ubuntu 24.04, Linux Mint 22 and openSUSE Leap 15 come with a Qt that is too old. Get Qt 6.6 or newer from the [Qt installer](https://www.qt.io/download-qt-installer) and add `-DCMAKE_PREFIX_PATH=/path/to/Qt/6.x/gcc_64` to the first `cmake` command.
+
+---
+
+## Build on Linux
 
 ```bash
 git clone https://github.com/sodacycle/Meridian.git
 cd Meridian
-cmake --preset default        # configures Release build in ./build
+cmake --preset default
 cmake --build build --parallel
 ./build/bin/Meridian
 ```
 
-A `debug` preset is also available:
+For a build with debugging information, use `cmake --preset debug` and then `cmake --build build-debug --parallel`.
 
-```bash
-cmake --preset debug
-cmake --build build-debug --parallel
-```
+### Make an AppImage
 
-CMake presets are defined in [`CMakePresets.json`](https://github.com/sodacycle/Meridian/blob/master/CMakePresets.json).
+| Script | Makes | Runs on |
+|---|---|---|
+| `./build-universal-appimage.sh` | `Meridian-x86_64.AppImage` | Almost any Linux system released since 2019 |
+| `./build-appimage.sh` | On CachyOS, `Meridian-CachyOS-x86_64.AppImage` | CachyOS and [similar up-to-date systems](#which-appimage-to-use) |
 
-> **In-source builds are blocked.** Always pass an explicit `-B <dir>` or use a preset.
+The second script packs the Qt and KDE parts of the system it runs on, and names the file after that system. Made on another system, the file has other needs than the ones listed here.
 
----
+The universal script builds inside a small copy of AlmaLinux 8, with the Qt that qt.io publishes. It needs no administrator rights and installs nothing: everything stays in `tools/universal/`. The first run downloads about 600 MB. Add `--test` to run Meridian's tests in there instead.
 
-## AppImage (portable Linux build)
+Both scripts take `--skip-build` to package again without compiling, and say at the end which version of glibc the file needs.
 
-The `build-appimage.sh` script produces a self-contained AppImage that runs on any x86-64 Linux without Qt installed:
+### Following your desktop's look
 
-```bash
-bash build-appimage.sh
-```
-
-On first run the script downloads `linuxdeploy` and `appimagetool` into `tools/` (cached for future runs), compiles a Release binary, bundles all Qt libraries and QML modules, and writes `Meridian-x86_64.AppImage` to the project root.
-
-To repackage without recompiling:
-
-```bash
-bash build-appimage.sh --skip-build
-```
+**Settings ▸ Use my desktop's colours and controls** follows KDE Plasma or a GTK desktop such as GNOME. In a build of your own this uses the parts installed on your system. On Debian and Ubuntu the GTK part is a package of its own, `qt6-gtk-platformtheme`. On Wayland, install `qt6-wayland` if your system does not have it yet.
 
 ---
 
-## macOS
+## Build on Windows
 
-> **Note:** macOS builds have not been formally tested or distributed. The codebase is cross-platform Qt 6 and should compile without code changes, but this path is unverified. See [[Roadmap]] for planned macOS support.
+> Not tried on a Windows computer yet. Please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
 
-Meridian compiles on macOS without code changes. Qt handles platform differences (native macOS file picker, title bar integration, and networking) automatically.
+1. Install Qt 6.6 or newer with the [Qt installer](https://www.qt.io/download-qt-installer). Choose the **MSVC 64-bit** kit and tick **Qt Positioning**.
+2. Install [Visual Studio](https://visualstudio.microsoft.com/) with **Desktop development with C++**. CMake comes with it.
+3. In PowerShell:
 
-### Prerequisites
-
-Install [Homebrew](https://brew.sh/) if not already present, then:
-
-```bash
-brew install qt cmake
+```powershell
+git clone https://github.com/sodacycle/Meridian.git
+cd Meridian
+.\build-windows.ps1
 ```
 
-This installs Qt 6 and CMake. Xcode Command Line Tools are also required:
+The finished program is in `dist\Meridian`, with everything it needs. If the script does not find Qt, add `-QtPath "C:\Qt\6.8.0\msvc2022_64"` with your own folder.
+
+---
+
+## Build on macOS
+
+> Not tried on a Mac yet. Please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
 
 ```bash
 xcode-select --install
-```
-
-### Build
-
-```bash
+brew install qt cmake
 git clone https://github.com/sodacycle/Meridian.git
 cd Meridian
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
 cmake --build build --parallel
 open build/bin/Meridian.app
 ```
 
-### Creating a distributable .app bundle
-
-After building, use `macdeployqt` to bundle all required Qt frameworks and QML modules:
+To give the app to someone else, bundle Qt with it first:
 
 ```bash
 $(brew --prefix qt)/bin/macdeployqt build/bin/Meridian.app -qmldir=qml
 ```
 
-The resulting `Meridian.app` can be copied to `/Applications` or distributed as a `.dmg`.
+---
 
-> **Apple Silicon (M1/M2/M3):** Homebrew installs native ARM64 Qt on Apple Silicon. The build above produces a native ARM64 binary. For a universal binary targeting both architectures, add `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"` to the cmake configure step and ensure you have a universal Qt build.
+## Run the tests
+
+```bash
+cmake -S . -B build-tests -DMERIDIAN_BUILD_TESTS=ON
+cmake --build build-tests --parallel
+ctest --test-dir build-tests --output-on-failure
+```
+
+The tests make their own star fields. Two settings are optional: `MERIDIAN_SAMPLE_DIR` names a folder of real photos to check as well (they are only read), and `MERIDIAN_ROUNDS=20` repeats the feature tests 20 times.
 
 ---
 
-## Windows
+## Updating and removing
 
-Meridian compiles on Windows without code changes. Qt handles all platform differences automatically (native file picker, title bar, networking).
-
-### Prerequisites
-
-1. Download and run the [Qt Online Installer](https://www.qt.io/download-qt-installer) (free Qt account required)
-2. Select **Qt 6.6+** with the **MSVC 2019 64-bit** or **MinGW 64-bit** component
-3. Install [CMake 3.16+](https://cmake.org/download/) and add it to PATH
-4. Install [Visual Studio 2019+](https://visualstudio.microsoft.com/) (for MSVC) or use the MinGW toolchain bundled with Qt
-
-### Build (MSVC, PowerShell)
-
-```powershell
-git clone https://github.com/sodacycle/Meridian.git
-cd Meridian
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release `
-      -DCMAKE_PREFIX_PATH="C:\Qt\6.6.0\msvc2019_64"
-cmake --build build --parallel --config Release
-```
-
-Adjust `CMAKE_PREFIX_PATH` to match your Qt installation directory.
-
-### Build (MinGW, PowerShell)
-
-```powershell
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release `
-      -DCMAKE_PREFIX_PATH="C:\Qt\6.6.0\mingw_64" `
-      -G "MinGW Makefiles"
-cmake --build build --parallel
-```
-
-### Deploying for Distribution
-
-After building, run `windeployqt6` to copy all required Qt DLLs and QML modules alongside the executable:
-
-```powershell
-C:\Qt\6.6.0\msvc2019_64\bin\windeployqt6.exe --qmldir qml build\bin\Meridian.exe
-```
-
-The `build\bin\` folder can then be zipped and distributed, or used as the source for an installer (e.g. NSIS or Inno Setup).
-
----
-
-## Settings Location
-
-Persistent settings (last-used directory, temperature unit, night schedule, etc.) are stored via `QSettings` at:
-
-| Platform | Path |
-|---|---|
-| Linux | `~/.config/Meridian/Meridian.conf` |
-| macOS | `~/Library/Preferences/meridian.app.Meridian.plist` |
-| Windows | Registry: `HKCU\Software\Meridian\Meridian` |
+Your settings, plans and last session are kept in your user folder, not in the program. A new version carries on where the old one left off. To remove Meridian, delete the program and the [[files listed here|Privacy and Data#where-your-settings-and-session-are]].

@@ -1,6 +1,6 @@
 # Release Notes — 1.0.4a
 
-**Meridian 1.0.4a** turns the image viewer into a proper workspace and lands a complete **frame-culling** toolset. The viewer is now a tabbed shell — **Viewer · Files · Culling · Settings** — and the new **Culling** tab carries an end-to-end **Control → Analyze → Review → Apply** pipeline that flags subs measurably worse than a control image you choose. It builds on the sky-visualisation work in [[Release Notes 1.0.3a|1.0.3a]].
+**Meridian 1.0.4a** turns the image viewer into a proper workspace and lands a complete **frame-culling** toolset. The viewer is now a tabbed shell — **Viewer · Files · Culling · Settings** — and the new **Culling** tab carries an end-to-end **Control → Analyze → Review → Apply** pipeline that flags subs measurably worse than a control image you choose. It builds on the sky-visualisation work in [[1.0.3a|Release Notes 1.0.3a]].
 
 ---
 

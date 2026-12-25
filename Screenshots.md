@@ -1,73 +1,81 @@
 # Screenshots
 
-A visual tour of Meridian. These are real screens from the running application — see [[Installation]] to build or download it, and [[Getting Started]] for a walkthrough.
+These pictures show **1.1.0**, with real photos and a stand-in location.
 
----
+## Get ready
 
-## Dashboard
+**Copy and sort** takes the photos off the telescope and sorts them. [[Read more|Getting Started#copy-and-sort-your-photos]]
 
-The main window after a scan: per-target integration totals, a catalog breakdown, the **Observed Sky Paths** chart, and the imaging calendar — all built from your FITS headers.
+![Copy and sort](images/copy-and-sort.webp)
 
-![Meridian dashboard](images/dashboard.png)
+## My Photos
 
----
+One card for every object you have photographed.
 
-## Image Viewer
+![My Photos](images/my-photos.webp)
 
-A dedicated, dark-themed viewer with an automatic **asinh stretch**, clip and denoise controls, zoom/pan, a thumbnail strip, and the frame-rejection workflow. Opens FITS and JPEG. See [[Image Viewer]].
+The **Calendar** shows what you photographed each night.
 
-![Image Viewer](images/image-viewer.png)
+![Calendar](images/calendar.webp)
 
----
+The **Photo viewer**, with a finished mosaic of 2,952 photos. [[Read more|Image Viewer]]
 
-## Frame Culling (Auto-Sort)
+![Photo viewer](images/photo-viewer.webp)
 
-The viewer's **Culling** tab flags subs measurably worse than a control image you choose (or that Meridian recommends), scoring star count, FWHM, eccentricity, flux and noise. See [[Auto-Sort]].
+## Create
 
-**Control** — analyze a control frame and read its baseline metrics:
+**Make a picture**: choose an object and combine its photos. [[Read more|Stacking]]
 
-![Culling — control image metrics](images/culling.png)
+![Make a picture](images/make-a-picture.webp)
 
-**Analyze** — pick which metrics to weigh and how strict the thresholds are (with mosaic-aware culling):
+**Finish the picture** does the last steps in one press.
 
-![Culling — analysis settings](images/culling-analyze.png)
+![Before and after](images/before-after.webp)
 
-**Review** — PASS / BORDERLINE / REJECT results with a rejection-reason breakdown, then per-frame Keep/Reject:
+**Check photos** finds the weak ones. [[Read more|Auto-Sort]]
 
-![Culling — results](images/culling-review.png)
+![Check photos](images/check-photos.webp)
 
-Multi-pointing targets are **detected as mosaics**, so star-count and brightness are judged per panel:
+## Tonight
 
-![Culling — mosaic detected](images/culling-mosaic.png)
+**Best picks** for your location. [[Read more|Observation Planner]]
 
----
+![Best picks](images/best-picks.webp)
 
-## Stacking
+The Moon, the planets and bright comets have a page of their own.
 
-The **Stacking** tab integrates a target's frames — the whole target across folders, or just the Files list — with rotation-aware star registration, Average or sigma-clipped combination, colour/mono output, optional calibration, and **mosaic detection**.
+![Planets and comets](images/planets-and-comets.webp)
 
-![Stacking](images/stacking.png)
+**Plan ahead**, with a time for each object.
 
----
+![Plan ahead](images/plan-ahead.webp)
 
-## Observation Planner
+The **Sky map**.
 
-Tonight's visible objects ranked by altitude, with a per-object detail panel, the **Sky Arc** path, light-pollution (Bortle) estimate, and a recommended observing window. See [[Observation Planner]].
+![Sky map](images/sky-map.webp)
 
-![Observation Planner](images/planner.png)
+## In your language
 
-The **Detailed Sky View** is a full 360° interactive dome with a RA/Dec grid and live star positions:
+Meridian speaks eight languages. This is Japanese.
 
-![Detailed Sky View](images/sky-arc.png)
+![Best picks in Japanese](images/japanese.webp)
 
----
+## Advanced
 
-## Preferences & Help
+One switch adds the in-depth pages and options, such as those for **Stacking**, **All files** and **Totals**.
 
-App-wide **Preferences** (File ▸ Preferences…) — application behaviour, a default astrophotography folder with Seestar import, and the Image Viewer defaults:
+![Stacking](images/stacking.webp)
 
-![Preferences](images/preferences.png)
+![All files](images/all-files.webp)
 
-The built-in, searchable **Help** guide (Help ▸ Meridian Help…):
+![Totals](images/totals.webp)
 
-![Help guide](images/help.png)
+## Tips, Settings and Help
+
+Short tips introduce each section the first time you open it. [[Read more|Getting Started#tips-along-the-way]]
+
+![A tip about Folders](images/tips.webp)
+
+![Settings](images/settings.webp)
+
+![Help](images/help.webp)

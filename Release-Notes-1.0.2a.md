@@ -49,7 +49,7 @@ A new `Q_INVOKABLE` method `PlannerService::azimuthDeg()` returns a compass bear
 - **Planner visibility window** fixed to **18:00–06:00 local time** (was 17:00–05:00). The night reference changed from 23:00 to 00:00 midnight so the ±6h half-window correctly spans 6pm–6am.
 - **Sky arc night window** no longer dynamically computes horizon-to-horizon based on sun altitude. It now uses a fixed ±6h window centred on local midnight, matching the planner object filter.
 - **README.md** — updated project structure tree with all 14 C++ services and 12 QML files; added `Qt6::Positioning` to required modules; added feature documentation for Light Pollution, Location Service, and Observation Scheduler.
-- **Wiki** — fixed broken `[[Release Notes 1.0 Beta]]` link in Home.md; added `build-windows.ps1` to the Architecture.md tree; added console log panel to File-Organizer.md; updated Roadmap.md macOS section.
+- **Wiki** — fixed a broken release notes link in Home.md; added `build-windows.ps1` to the Architecture.md tree; added console log panel to File-Organizer.md; updated Roadmap.md macOS section.
 - **Orphan file removed** — root-level `qml/ProgressIndicator.qml` (unused duplicate) deleted.
 - **Version bumped** to 1.0.2a throughout (CMakeLists.txt, About dialog, user-agent string, appstream metadata).
 
