@@ -15,8 +15,8 @@ Meridian/
 ├── i18n/           Translations, one file per language
 ├── tests/          Automatic tests
 ├── resources/      Icons and system files for Linux, Windows and macOS
-├── appstream/      Description for Linux app stores
-├── docs/images/    Pictures for the README
+│   ├── appstream/  Description for Linux app stores
+│   └── images/     Pictures for the README
 └── .github/        Automatic builds for Linux, Windows and macOS
 ```
 
