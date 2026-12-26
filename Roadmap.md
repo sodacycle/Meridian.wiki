@@ -1,6 +1,6 @@
 # Roadmap
 
-**1.2.0** is out. See [[Release Notes 1.2.0]] for what it brings.
+**1.2.1** is out. See [[Release Notes 1.2.1]] for what it brings.
 
 ## Still to be tried for real
 
@@ -28,6 +28,7 @@ Small known problems are listed in the [issues](https://github.com/sodacycle/Mer
 
 | Version | Main additions |
 |---|---|
+| **1.2.1** | Small fixes for wide fonts and damaged photos |
 | **1.2.0** | Suitable brightness for each photo, your best picture of each object, full darkness, rise and set on the sky path |
 | **1.1.1** | Looks for new versions and updates itself |
 | **1.1.0** | Copy and sort, one window with an Advanced switch, tips for each section, eight languages, planning anywhere in the world, planets and comets, rebuilt mosaics, drizzle, comets, one-press finish, Siril hand-off |
