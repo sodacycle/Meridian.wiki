@@ -2,12 +2,35 @@
 
 ## Download
 
-The current release is **1.2.1**. For Linux it comes as two files, made from the same code. They look and work the same.
+The current release is **1.2.2**, for [Windows](#windows) and [Linux](#linux).
+
+### Windows
+
+For Windows 10 (version 1809 or newer) and Windows 11, 64-bit. This is the first Windows version. It was tested on Windows 11, with made-up photos and without a real telescope, so please [tell us how it goes](https://github.com/sodacycle/Meridian/issues).
+
+| Download | What it is |
+|---|---|
+| [Meridian-1.2.2-Windows-Setup.exe](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-1.2.2-Windows-Setup.exe) | **The installer.** Adds Meridian to the Start menu |
+| [Meridian-1.2.2-Windows.zip](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-1.2.2-Windows.zip) | Without installing: unpack it and start `Meridian.exe` in the `bin` folder |
+
+Not sure? Take the installer. Nothing else has to be installed, and it does not need an administrator.
+
+**If Windows warns you.** The files are not signed, so Windows may say **Windows protected your PC**. If you downloaded the file from the links above, choose **More info**, then **Run anyway**. Do not do this with a copy from another website.
+
+**Where to keep your photos.** On many computers Windows copies the **Pictures** folder to OneDrive. A night of photos can be several gigabytes, so pick a folder outside it, for example `C:\Astro`, or another drive.
+
+**New versions.** Meridian tells you when there is one and opens the download page. Close Meridian and run the new installer. Your settings and photos stay as they are. With the .zip, unpack the new one and delete the old folder.
+
+**Removing it.** Open **Settings ▸ Apps ▸ Installed apps**, find Meridian and choose **Uninstall**. Your photos and settings stay.
+
+### Linux
+
+There are two files, made from the same code. They look and work the same.
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.2/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 
@@ -18,7 +41,7 @@ chmod +x Meridian-x86_64.AppImage
 ./Meridian-x86_64.AppImage
 ```
 
-For Windows and macOS there is no download yet. Meridian still needs testing and some fixes there, which are planned for a future release. If you want to try it anyway, build it as described below.
+For macOS there is no download yet. Meridian still needs testing and some fixes there. If you want to try it anyway, build it as described below.
 
 ---
 
@@ -157,8 +180,6 @@ Both scripts take `--skip-build` to package again without compiling, and say at 
 ---
 
 ## Build on Windows
-
-> Still needs testing and some fixes, planned for a future release. If you try it, please [report](https://github.com/sodacycle/Meridian/issues) how it goes.
 
 1. Install Qt 6.6 or newer with the [Qt installer](https://www.qt.io/download-qt-installer). Choose the **MSVC 64-bit** kit and tick **Qt Positioning**.
 2. Install [Visual Studio](https://visualstudio.microsoft.com/) with **Desktop development with C++**. CMake comes with it.

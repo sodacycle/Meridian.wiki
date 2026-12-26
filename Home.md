@@ -4,6 +4,8 @@ Meridian copies the photos from your smart telescope, sorts them, and helps you 
 
 ![Meridian's photo viewer](images/photo-viewer.webp)
 
+> **New in 1.2.2:** Meridian is now available for Windows. [[More|Release Notes 1.2.2]]
+>
 > **New in 1.2.1:** Small fixes for buttons, guides and damaged photos. [[More|Release Notes 1.2.1]]
 >
 > **New in 1.2.0:** Photos look right as soon as they open, My Photos shows your best pictures, and the sky path tells you when it is fully dark. [[More|Release Notes 1.2.0]]
@@ -36,6 +38,6 @@ Meridian copies the photos from your smart telescope, sorts them, and helps you 
 | [[Roadmap]] | What still needs trying, and how to help |
 | [[Architecture]] | How the code is organised |
 
-**Release notes:** [[1.2.1|Release Notes 1.2.1]] (current) · [[1.2.0|Release Notes 1.2.0]] · [[1.1.1|Release Notes 1.1.1]] · [[1.1.0|Release Notes 1.1.0]] · [[1.0.4a|Release Notes 1.0.4a]] · [[1.0.3a|Release Notes 1.0.3a]] · [[1.0.2a|Release Notes 1.0.2a]]
+**Release notes:** [[1.2.2|Release Notes 1.2.2]] (current) · [[1.2.1|Release Notes 1.2.1]] · [[1.2.0|Release Notes 1.2.0]] · [[1.1.1|Release Notes 1.1.1]] · [[1.1.0|Release Notes 1.1.0]] · [[1.0.4a|Release Notes 1.0.4a]] · [[1.0.3a|Release Notes 1.0.3a]] · [[1.0.2a|Release Notes 1.0.2a]]
 
 [Source code](https://github.com/sodacycle/Meridian) · [Downloads](https://github.com/sodacycle/Meridian/releases) · [Report a problem](https://github.com/sodacycle/Meridian/issues)
