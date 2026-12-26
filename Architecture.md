@@ -90,7 +90,7 @@ Smaller helpers: `pathrules.h` (file names and paths on each system, and leaving
 
 ## The interface
 
-`main.qml` shows the privacy page and the welcome, then `AppShell.qml`: the one window with the menu, the pages, back and forward, and the shared dialogs. `SectionTips.qml` holds the short tips each section shows on the first visit. The pages under **Tonight** share their night, location and object through `SkyPlan.qml`. Colours and sizes come from `Theme.qml`.
+`main.qml` shows the privacy page and the welcome, then `AppShell.qml`: the one window with the menu, the pages, back and forward, and the shared dialogs. `SectionTips.qml` shows the guide of a page; the steps themselves are in `qml/guides/`. `src/tips.cpp` places the tooltips and turns them on or off. The pages under **Tonight** share their night, location and object through `SkyPlan.qml`. Colours and sizes come from `Theme.qml`.
 
 ---
 
@@ -115,14 +115,16 @@ Folders ──▶ FitsScanner ──▶ names first ──▶ My Photos shows th
 
 ### Large libraries
 
-Measured with real libraries:
+The objects appear from the file names alone, and the details are read behind them. How long that takes depends on the drive:
 
-| | |
-|---|---|
-| Showing the objects of 44,000 photos, on a slow laptop disk | about 6 seconds |
-| Reading every detail of them for the first time | under 7 minutes |
-| Looking for new photos among them | about 1 second |
-| Memory with 85,000 photos, after moving the table to C++ in 1.0.4a | 2.8 GB down to 1.8 GB |
+| 1,944 photos, 8.1 GB | SSD | External hard drive over USB |
+|---|---|---|
+| Showing the objects, with the folder list already in memory | under 0.5 seconds | under 0.5 seconds |
+| Reading every detail for the first time | about 0.5 seconds | 17 seconds, about 9 ms per photo |
+
+[[All measurements and the drives used|Installation#what-to-expect-from-your-drive]]
+
+With 85,000 photos, moving the table to C++ in 1.0.4a brought memory down from 2.8 GB to 1.8 GB.
 
 ---
 

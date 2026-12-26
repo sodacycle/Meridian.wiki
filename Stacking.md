@@ -46,7 +46,11 @@ With **Advanced** on:
 
 ### Calibration frames
 
-Meridian looks for matching calibration photos in `darks`, `flats` and `biases` folders near your photos, and in the rest of your library. Darks must have the same exposure and temperature, flats the same filter, and all must be the same size. You can also choose the folders yourself. The result says how many were used. Photos with different exposure times each get the darks that fit them. Flats work best together with bias frames.
+Meridian looks for matching calibration photos in `darks`, `flats` and `biases` folders near your photos, and in the rest of your library. Darks must have the same exposure and temperature, flats the same filter, and all must be the same size. You can also choose the folders yourself. The result says how many were used. Photos with different exposure times each get the darks that fit them.
+
+**Flats need bias frames.** Without them the corners can come out too bright. If you have none, Meridian looks for darks as short as the flats, taken with the same camera and gain, and uses those. If there are none either, it tells you.
+
+Meridian also says when darks are as bright as the photos, and when auto colour balance was skipped.
 
 ---
 
@@ -72,6 +76,8 @@ Three Advanced options, all on to begin with:
 ## Comets
 
 A comet moves between the stars, so it blurs when photos are lined up on the stars. Turn on **This is a comet**, press **Mark the comet…** and click its bright head in two photos. Meridian works out how it moved and keeps it sharp, while the stars become short lines. **Sigma-clipped average** fades those lines.
+
+The photos need to know when they were taken. If a photo has no time in it, Meridian uses the time in its file name when that can be trusted. Otherwise it leaves the photo out and tells you.
 
 Only the photos of one night are used, and a comet cannot be combined with a mosaic. This has not been tried with photos of a real comet yet.
 

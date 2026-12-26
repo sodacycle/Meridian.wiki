@@ -2,12 +2,12 @@
 
 ## Download
 
-The current release is **1.1.1**. For Linux it comes as two files, made from the same code. They look and work the same.
+The current release is **1.2.0**. For Linux it comes as two files, made from the same code. They look and work the same.
 
 | Download | Your Linux system | Your processor |
 |---|---|---|
-| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
-| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.1.1/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
+| [Meridian-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.0/Meridian-x86_64.AppImage) | **Almost any**, old or new: Ubuntu 20.04, Debian 10, Linux Mint 20, Fedora 29, SteamOS 3.9, and everything newer | Any 64-bit Intel or AMD, old or new |
+| [Meridian-CachyOS-x86_64.AppImage](https://github.com/sodacycle/Meridian/releases/download/1.2.0/Meridian-CachyOS-x86_64.AppImage) | **CachyOS.** Should also work on Arch Linux, EndeavourOS, Garuda, Manjaro, openSUSE Tumbleweed, Fedora 45 and Ubuntu 26.10, all fully updated | From about 2013 or newer |
 
 Not sure? Take the first one. It runs on new computers just as well.
 
@@ -51,6 +51,31 @@ To check a computer for the CachyOS file, run these two commands. The first shou
 ldd --version | head -n 1
 /lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v3
 ```
+
+---
+
+## What to expect from your drive
+
+Your photos can be on any drive. An SSD is the most comfortable, but an external hard drive over USB works well too: looking at photos feels nearly the same, and only the jobs that read many whole photos take longer.
+
+Measured with Meridian 1.2.0 and 1,944 photos of about 4 MB each:
+
+| | NVMe SSD | SATA SSD | External hard drive over USB |
+|---|---|---|---|
+| Opening a photo | 0.3 seconds | 0.3 seconds | 0.3 seconds |
+| Opening Meridian again with **Resume** | 1.8 seconds | 1.8 seconds | 1.8 seconds |
+| Reading the details of all photos, the first time only | 0.6 seconds | 0.5 seconds | 17 seconds |
+| **Check photos** with 200 photos | 1.6 seconds | 1.8 seconds | 19 seconds |
+| Combining 200 photos of one object | 8 seconds | 8 seconds | 17 seconds |
+| Combining 200 photos of a mosaic | 11 seconds | 12 seconds | 12 seconds |
+
+**Copying from a Seestar** goes at the speed of the telescope, about 27 MB per second. Copying and sorting 1.4 GB took 54 seconds to the NVMe SSD and just over a minute to the SATA SSD, so a faster drive helps little.
+
+- The very first look at a folder on a hard drive takes a few seconds more than the table shows.
+- Plug an external drive into a USB 3 port. A USB 2 port or hub makes any drive slow.
+- Finished pictures were saved to the NVMe SSD each time, also when the photos were on another drive.
+
+These are single drives in one computer, so yours will differ: a Samsung 970 EVO (NVMe), a Samsung 840 (SATA) and a WD Elements 4 TB hard drive on USB 3, with an AMD Ryzen 5 3600 and 32 GB of memory. Hard drives inside the computer, memory cards, network drives and copying to a hard drive were not measured.
 
 ---
 

@@ -12,11 +12,17 @@ Meridian then asks **What do you have?** and opens the best place to start. You 
 
 ## Tips along the way
 
-Meridian explains itself as you go. The first time you open **Get Ready**, **My Photos**, **Create**, **Tonight** or **Tools**, a few short tips for that section appear above the page. **Show me** opens the page a tip is about, which is also marked in the menu.
+Meridian explains itself as you go.
 
-![A tip about Folders, with its page marked in the menu](images/tips.webp)
+**Guides.** Every page has its own guide. The first time you open a page, a line at the top offers it: press **Show me how** to start, or **Not now** to look around by yourself. The guide goes through the page one step at a time, outlines the button each step is about, and moves on when you have done it. **Stacking** has the longest one: it leads you from choosing the photos to the finished picture, and has its own steps for a mosaic.
 
-Tips you have read stay away, and **No more tips** turns them off everywhere. To see them again, press **Show tips again** in **Help**.
+![A guide step on the Stacking page, with its button outlined](images/tips.webp)
+
+- Press **Guide** at the top of a page to start its guide again at any time. Escape closes it.
+- **Help ▸ Guides** lists them all, with a tick next to the ones you have finished.
+- **Turn off guides** stops them everywhere. **Show guides again** in **Help** or **Settings** brings them back.
+
+**Hints.** Rest the mouse on anything to see what it does. If a button is grey, the hint says why. You can turn this off with **Settings ▸ Look and level ▸ Show tooltips when I rest the mouse on something**.
 
 ---
 
@@ -26,7 +32,7 @@ Tips you have read stay away, and **No more tips** turns them off everywhere. To
 
 1. **Where are your photos?** On a Seestar plugged in with its USB cable, or already on this computer.
 2. **Where should they go?** Meridian makes a folder called `MyWorks` in the place you pick.
-3. **What about the JPEGs?** Keep them in their own folder, or do without them.
+3. **What about the JPEGs?** Keep them in their own folder, or choose **I don't need them**. Meridian remembers your answer.
 
 ![Copy and sort](images/copy-and-sort.webp)
 
@@ -46,8 +52,9 @@ MyWorks JPEGs/
 - Nothing on the telescope is changed, and nothing on your computer is overwritten.
 - Photos you already have are skipped, so you can do this after every night out. A copy that was cut off is replaced by the whole photo.
 - A photo the telescope is still saving is left for the next time, and Meridian says so.
+- Copying goes at the speed of the telescope, about a minute for 1.4 GB. [[What to expect from your drive|Installation#what-to-expect-from-your-drive]]
 - If a folder holds photos of several objects, each object gets its own folder.
-- JPEGs you do not want are not copied. Any already on the computer go to the Trash.
+- JPEGs you do not need are not copied. If some are already on this computer, Meridian offers to move them to the Trash and asks first.
 - `meridian-sort-log.txt` lists every file that was moved.
 
 With **Advanced** on you can also leave the JPEGs next to the photos, or skip the sorting.
@@ -58,7 +65,7 @@ These are in **Settings**, and off to begin with:
 
 - **Open Copy and sort when a Seestar is connected** brings up the page for you. Nothing is copied until you press the button.
 - **Sort photos while they are copied from a Seestar** sorts each photo as it arrives, so a copy you stop partway is already sorted.
-- **Copy new photos by themselves while a Seestar is connected** looks for new photos every two minutes, then copies and sorts them. **Stop** pauses it until you connect the Seestar again.
+- **Copy new photos by themselves while a Seestar is connected** looks for new photos every two minutes, then copies and sorts them. **Stop** pauses it until you connect the Seestar again. JPEGs go in their own folder. If you chose **I don't need them**, they are not copied, and a line at the bottom of the window offers to move the ones you already have to the Trash. Nothing is moved until you say yes.
 
 ### Exact copies
 
@@ -94,7 +101,7 @@ Whatever takes a while shows a **Stop** button, on its own page or at the bottom
 
 ## Folders
 
-**Copy and sort** adds your photo folder by itself. Add others under **Get Ready ▸ Folders**, or with `Ctrl+O`. They can be on any drive or on the network. **Remove from list** takes a folder and its photos off every page, but does not delete anything.
+**Copy and sort** adds your photo folder by itself. Add others under **Get Ready ▸ Folders**, or with `Ctrl+O`. They can be on any drive or on the network. [[How fast each kind of drive is|Installation#what-to-expect-from-your-drive]] **Remove from list** takes a folder and its photos off every page, but does not delete anything.
 
 **Look for new** finds the `.fit` and `.fits` files in all of them. Your objects appear within seconds, taken from the file names, while the remaining details are read behind them. You can stop at any time and carry on later. Reading never changes your files.
 
@@ -110,7 +117,7 @@ Meridian remembers what it has read. The next time you open it, choose **Resume*
 
 ![My Photos](images/my-photos.webp)
 
-- **Objects** has one card per object, newest first.
+- **Objects** has one card per object, newest first. It shows your best combined picture of the object, or your newest photo if there is none yet. With **Advanced** on you can [[choose another one|Image Viewer]].
 - **Calendar** shows what you photographed each night, with the Moon and the weather. Click a name to list its photos. Photos taken after midnight belong to the evening before.
 - **Photo viewer** shows one photo at a time. See [[Image Viewer]].
 

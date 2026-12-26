@@ -17,7 +17,13 @@ To open a photo, press **Look at the photos** on an object, or click a row in **
 
 ## Adjust the photo
 
-**Brightness**, **Contrast** and **Saturation** are always there. **Reset** puts everything back.
+**Auto** is on from the start. It measures each photo when it opens and picks a brightness that suits it: a dark sky, with the faint parts still visible. Turn it off to see every photo with the same settings. Meridian remembers your choice.
+
+A single photo of a faint galaxy stays grainy and dim, whatever the settings. Combining many photos is what brings it out.
+
+**Brightness**, **Contrast** and **Saturation** are always there. **Reset** undoes your adjustments and leaves **Auto** as you set it.
+
+Seestar photos are shown the way the object looks in the sky, not mirrored.
 
 With **Advanced** on you also get:
 
@@ -28,7 +34,7 @@ With **Advanced** on you also get:
 | **Denoise** | Smooths the grain. Too much also softens the stars |
 | **Gamma** | Brightens or darkens the middle tones |
 
-Your choices stay while you step through the photos. The range of these sliders can be changed in **Settings**.
+Moving **Stretch** or **Clip** takes over from **Auto** for that photo. The range of these sliders can be changed in **Settings**.
 
 ---
 
@@ -58,6 +64,10 @@ With **Advanced** on, each step has its own slider. **Undo the finish** goes bac
 | **PNG** | Keeping every detail of what you see |
 | **TIFF** | Photo editors. 16 bits per colour |
 
+### Use it as the object's picture
+
+With **Advanced** on, **Use as object's picture** shows this photo or combined picture for the object in **My Photos**. **Use automatic picture** lets Meridian choose again.
+
 ---
 
 ## Leave out bad photos
@@ -68,7 +78,7 @@ With **Advanced** on, each step has its own slider. **Undo the finish** goes bac
 
 The mark is a tiny file next to the photo, such as `my_photo.fit.mrj`, so it is still there next time. Marks on photos that are still on the telescope last only until you close Meridian, because nothing is written there.
 
-[[Check photos|Auto-Sort]] and Flip through use the same marks.
+[[Check photos|Auto-Sort]] and Flip through use the same marks. Both show every photo with the same settings on purpose, so clouds and haze stand out.
 
 ---
 

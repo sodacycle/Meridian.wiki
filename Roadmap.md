@@ -1,6 +1,6 @@
 # Roadmap
 
-**1.1.1** is out. See [[Release Notes 1.1.1]] for what it brings, and [[Release Notes 1.1.0]] for the big change before it.
+**1.2.0** is out. See [[Release Notes 1.2.0]] for what it brings.
 
 ## Still to be tried for real
 
@@ -18,10 +18,8 @@ These parts are built and pass their tests, but the tests use made-up photos or 
 | **A Seestar over the network** | Tested with folders laid out the same way |
 | **Translations** | Not read by native speakers |
 
-## Planned for 1.2
+## Later
 
-- **More on the sky path.** The path of an object also shows when it gets fully dark, and when the object rises and sets.
-- **Sharper corners.** Photos are lined up right to the edges, even when the lens bends the stars there a little.
 - **Finer colour** from raw photos, as an option.
 
 Small known problems are listed in the [issues](https://github.com/sodacycle/Meridian/issues).
@@ -30,6 +28,7 @@ Small known problems are listed in the [issues](https://github.com/sodacycle/Mer
 
 | Version | Main additions |
 |---|---|
+| **1.2.0** | Suitable brightness for each photo, your best picture of each object, full darkness, rise and set on the sky path |
 | **1.1.1** | Looks for new versions and updates itself |
 | **1.1.0** | Copy and sort, one window with an Advanced switch, tips for each section, eight languages, planning anywhere in the world, planets and comets, rebuilt mosaics, drizzle, comets, one-press finish, Siril hand-off |
 | **1.0.4a** | Check photos, stacking with calibration and mosaics, saved sessions, reports, help, preferences |

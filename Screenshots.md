@@ -70,11 +70,11 @@ One switch adds the in-depth pages and options, such as those for **Stacking**, 
 
 ![Totals](images/totals.webp)
 
-## Tips, Settings and Help
+## Guides, Settings and Help
 
-Short tips introduce each section the first time you open it. [[Read more|Getting Started#tips-along-the-way]]
+Every page has a guide that shows you what to do, step by step. [[Read more|Getting Started#tips-along-the-way]]
 
-![A tip about Folders](images/tips.webp)
+![A guide step on the Stacking page](images/tips.webp)
 
 ![Settings](images/settings.webp)
 

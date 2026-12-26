@@ -55,7 +55,13 @@ An object is listed when it is at least 15° above the horizon at some time betw
 
 ### The sky arc
 
-With **Advanced** on, an object's details include its path across your sky. The horizon is at the bottom, and the dots mark its highest point, sunset and sunrise. Drag to turn, and scroll to zoom. Directions you turned off in **My view** are not drawn.
+With **Advanced** on, an object's details include its path across your sky. The horizon is at the bottom. The marks show its highest point, when it gets fully dark and starts to get light again, when the object rises and sets, and dusk and dawn. The line is thick while it is fully dark. Drag to turn, and scroll to zoom. Directions you turned off in **My view** are not drawn.
+
+![The path of the Great Orion Nebula across the sky](images/sky-path.webp)
+
+The same times are written out under the drawing. **Fully dark** means the Sun is 18° below the horizon. Far from the equator it may never get that dark in summer, and Meridian says so.
+
+If the object you chose is not up on the night you are looking at, Meridian tells you that too.
 
 ---
 
